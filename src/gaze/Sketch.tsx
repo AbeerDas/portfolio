@@ -18,57 +18,30 @@ export function Arrow({ out = false }: { out?: boolean }) {
   );
 }
 
-// A few light compass marks around the plate. The eye itself stays still.
+// Keep the original plate whole. The controller takes its moving layer from
+// this same image so there is only one copy in the standalone file.
 export function Eye() {
   return (
-    <figure className="g-eye" aria-label="A study of an eye in pencil">
-      <img
-        src="/gaze/eye.png"
-        alt="A softly drawn eye looking toward the text"
-        width="1536"
-        height="1024"
-        decoding="sync"
-      />
-      <svg viewBox="0 0 1536 1024" fill="none" aria-hidden="true">
-        <g stroke="currentColor" strokeWidth="1.15">
-          <path
-            d="M645 128V317M645 748V907M23 639L152 629M1216 531L1492 499"
-            strokeDasharray="9 7"
-          />
-          <path
-            d="M349 298A382 382 0 0 1 995 364M330 723A382 382 0 0 0 993 679"
-            opacity=".61"
-          />
-          <path d="M621 143H670M634 890H656M54 611V663M1471 476V521M983 352L1261 212H1401" />
-          <circle cx="645" cy="143" r="6" />
-          <circle cx="54" cy="635" r="4" />
-          <circle cx="1471" cy="501" r="4" />
-          <path d="M257 910L481 686M846 323L1024 145" opacity=".65" />
-          {Array.from({ length: 11 }, (_, i) => (
-            <path
-              key={i}
-              d={i % 5 === 0 ? "M645 123V153" : "M645 129V146"}
-              transform={`rotate(${i * 3 + 15} 645 522)`}
-            />
-          ))}
-        </g>
-        <g
-          fill="currentColor"
-          fontStyle="italic"
-          fontFamily="GazeSerif,serif"
-          fontSize="34"
-        >
-          <text x="618" y="119">
-            a
-          </text>
-          <text x="660" y="913">
-            b
-          </text>
-          <text x="1290" y="192">
-            Fig. I
-          </text>
-        </g>
-      </svg>
+    <figure className="g-eye">
+      <div className="g-breath">
+        <img
+          src="/gaze/eye.png"
+          width="1536"
+          height="1024"
+          alt="A finely engraved eye"
+          decoding="sync"
+          draggable={false}
+        />
+        <svg width="0" height="0" aria-hidden="true">
+          <defs>
+            <clipPath id="g-aperture" clipPathUnits="objectBoundingBox">
+              <path d="M.179 .573 C.25 .437 .351 .288 .494 .303 C.64 .306 .735 .45 .8 .55 C.733 .575 .651 .744 .491 .735 C.318 .728 .288 .613 .179 .607Z" />
+            </clipPath>
+          </defs>
+        </svg>
+        <div className="g-sclera" aria-hidden="true" />
+        <div className="g-moving" aria-hidden="true" />
+      </div>
     </figure>
   );
 }

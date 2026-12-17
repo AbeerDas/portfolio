@@ -34,9 +34,9 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Abeer Das · AI &amp; product engineering</title>
+        <title>Abeer Das · AI engineering and product</title>
         <meta name="description" content={bio} />
-        <meta name="theme-color" content="#fdfcf9" />
+        <meta name="theme-color" content="#ffffff" />
         <link
           rel="preload"
           href="/gaze/instrument-serif.woff2"

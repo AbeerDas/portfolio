@@ -7,8 +7,10 @@ export const links = [
   ["LinkedIn", "https://www.linkedin.com/in/abeerdas/"],
 ] as const;
 
-export const bio =
-  "I build AI products at Theory Ventures and study Systems Design Engineering at Waterloo.";
+export const focus = "AI engineering and product";
+export const degree = "Systems Design Engineering";
+export const school = "University of Waterloo";
+export const bio = focus + ". " + degree + ", " + school + ".";
 
 type Source = readonly [string, string];
 export interface Project {
@@ -22,7 +24,6 @@ export interface Project {
   role: string;
   sections: readonly Source[];
   links: readonly Source[];
-  artifact?: Source;
 }
 
 export function outcome(p: Project) {
@@ -102,10 +103,6 @@ export const projects: Project[] = [
         "https://www.spellbook.legal/blog/the-revision-spellbooks-april-product-release",
       ],
     ],
-    artifact: [
-      "/gaze/builder.png",
-      "The natural language workflow builder in Spellbook",
-    ],
   },
   {
     id: "rosetta",
@@ -172,10 +169,6 @@ export const projects: Project[] = [
         "Research board",
         "https://miro.com/app/board/uXjVKYtlv9E=/?share_link_id=641909903582",
       ],
-    ],
-    artifact: [
-      "/gaze/wireframes.png",
-      "Early wireframes for the Waterloo campus map",
     ],
   },
 ];

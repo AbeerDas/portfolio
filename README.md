@@ -1,6 +1,6 @@
 # abeerkdas.com
 
-Gaze is the homepage. The introduction, work index, case studies and photo album share one document.
+Gaze is the homepage. Click Projects or Experience to open the index. The wheel, arrow keys and swipes move between stories in the same window. On shorter displays, longer text scrolls within its own view. Click the pupil to invert the cover. Escape returns to the index or home.
 
 Run `npm ci` and `npm run dev` to work on the Next.js site. Run `npm run type-check` and `npm run build` to check the production build.
 
@@ -11,5 +11,5 @@ Run `npm run gaze:pack` after making changes. Open `build/portfolio/gaze.html` i
 ## Editing
 
 - Update the introduction, projects, awards, experience and links in `src/gaze/content.ts`.
-- Edit photo captions and ordering in `src/gaze/photos.ts`.
-- The artwork is in `public/gaze`. The compass lines, employer marks, skyline and flags are in `src/gaze/Sketch.tsx`. The diagrams are in `src/gaze/Diagram.tsx`.
+- Edit photo captions and the four sets in `src/gaze/photos.ts`.
+- The artwork is in `public/gaze`. The eye aperture, employer marks, skyline and flags are in `src/gaze/Sketch.tsx`. The diagrams are in `src/gaze/Diagram.tsx`.

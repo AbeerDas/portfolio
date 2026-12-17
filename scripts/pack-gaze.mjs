@@ -41,13 +41,19 @@ function embed(path) {
 const markup = renderToStaticMarkup(createElement(Portfolio));
 for (const item of [...projects, ...jobs]) {
   assert(markup.includes('href="#' + item.id + '"'));
-  assert(markup.includes('data-entry="' + item.id + '"'));
+  assert(markup.includes('data-view="' + item.id + '"'));
 }
-for (const photo of photos) assert(markup.includes('src="' + photo.src + '"'));
+for (const [i, photo] of photos.entries()) {
+  assert(markup.includes('src="' + photo.src + '"'));
+  assert(markup.includes('href="#photo-' + (i + 1) + '"'));
+}
+assert.equal(
+  (markup.match(/<img [^>]*src="/g) ?? []).length,
+  photos.length + 1,
+  "Only the original eye and personal photographs should be embedded",
+);
 const targets = new Set(
-  [...markup.matchAll(/ (?:id|data-entry)="([^"]+)"/g)].map(
-    (match) => match[1],
-  ),
+  [...markup.matchAll(/ (?:id|data-view)="([^"]+)"/g)].map((match) => match[1]),
 );
 photos.forEach((_, index) => targets.add("photo-" + (index + 1)));
 for (const [, target] of markup.matchAll(/ href="#([^"]+)"/g)) {
@@ -66,15 +72,15 @@ const css = readFileSync("src/gaze/gaze.css", "utf8").replace(
 );
 assert(!html.includes('src="/'));
 assert(!css.includes('url("/'));
-assert(html.includes('alt="A softly drawn eye'));
+assert(html.includes('alt="A finely engraved eye'));
 const snapshot = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abeer Das · AI &amp; product engineering</title>
+<title>Abeer Das · AI engineering and product</title>
 <meta name="description" content="${bio}">
-<meta name="theme-color" content="#fdfcf9">
+<meta name="theme-color" content="#ffffff">
 <!-- ${readFileSync("public/gaze/OFL.txt", "utf8")} -->
 <style>${css}</style>
 </head>

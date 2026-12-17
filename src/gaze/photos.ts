@@ -70,3 +70,31 @@ export const photos = [
     alt: "A crowd cheering at a WNBA championship parade",
   },
 ];
+
+// Frame numbers follow the original photo array, which also keeps #photo-N URLs stable.
+export const sets = [
+  {
+    id: "photos",
+    title: "Oʻahu",
+    ink: ["Makapuʻu", "Kualoa"],
+    frames: [0, 1, 2, 3],
+  },
+  {
+    id: "california",
+    title: "California",
+    ink: ["Yosemite", "Point Reyes"],
+    frames: [4, 5, 6, 10],
+  },
+  {
+    id: "mexico-city",
+    title: "Mexico City",
+    ink: ["Biblioteca", "Vasconcelos"],
+    frames: [8, 9],
+  },
+  {
+    id: "canada",
+    title: "Canada",
+    ink: ["Banff", "Toronto"],
+    frames: [7, 12, 11, 13],
+  },
+] as const;
