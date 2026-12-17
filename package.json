@@ -6,6 +6,9 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
+    "studies": "node scripts/preview-studies.mjs",
+    "studies:pack": "node scripts/study-pages.cjs && node scripts/pack-studies.cjs",
+    "studies:check": "npm run studies:pack && node scripts/check-studies.cjs",
     "lint": "next lint",
     "start": "next start",
     "type-check": "tsc --noEmit",

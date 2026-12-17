@@ -1,0 +1,49 @@
+#rv-panel{position:fixed;inset:0;z-index:150;background:transparent;color:#f6f5ef;pointer-events:none;display:none;--rv-edge:clamp(18px,3vw,70px)}
+html.rv-mode{scroll-snap-type:none;overflow:hidden;background:#151514!important}
+html.rv-mode body{background:#151514!important}
+.rv-mode #rv-panel{display:block}
+.rv-mode #s-view{position:fixed;inset:0;transform:translate3d(var(--rv-x),var(--rv-y),0) scale(var(--rv-scale));transform-origin:left top;background:var(--bg);overflow:hidden}
+.rv-mode #s-travel{visibility:hidden}
+.rv-head,.rv-side,.rv-open,.rv-caption,.rv-jump{position:absolute;pointer-events:auto}
+.rv-head,.rv-caption,.rv-jump{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.rv-head{top:0;height:74px;left:var(--rv-edge);right:var(--rv-edge);border-bottom:1px solid #41413e}
+.rv-head h1{margin:0;font:400 28px/1 var(--serif);letter-spacing:-.02em}
+.rv-head h1 span{color:#aaa9a3}
+.rv-head nav{display:flex;gap:18px}
+.rv-head button{font:500 14px/1.4 var(--sans);padding:6px 0;color:#b4b3ad;border-bottom:1px solid transparent}
+.rv-head button[aria-pressed=true]{color:#f8f8f6;border-bottom-color:#f8f8f6}
+.rv-side{top:90px;bottom:18px;left:var(--rv-edge);width:var(--rv-side);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.rv-side>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #363634;padding:1px 0;color:#b3b3ad}
+.rv-side>div:last-of-type{border-bottom:0}
+.rv-side>div[hidden]{display:none}
+.rv-side a{flex:1;display:flex;align-items:center;gap:14px;min-height:clamp(39px,calc((100dvh - 162px) / 16),85px);font:400 clamp(24px,2.05vw,49px)/1 var(--serif);letter-spacing:-.012em}
+.rv-side a:before{content:"";width:7px;height:7px;border-radius:50%;background:#fb8c57;opacity:0}
+.rv-side>div.active{color:#fff}
+.rv-side>div.active a:before{opacity:1}
+.rv-side button{margin-right:6px;display:grid;place-items:center;min-width:33px;min-height:34px;opacity:.48}
+.rv-side button:hover{opacity:1}
+.rv-side svg{height:17px;fill:transparent;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round}
+.rv-side button[aria-pressed=true]{color:#f69868;opacity:1}
+.rv-side button[aria-pressed=true] svg{fill:currentColor}
+.rv-open{display:block;left:var(--rv-x);top:var(--rv-y);height:var(--rv-h);width:var(--rv-w);cursor:zoom-in}
+.rv-caption,.rv-jump{width:var(--rv-w);left:var(--rv-x)}
+.rv-caption{height:64px;top:calc(var(--rv-y) - 64px)}
+.rv-caption h2{font:400 clamp(28px,3.2vw,60px)/1 var(--serif);letter-spacing:-.016em;margin:0}
+.rv-caption a{font:500 15px/2 var(--sans);border-bottom:1px solid #bdbdb5}
+.rv-jump{top:calc(var(--rv-y) + var(--rv-h) + 15px);align-items:baseline}
+.rv-jump p{margin:0;font:400 clamp(16px,1.19vw,23px)/1.4 var(--sans);max-width:49ch;text-wrap:pretty}
+.rv-jump small{font:13px/1.4 var(--mono);color:#b6b5b0;white-space:nowrap}
+.rv-jump button{color:inherit;font:inherit;padding:4px}
+.rv-side p{line-height:1.48;font-size:16px}
+@media(max-width:760px) and (orientation:portrait){
+  .rv-head{height:58px}.rv-head h1{font-size:24px}.rv-head h1 span{display:none}
+  .rv-head button{font-size:13px}.rv-head nav{gap:14px}
+  .rv-caption{height:53px;top:55px;left:var(--rv-edge);right:var(--rv-edge);width:auto}
+  .rv-jump{top:calc(var(--rv-y) + var(--rv-h) + 12px);left:var(--rv-edge);right:var(--rv-edge);width:auto}
+  .rv-jump p{font-size:15px;max-width:100%}
+  .rv-jump small{display:none}
+  .rv-side{top:calc(var(--rv-y) + var(--rv-h) + 83px);right:var(--rv-edge);width:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start}
+  .rv-side a{font-size:clamp(18px,4.85vw,28px);gap:6px;min-height:44px}
+  .rv-side button{min-width:26px;margin:0}.rv-side svg{height:15px}
+}
+@media(max-height:535px) and (orientation:landscape){.rv-head{height:42px}.rv-head h1{font-size:21px}.rv-side{top:50px}.rv-side a{font-size:20px}.rv-caption{height:40px;top:calc(var(--rv-y) - 40px)}.rv-jump p{font-size:14px}.rv-jump small{display:none}.rv-jump{top:calc(var(--rv-y) + var(--rv-h) + 6px)}}
