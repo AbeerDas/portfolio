@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "noEmitOnError": true,
+    "incremental": false,
+    "rootDir": "..",
+    "outDir": "../build/gaze-render",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx"
+  },
+  "include": ["../src/gaze/*.tsx", "../src/gaze/*.ts"]
+}
