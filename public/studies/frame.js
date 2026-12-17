@@ -24,7 +24,7 @@ window.startStudy=function startStudy(at){
     <footer id="s-transport" class="s-chrome">
       <button id="s-flags" data-panel="cities" aria-label="Bangladesh and Canada, open the two skylines" title="Two cities">${flags}<small>Two cities</small></button>
       <div class="s-track"><output id="s-count"></output><div role="group" aria-label="Chapters">${chapters.map(({title},i)=>`<button aria-label="${title}" data-pos="${i}" data-label="${title}"></button>`).join('')}</div></div>
-      <div id="s-switch"><button id="s-next"><span>Scroll</span><svg viewBox="0 0 16 24" fill="none" aria-hidden="true"><rect x="1.5" y="1" width="13" height="22" rx="6.5" stroke="currentColor"/><path d="M8 6V10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></button><a id="s-choices" href="index.html">Designs</a></div>
+      <button id="s-next"><span>Scroll</span><svg viewBox="0 0 16 24" fill="none" aria-hidden="true"><rect x="1.5" y="1" width="13" height="22" rx="6.5" stroke="currentColor"/><path d="M8 6V10" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></svg></button>
     </footer></div>
     <dialog id="s-detail" aria-labelledby="s-heading"></dialog>
     <span class="s-screen-reader" aria-live="polite" id="s-announce"></span>`);
@@ -39,7 +39,6 @@ window.startStudy=function startStudy(at){
     $('announce').textContent=chapters[i].title+' · '+chapters[i].label;
     $('next').querySelector('span').textContent=i===6?'Replay':'Scroll';
     $('next').setAttribute('aria-label',i===6?'Replay the story':'Next chapter');
-    $('choices').href=`index.html?from=${editions[current].id}&at=${i}`;
   }
   function go(i,instant=false){
     if(dialog.open)dialog.close();
@@ -56,8 +55,32 @@ window.startStudy=function startStudy(at){
     if(window.studyReview)return window.studyReview.switch(next.id,active);
     location.href=next.url+'?at='+active;
   }
+  // Keep the physical button and keyboard focus in place while the scene is replaced.
+  if(!sample){
+    let button=$('concept');
+    if(!button){
+      button=document.createElement('button');
+      button.type='button';
+      button.id='s-concept';
+      button.setAttribute('aria-keyshortcuts','[ ]');
+      button.innerHTML=`<span class="s-edition" aria-live="polite" aria-atomic="true"></span>
+        <svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 8H20M13 1L20 8L13 15"/></svg>`;
+      document.body.append(button);
+    }
+    const name=editions[current].title;
+    const next=editions[(current+1)%editions.length].title;
+    button.firstElementChild.innerHTML=`<span>${name}</span><small>${numbered(current+1)}/${numbered(editions.length)}</small>`;
+    button.setAttribute('aria-label',`${name}, concept ${current+1} of ${editions.length}. Next concept, ${next}`);
+    button.title=`Next concept · ${next}\nShift-click for previous`+(window.studyReview?'\nEsc for all concepts':'');
+    listen(button,'click',e=>switchTo(e.shiftKey?-1:1));
+  }
   listen(document,'click',e=>{
-    if(window.studyReview&&e.target.closest('a[href^="index.html"]')){e.preventDefault();window.studyReview.show();return}
+    const designs=e.target.closest('a[href^="index.html"]');
+    if(designs){
+      if(window.studyReview){e.preventDefault();window.studyReview.show()}
+      else designs.href=`index.html?from=${editions[current].id}&at=${active}`;
+      return;
+    }
     const el=e.target.closest('[data-panel],[data-pos],a[href^="#"]');
     if(!el || e.defaultPrevented)return;
     if(el.hasAttribute('data-pos')) {e.preventDefault();go(+el.dataset.pos);return}
@@ -95,7 +118,7 @@ window.startStudy=function startStudy(at){
   listen(media,'change',()=>{reduced=media.matches;request()});
   listen(document,'visibilitychange',request);
   listen(dialog,'close',request);
-  const draw=window.drawStudy(api);
+  const draw=window.studyArt[editions[current].id](api);
   const reportTheme=()=>document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
   reportTheme();
   const previewStart=performance.now();
@@ -147,4 +170,4 @@ window.startStudy=function startStudy(at){
     }
   };
 };
-if(!window.reviewMode)window.startStudy();
+if(!document.body.hasAttribute('data-review'))window.startStudy();

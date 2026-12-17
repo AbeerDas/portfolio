@@ -1,4 +1,5 @@
 (function(){
+  window.studyArt={};
   window.studyResource=path=>window.bundledMedia?.[path] || path;
   const editions=[
     ['gaze','Gaze','Just a name, three links and an eye that quietly follows you.'],

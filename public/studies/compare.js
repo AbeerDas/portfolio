@@ -34,14 +34,16 @@
   function load(id){
     const choice=get(id)||entries[0];
     if(choice===current)return;
+    const switching=current && !visible();
     current=choice;
     controller?.stop();
     document.body.style.background='';
     for(const key of ['--bg','--ink','--accent'])html.style.removeProperty(key);
     document.body.dataset.study=current.id;
-    window.drawStudy=window.studyArt[current.id];
     controller=window.startStudy(position);
-    document.getElementById('s-view').inert=visible();
+    const view=document.getElementById('s-view');
+    view.inert=visible();
+    if(switching)view.classList.add('s-arrive');
     byID('title').textContent=current.title;
     byID('copy').textContent=current.summary;
     byID('launch').href='#'+current.id;

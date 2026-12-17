@@ -3,7 +3,7 @@
  * The eye of the shaft is the vanishing point. Floors, prints, and the
  * traveller have different rates of descent, all keyed to the same scroll.
  */
-window.drawStudy = function freefall(api) {
+window.studyArt.freefall = function freefall(api) {
   const {stage, photos, chapters} = api;
   const root = document.documentElement.style;
   root.setProperty('--bg', '#0b0d0e');

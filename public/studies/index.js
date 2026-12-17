@@ -17,7 +17,7 @@
     <article class="ix-preview"><div class="ix-selection"><h2 id="ix-title"></h2><a id="ix-open" class="st-click">Open design</a></div>
     <a id="ix-stage" class="ix-viewport" tabindex="-1"></a>
     <div class="ix-caption"><p id="ix-summary"></p><div class="ix-controls"><button class="st-click" id="ix-prev">Previous</button><button class="st-click" id="ix-next">Next</button></div></div></article></main>
-    <footer><span>Use [ and ] to change designs at the same chapter.</span><a class="st-click" href="gaze.html">Open Gaze</a><a class="st-click" href="freefall.html">Open Freefall</a></footer>`;
+    <footer><span>Use [ and ] to change designs at the same chapter.</span><a class="st-click" href="concepts.html">Cycle through all designs</a><a class="st-click" href="freefall.html">Open Freefall</a></footer>`;
   const rows=[...document.querySelectorAll('[data-entry]')];
   const list=()=>entries.filter(e=>!showingPins||pins.has(e.id));
   function measure(){

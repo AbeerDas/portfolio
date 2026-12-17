@@ -1,6 +1,6 @@
 /* Skyline. A panoramic ink drawing in four planes: paper, waterfront,
  * rooftop sign and foreground. Only the moving parts repaint at rest. */
-window.drawStudy = function skyline(api) {
+window.studyArt.skyline = function skyline(api) {
   const {stage,chapters} = api;
   const root=document.documentElement.style;
   root.setProperty('--ink','#15191b');
@@ -80,7 +80,7 @@ window.drawStudy = function skyline(api) {
   let last=-1,lastChapter=-1,dirty=true,posterFrame=-10,fit=true;
   const images=chapters.map(item=>{
     const pic=new Image();
-    pic.onload=()=>{posterFrame=-10;if(last>=1&&last<=5)shutter(last,false)};
+    pic.onload=()=>{if(!stage.isConnected)return;posterFrame=-10;if(last>=1&&last<=5)shutter(last,false)};
     pic.src=item.image;
     return pic;
   });

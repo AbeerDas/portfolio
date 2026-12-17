@@ -1,4 +1,4 @@
-window.drawStudy = function({stage,chapters,photos,go,flags,links,gallery}){
+window.studyArt.gaze = function({stage,chapters,photos,go,flags,links,gallery}){
   document.documentElement.style.setProperty('--bg','#fff');
   document.documentElement.style.setProperty('--ink','#11110f');
   stage.innerHTML=`<style>
@@ -23,9 +23,8 @@ window.drawStudy = function({stage,chapters,photos,go,flags,links,gallery}){
   .gaze-work p{max-width:35ch;margin:0 0 20px;font:400 clamp(16px,1.35vw,24px)/1.52 var(--sans);letter-spacing:-.012em}
   .gaze-work small{font:400 14px/1.5 var(--sans)}
   .gaze-action{display:inline-flex;align-items:center}
-  .gaze-return{position:absolute;bottom:5%;left:8.8%;right:7%;display:flex;justify-content:space-between;align-items:center;font-size:15px;opacity:0}
+  .gaze-return{position:absolute;bottom:var(--base);height:var(--rail);left:8.8%;right:calc(var(--corner) + var(--switch-width) + 28px);display:flex;justify-content:space-between;align-items:center;font-size:15px;opacity:0}
   .gaze-return button{min-height:40px}
-  .gaze-return nav{display:flex;align-items:center;gap:24px}
   @media(max-width:760px) and (orientation:portrait){
     .gaze-copy,.gaze-work{top:71%;width:86%;left:8%}
     .gaze-copy h1{font-size:23vw}
@@ -34,8 +33,9 @@ window.drawStudy = function({stage,chapters,photos,go,flags,links,gallery}){
     .gaze-work{top:68%}
     .gaze-work h2{font-size:min(13vw,7.3vh)}
     .gaze-work p{font-size:16px;line-height:1.4;margin-bottom:8px}
-    .gaze-return{bottom:1.5%;left:8%;right:8%}
-    .gaze-return nav{gap:14px}
+    .gaze-return{left:var(--edge);right:calc(var(--corner) + var(--switch-width) + 16px);font-size:14px}
+    .gaze-return .st-flag{gap:5px}
+    .gaze-return .st-flag svg{width:21px}
   }
   @media(max-height:570px) and (orientation:landscape){
     .gaze-copy,.gaze-work{left:6%;width:42%}
@@ -43,15 +43,14 @@ window.drawStudy = function({stage,chapters,photos,go,flags,links,gallery}){
     .gaze-copy nav button{font-size:14px}
     .gaze-work h2{font-size:min(6.4vw,12vh);margin:.1em 0}
     .gaze-work p{font-size:14px;line-height:1.3;margin-bottom:5px}
-    .gaze-return{bottom:0;left:6%}
-    .gaze-return .st-flag{display:none}
+    .gaze-return{left:6%}
   }
   </style>
   <section class="gaze-copy"><h1>Abeer Das</h1><nav aria-label="Abeer Das"><button data-panel="projects">Projects</button><button data-panel="experience">Experience</button><button data-panel="photos">Photos</button></nav></section>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="ink-eye" clipPathUnits="objectBoundingBox"><path d="M.179 .573 C.25 .437 .351 .288 .494 .302 C.64 .306 .735 .45 .8 .55 C.733 .575 .651 .744 .491 .735 C.318 .728 .288 .613 .179 .607Z"/></clipPath></defs></svg>
   <figure class="gaze-eye"><img src="${window.studyResource('media/engraving.png')}" alt="A finely engraved eye"><div class="gaze-move"><img alt="" src="${window.studyResource('media/engraving.png')}"></div><button class="gaze-photo" tabindex="-1" hidden><img alt=""></button></figure>
   <article class="gaze-work" inert></article>
-  <div class="gaze-return" inert><button data-pos="0">Abeer Das</button><button data-panel="cities" aria-label="Two cities">${flags}</button><nav><button data-panel="archive">Index</button><a href="index.html?from=gaze">Designs</a></nav></div>`;
+  <div class="gaze-return" inert><button data-pos="0">Abeer Das</button><button data-panel="cities" aria-label="Two cities">${flags}</button><button data-panel="archive">Index</button></div>`;
   const q=s=>stage.querySelector(s), eye=q('.gaze-eye'),iris=q('.gaze-move img'), panel=q('.gaze-work'),intro=q('.gaze-copy'), nav=q('.gaze-return'),photo=q('.gaze-photo');
   let last=-1,look=false;
   intro.querySelectorAll('button').forEach(el=>{

@@ -1,4 +1,4 @@
-window.drawStudy = function({stage,photos,chapters,go,gallery}){
+window.studyArt.retina = function({stage,photos,chapters,go,gallery}){
   // A point cloud of tiny photographic prints. Each print has a 3-D position on
   // the cornea, a place in the contact sheet, and its own path between the two.
   document.documentElement.style.setProperty('--ink','#f9f7ef');
@@ -49,10 +49,10 @@ window.drawStudy = function({stage,photos,chapters,go,gallery}){
   const plate=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
   const atlas=plate(14*44,36),ac=atlas.getContext('2d');
   let still=null;
-  const reload=()=>{if(still)draw(still)};
+  const reload=()=>{if(stage.isConnected && still)draw(still)};
   const originals=photos.map((item,i)=>{
     const im=new Image();
-    im.onload=()=>{ac.filter='grayscale(92%) contrast(1.1) brightness(1.6)';ac.drawImage(im,i*44,0,44,36);reload()};
+    im.onload=()=>{if(!stage.isConnected)return;ac.filter='grayscale(92%) contrast(1.1) brightness(1.6)';ac.drawImage(im,i*44,0,44,36);reload()};
     im.src=item.src;return im;
   });
   const prints=chapters.map(c=>{

@@ -1,6 +1,6 @@
 /* Folio. Each turn exposes the next recto beneath the current sheet.
    A sheet is bent in world space so its printed side and reverse travel together. */
-window.drawStudy = function drawFolio(api) {
+window.studyArt.folio = function drawFolio(api) {
   const { stage, photos, chapters } = api;
   const root = document.documentElement;
   const stone = '#c8c7c2';

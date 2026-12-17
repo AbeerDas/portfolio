@@ -18,7 +18,7 @@ for (const font of fonts) {
   assert.equal(Buffer.from(font[1], 'base64').toString('ascii', 0, 4), 'wOF2');
 }
 const marker = 'window.bundledMedia=';
-const assets = JSON.parse(scripts[0].split(marker)[1].split(';window.studyArt=')[0]);
+const assets = JSON.parse(scripts[0].split(marker)[1].slice(0,-1));
 const gallery = fs.readdirSync(path.resolve(dir, '../images/gallery')).filter(f => /\.(jpe?g|webp|png)$/i.test(f));
 assert.deepEqual(Array.from(portfolioData.photos, p => path.basename(p.src)).sort(), gallery.sort());
 for (const name of ['media/engraving.png', ...portfolioData.photos.map(p=>p.src), ...portfolioData.chapters.map(c=>c.image)]) {
@@ -28,8 +28,12 @@ for (const [name, uri] of Object.entries(assets)) {
   assert.ok(uri.startsWith('data:image/'), name);
   assert.ok(Buffer.from(uri.split(',')[1], 'base64').equals(fs.readFileSync(path.resolve(dir, name))), name);
 }
+const concepts = read(dir, 'concepts.html');
+assert.ok(concepts.includes('data-review') && concepts.includes('src="compare.js"'));
+assert.ok(read(out, 'concepts.html') === read(out, editions[0].url), 'Concept viewer must open on the first design');
 for (const entry of editions) {
   const {id, title, url} = entry;
+  assert.ok(concepts.includes('src="scenes/' + id + '.js"'), 'Missing concept ' + id);
   const source = read(dir, url);
   assert.ok(source.includes('src="scenes/' + id + '.js"'));
   for (const [, local] of source.matchAll(/(?:src|href)="([^"]+)"/g)) {

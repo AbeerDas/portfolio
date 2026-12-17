@@ -20,15 +20,16 @@ function css(file){return '<style>'+read(file).replace(/url\(([^)]+)\)/g,(_,src)
 const js=source=>'<script>'+source.replace(/<\/script/gi,'<\\/script')+'</script>';
 const subset=process.argv.slice(2);
 const data={...images,'media/engraving.png':eye};
-const main=js('window.reviewMode=true;window.bundledMedia='+JSON.stringify(data)+';window.studyArt={};');
+const main=js('window.bundledMedia='+JSON.stringify(data)+';');
 const cssFiles=['base.css','frame.css','compare.css'].map(css).join('\n');
 const catalog=window.editions.map(({id})=> {
   const source=read('scenes/'+id+'.js');
-  if(!/window\.drawStudy\s*=/.test(source))throw Error('No renderer '+id);
-  return js(source.replace(/window\.drawStudy\s*=/,'window.studyArt.'+id+' ='));
+  if(!source.includes('window.studyArt.'+id+' ='))throw Error('No renderer '+id);
+  return js(source);
 }).join('\n');
 const scripts=['editions.js','content.js','details.js','frame.js'].map(f=>js(read(f))).join('\n')+'\n'+catalog+'\n'+js(read('compare.js'));
-for(const e of [...window.editions,{id:'designs',title:'Motion studies',url:'portfolio.html'}]){
+const concepts={...window.editions[0],url:'concepts.html'};
+for(const e of [...window.editions,concepts,{id:'designs',title:'Motion studies',url:'portfolio.html'}]){
   if(subset.length&&!subset.includes(e.id))continue;
   const source=`<!doctype html>
 <html lang="en">
@@ -40,7 +41,7 @@ for(const e of [...window.editions,{id:'designs',title:'Motion studies',url:'por
 <title>Abeer Das · ${e.title}</title>
 ${cssFiles}
 </head>
-<body data-study="${e.id}">
+<body data-study="${e.id}" data-review>
 <noscript>Enable JavaScript to view Abeer Das’s motion portfolio.</noscript>
 ${main}
 ${scripts}

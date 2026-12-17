@@ -4,7 +4,7 @@
  * the bay. The landmarks, suspension cables and the little vehicle are meshes.
  * All distances are in model units; y is up, +z is the near quay.
  */
-window.drawStudy = function crossing(api) {
+window.studyArt.crossing = function crossing(api) {
   'use strict';
   const { stage, chapters, photos } = api;
   const root = document.documentElement;

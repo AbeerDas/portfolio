@@ -1,7 +1,7 @@
 /* Echo. A two-colour concert poster, typeset on a rolling press.
    The same print goes through two projections: turning metal slats above
    the waterline and the broken reflection underneath. */
-window.drawStudy = function drawEcho(api) {
+window.studyArt.echo = function drawEcho(api) {
   'use strict';
   const {stage, photos, chapters} = api;
   const ink = '#121211', paper = '#f4f3ed', red = '#ee351e';
@@ -408,6 +408,6 @@ window.drawStudy = function drawEcho(api) {
     reflect(current,next,f,t,x,y);
   }
   // A reduced-motion visit does not have a perpetual animation loop.
-  art.forEach(a=>a.image.addEventListener('load',()=>{ if(last?.reduced)paint(last); }));
+  art.forEach(a=>a.image.addEventListener('load',()=>{ if(stage.isConnected && last?.reduced)paint(last); }));
   return paint;
 };

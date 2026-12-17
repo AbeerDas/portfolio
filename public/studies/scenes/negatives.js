@@ -1,5 +1,5 @@
 /* Contact Sheet. Each exposure is a piece of the same continuous 35 mm strip. */
-window.drawStudy = function drawContactSheet(api) {
+window.studyArt.negatives = function drawContactSheet(api) {
   const { stage, photos, chapters } = api;
   const root = document.documentElement;
   root.style.setProperty("--ink", "#f7f5ec");
@@ -234,7 +234,7 @@ window.drawStudy = function drawContactSheet(api) {
     if (stillFrame && !pendingReveal) {
       pendingReveal = requestAnimationFrame(() => {
         pendingReveal = 0;
-        if (stillFrame && dirty) paint(stillFrame);
+        if (stage.isConnected && stillFrame && dirty) paint(stillFrame);
       });
     }
   }
@@ -257,7 +257,7 @@ window.drawStudy = function drawContactSheet(api) {
     burnEdge(g,frame,i);
     const image = new Image();
     image.decoding="async";
-    image.onload=()=>expose(g,image,frame.chapter);
+    image.onload=()=>{if(stage.isConnected)expose(g,image,frame.chapter)};
     image.src=frame.src;
     cache.set(i,film);
     return film;

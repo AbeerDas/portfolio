@@ -3,7 +3,7 @@
  * rooms. Each aperture clips the next one. Light, floor mirrors, exhibition
  * lettering and art all use the same projected room coordinates.
  */
-window.drawStudy = function chambre(api) {
+window.studyArt.chambre = function chambre(api) {
   'use strict';
   const { stage, chapters, photos } = api;
   const root = document.documentElement;
@@ -76,11 +76,11 @@ window.drawStudy = function chambre(api) {
   for (const src of new Set(urls)){
     const img=new Image();
     img.decoding='async';
-    img.onload=()=>{repaint=true;if(lastState?.reduced)frame(lastState);};
+    img.onload=()=>{repaint=true;if(stage.isConnected && lastState?.reduced)frame(lastState);};
     img.src=src;
     images.set(src,img);
   }
-  document.fonts?.ready.then(()=>{repaint=true;if(lastState?.reduced)frame(lastState);});
+  document.fonts?.ready.then(()=>{repaint=true;if(stage.isConnected && lastState?.reduced)frame(lastState);});
   const motes=Array.from({length:64},()=>[random(),random(),random(),random()]);
   function gradient(s,colors){
     colors.forEach((c,i)=>Array.isArray(c)?s.addColorStop(c[0],c[1]):s.addColorStop(i/(colors.length-1),c));

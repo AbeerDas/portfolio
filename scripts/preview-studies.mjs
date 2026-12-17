@@ -12,7 +12,7 @@ const server=createServer(async(req,res)=>{
   try {
     const {pathname}=new URL(req.url,'http://127.0.0.1');
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return}
-    if(['/', '/studies', '/studies/'].includes(pathname)){res.writeHead(302,{Location:'/studies/index.html'}).end();return}
+    if(['/', '/studies', '/studies/'].includes(pathname)){res.writeHead(302,{Location:'/studies/concepts.html'}).end();return}
     const name=resolve(root,'.'+decodeURIComponent(pathname));
     const type=mime[extname(name)];
     if(!name.startsWith(root)||!type||name.split(sep).some(part=>part.startsWith('.'))||!(await stat(name)).isFile()) throw Error('missing');
@@ -22,4 +22,4 @@ const server=createServer(async(req,res)=>{
   } catch {res.writeHead(404).end('Page not found')}
 });
 server.on('error',e=>{console.error(e.message);process.exitCode=1});
-server.listen(port,'127.0.0.1',()=>console.log('Portfolio previews at http://127.0.0.1:'+port+'/studies/index.html'));
+server.listen(port,'127.0.0.1',()=>console.log('Portfolio previews at http://127.0.0.1:'+port+'/studies/concepts.html'));

@@ -1,5 +1,5 @@
 /* Votive · A candle lantern turns a pair of skylines into a slide projector. */
-window.drawStudy = function drawVotive(api) {
+window.studyArt.votive = function drawVotive(api) {
   const {stage, chapters} = api;
   const root = document.documentElement;
   root.style.setProperty('--bg','#090907');
@@ -489,7 +489,7 @@ window.drawStudy = function drawVotive(api) {
   const stills=chapters.map((chapter,i)=>{
     if (i===0 || i===6) return null;
     const image=new Image();
-    image.onload=()=>{if(lastFrame?.reduced) draw(lastFrame);};
+    image.onload=()=>{if(stage.isConnected && lastFrame?.reduced) draw(lastFrame);};
     image.src=chapter.image;
     return image;
   });
@@ -632,7 +632,7 @@ window.drawStudy = function drawVotive(api) {
   }
   if(document.fonts)document.fonts.ready.then(()=>{
     lastSize='';
-    if(lastFrame?.reduced) draw(lastFrame);
+    if(stage.isConnected && lastFrame?.reduced) draw(lastFrame);
   });
   return draw;
 };

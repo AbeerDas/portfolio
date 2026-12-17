@@ -1,5 +1,5 @@
 /* Nocturne. An observation car between the Bay and Lake Ontario. */
-window.drawStudy = function drawNocturne(api) {
+window.studyArt.nocturne = function drawNocturne(api) {
   const { stage, chapters, photos } = api;
   const root = document.documentElement;
   root.style.setProperty('--bg','#070a0c');
@@ -578,6 +578,7 @@ window.drawStudy = function drawNocturne(api) {
     const img=new Image();
     img.decoding='async';
     img.onload=()=>{
+      if(!stage.isConnected)return;
       const photo=surface(1020,660);
       const s=Math.min(1020/img.naturalWidth,660/img.naturalHeight);
       const sw=img.naturalWidth*s,sh=img.naturalHeight*s;
@@ -610,7 +611,7 @@ window.drawStudy = function drawNocturne(api) {
       // Off-DOM images do not fire the host's captured document load event.
       if(still && !deferred) deferred=requestAnimationFrame(()=>{
         deferred=0;
-        if(still) draw(still);
+        if(still && stage.isConnected) draw(still);
       });
     };
     img.src=c.image;

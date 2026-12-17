@@ -1,7 +1,7 @@
 /* Oculus · the observer becomes the projector.
    The eye is a pair of intersecting spheres. Each camera ray bends at
    the cornea before reaching the iris. No external assets or libraries. */
-window.drawStudy = function oculus(api) {
+window.studyArt.oculus = function oculus(api) {
   'use strict';
   const {stage, chapters, photos}=api;
   const {sin,cos,min,max,hypot,abs,pow,round,floor}=Math;

@@ -1,4 +1,4 @@
-window.drawStudy = function({stage,chapters,photos,go,gallery}){
+window.studyArt.pupil = function({stage,chapters,photos,go,gallery}){
   // A macro view of the iris, painted once in polar coordinates. Three independent
   // rings model dilation. The visitor travels through the dark centre of each ring.
   const doc=document.documentElement.style;

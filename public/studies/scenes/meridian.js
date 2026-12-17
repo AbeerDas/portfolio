@@ -1,7 +1,7 @@
 /* Meridian · two local times on a single 24-hour dial.
    The globe, graticule and routes use the same orthographic camera.
    All artwork is rendered locally, including the stipple map. */
-window.drawStudy = function drawMeridian(api) {
+window.studyArt.meridian = function drawMeridian(api) {
   'use strict';
   const { stage, photos, chapters } = api;
   const root = document.documentElement;

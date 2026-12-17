@@ -1,4 +1,4 @@
-window.drawStudy = function({stage,photos,chapters,go,gallery}){
+window.studyArt.witness = function({stage,photos,chapters,go,gallery}){
   const style=document.documentElement.style;
   style.setProperty('--bg','#0a0b0a');style.setProperty('--ink','#f4f2e9');style.setProperty('--accent','#f6a46d');
   stage.innerHTML=`<style>

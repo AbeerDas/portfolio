@@ -1,5 +1,5 @@
 /* Selvedge · A continuous length of silk carries two flags in its hem. */
-window.drawStudy = function drawSelvedge(api) {
+window.studyArt.selvedge = function drawSelvedge(api) {
   const {stage, chapters, photos} = api;
   const root = document.documentElement;
   root.style.setProperty('--bg', '#080909');
@@ -378,7 +378,7 @@ window.drawStudy = function drawSelvedge(api) {
   // entirely in the 2D compositor, including in an offline file preview.
   function load(src) {
     const image = new Image();
-    image.onload=()=>{ if (lastFrame?.reduced) draw(lastFrame); };
+    image.onload=()=>{ if (stage.isConnected && lastFrame?.reduced) draw(lastFrame); };
     image.src=src;
     return image;
   }
