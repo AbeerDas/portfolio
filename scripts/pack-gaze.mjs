@@ -43,6 +43,21 @@ for (const item of [...projects, ...jobs]) {
   assert(markup.includes('href="#' + item.id + '"'));
   assert(markup.includes('data-view="' + item.id + '"'));
 }
+for (const project of projects) {
+  const reader = "read-" + project.id;
+  assert(
+    markup.includes('data-view="' + reader + '"'),
+    "Missing full case " + project.id,
+  );
+  assert(
+    markup.split('href="#' + reader + '"').length >= 3,
+    "Both the index and summary should link to " + reader,
+  );
+}
+assert.equal(
+  (markup.match(/data-chapter="/g) ?? []).length,
+  projects.length * 4,
+);
 for (const [i, photo] of photos.entries()) {
   assert(markup.includes('src="' + photo.src + '"'));
   assert(markup.includes('href="#photo-' + (i + 1) + '"'));

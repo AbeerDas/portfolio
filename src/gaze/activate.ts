@@ -169,7 +169,7 @@ export function activateGaze(root: HTMLElement) {
     if (current === "home") return direction > 0 ? sequence[0]! : "home";
     if (current === "contact")
       return direction > 0 ? "home" : sequence[sequence.length - 1]!;
-    if (current === "onepass") return "projects";
+    if (current === "onepass" || current === "archive") return "projects";
     if (current === "experience" || current === "projects") {
       return direction > 0
         ? sequence.find((id) => chapter(id) === current)!
@@ -199,15 +199,35 @@ export function activateGaze(root: HTMLElement) {
     el.href = "#" + id;
     el.querySelector("span")!.textContent = text;
   }
+  // Use a continuous native scroll surface for the short pieces. The index
+  // and each full-length article get their own reading surface instead.
+  const stories = ["home", ...sequence, "contact"];
+  const sheets = stories.map((id) => views.get(id)!);
+  const summary = select<HTMLAnchorElement>("[data-summary]");
+  let scrolling = 0;
+  let storyOffset = 0;
+
   function returnView() {
+    const parent = views.get(current)?.dataset.parent;
+    if (parent) return parent;
     const section = chapter(current);
     return section === "photos" || section === current ? "home" : section;
   }
+
   function nav() {
     const section = chapter(current);
     for (const a of sections) {
       if (a.dataset.jump === section) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
+    }
+    if (root.dataset.mode === "reader") {
+      const parent = returnView();
+      link(summary, parent, "Summary");
+      summary.setAttribute(
+        "aria-label",
+        "Back to the " + label(parent) + " summary",
+      );
+      return;
     }
     const onIndex = viewFor(current) === "work";
     link(back, returnView());
@@ -218,7 +238,7 @@ export function activateGaze(root: HTMLElement) {
       dest,
       onIndex
         ? current === "projects"
-          ? "Read the cases"
+          ? "Project summaries"
           : "Explore roles"
         : label(dest),
     );
@@ -231,7 +251,16 @@ export function activateGaze(root: HTMLElement) {
         : `${String(index + 1).padStart(2, "0")} / ${String(siblings.length).padStart(2, "0")}`;
   }
 
-  function showImage(index: number, source = false) {
+  function publish(id: string) {
+    current = id;
+    root.dataset.current = id;
+    mast.hidden = id === "home";
+    controls.hidden = id === "home" || root.dataset.mode === "reader";
+    if (!mast.hidden) nav();
+    syncGaze();
+  }
+
+  function showImage(index: number, fromURL = false) {
     photoIndex = (index + prints.length) % prints.length;
     const frame = album[photoIndex]!,
       photo = prints[photoIndex]!;
@@ -240,17 +269,72 @@ export function activateGaze(root: HTMLElement) {
     img.alt = photo.alt;
     select(".g-lightbox figcaption span").textContent =
       frame.dataset.place ?? photo.alt;
-    if (!source) address(frame.hash.slice(1), dialog.open);
-    if (!dialog.open) dialog.showModal();
-    select("[data-close]").focus({ preventScroll: true });
+    if (!fromURL) address(frame.hash.slice(1), dialog.open);
+    if (!dialog.open) {
+      dialog.showModal();
+      select("[data-close]").focus({ preventScroll: true });
+    }
   }
   function closeImage() {
     dialog.close();
     address(current, true);
   }
 
-  // Each route replaces the contents of the fixed stage. Only text that
-  // actually exceeds a small screen may scroll inside it.
+  function updateReadingPosition() {
+    scrolling = 0;
+    if (dialog.open || !main.clientHeight) return;
+    if (root.dataset.mode === "reader") {
+      const view = views.get(current)!;
+      const headings = Array.from(
+        view.querySelectorAll<HTMLElement>("section"),
+      );
+      const threshold =
+        main.getBoundingClientRect().top + main.clientHeight * 0.31;
+      let active = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top <= threshold) active = i;
+      });
+      if (main.scrollHeight - main.clientHeight - main.scrollTop < 3)
+        active = headings.length - 1;
+      view.querySelectorAll("[data-chapter]").forEach((button, i) => {
+        if (i === active) button.setAttribute("aria-current", "location");
+        else button.removeAttribute("aria-current");
+      });
+      return;
+    }
+    if (root.dataset.mode !== "stories") return;
+    const middle = main.scrollTop + main.clientHeight / 2;
+    const visible = sheets.find(
+      (el) => el.offsetTop + el.offsetHeight > middle,
+    );
+    if (!visible) return;
+    storyOffset = (main.scrollTop - visible.offsetTop) / visible.offsetHeight;
+    const id = visible.dataset.view;
+    if (!id || current === id) return;
+    preview();
+    publish(id);
+    address(id, true);
+  }
+  function syncReadingPosition() {
+    if (!scrolling) scrolling = requestAnimationFrame(updateReadingPosition);
+  }
+  main.addEventListener("scroll", syncReadingPosition, {
+    signal,
+    passive: true,
+  });
+  // Preserve the same part of the active story across rotation or a viewport resize.
+  function keepStoryPosition() {
+    if (root.dataset.mode === "stories") {
+      const view = views.get(current)!;
+      main.scrollTop = view.offsetTop + storyOffset * view.offsetHeight;
+    }
+    syncReadingPosition();
+  }
+  window.addEventListener("resize", keepStoryPosition, {
+    signal,
+    passive: true,
+  });
+
   function route(
     request: string,
     mode: "push" | "replace" | "url" = "push",
@@ -267,19 +351,24 @@ export function activateGaze(root: HTMLElement) {
       return;
     }
     if (dialog.open) dialog.close();
-    let id = request === "work" ? "projects" : request;
+    let id = request === "work" || request === "cases" ? "projects" : request;
     if (!views.has(viewFor(id))) id = "home";
     const view = views.get(viewFor(id))!;
-    const prior = views.get(viewFor(current));
-    if (prior && prior !== view) prior.hidden = true;
-    current = id;
+    const inFlow = stories.includes(id);
+    root.dataset.mode = inFlow
+      ? "stories"
+      : view.dataset.parent
+        ? "reader"
+        : "index";
+    views.forEach((el, key) => {
+      const hidden = inFlow ? !stories.includes(key) : el !== view;
+      if (el.hidden !== hidden) el.hidden = hidden;
+    });
     if (mode !== "url") address(id, mode === "replace");
-    root.dataset.current = current;
-    view.hidden = false;
-    mast.hidden = controls.hidden = current === "home";
-    if (current !== "home") nav();
-    syncGaze();
-    main.scrollTop = 0;
+    publish(id);
+    storyOffset = 0;
+    main.scrollTop = inFlow ? view.offsetTop : 0;
+    if (view.dataset.parent) updateReadingPosition();
     if (focus) {
       const title = view.querySelector<HTMLElement>(
         viewFor(id) === "work" ? "#" + id + " h2" : "h1,h2",
@@ -293,12 +382,20 @@ export function activateGaze(root: HTMLElement) {
       return;
     }
     const dest = neighbor(direction);
-    if (dest !== current)
-      route(
-        dest,
-        current === "home" || viewFor(current) === "work" ? "push" : "replace",
-      );
+    if (dest === current) return;
+    const i = stories.indexOf(current),
+      j = stories.indexOf(dest);
+    if (
+      !reduce.matches &&
+      i >= 0 &&
+      j >= 0 &&
+      Math.abs(i - j) === 1 &&
+      main.clientHeight
+    ) {
+      main.scrollTo({ top: sheets[j]!.offsetTop, behavior: "smooth" });
+    } else route(dest, i <= 0 ? "push" : "replace");
   }
+
   root.addEventListener(
     "click",
     (e) => {
@@ -366,7 +463,6 @@ export function activateGaze(root: HTMLElement) {
     { signal },
   );
 
-  const fits = () => main.scrollHeight <= main.clientHeight + 3;
   document.addEventListener(
     "keydown",
     (event) => {
@@ -397,105 +493,75 @@ export function activateGaze(root: HTMLElement) {
         }
         return;
       }
-      const keys = ["ArrowRight", "ArrowLeft"];
-      if (dialog.open || fits())
-        keys.push("ArrowDown", "ArrowUp", "PageDown", "PageUp");
-      const k = keys.indexOf(event.key);
-      if (k !== -1) {
+      if (!dialog.open && root.dataset.mode === "reader") return;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
-        if (!event.repeat) step(k % 2 ? -1 : 1);
+        if (!event.repeat) step(event.key === "ArrowRight" ? 1 : -1);
       }
     },
     { signal },
   );
 
-  // One deliberate gesture advances one composition. Let inertial trackpads
-  // settle before accepting another, and leave scrolling text alone.
-  let total = 0,
-    at = 0,
-    locked = false;
-  root.addEventListener(
-    "wheel",
-    (event) => {
-      if (event.ctrlKey || event.metaKey || dialog.open || !fits()) return;
-      const delta =
-        (Math.abs(event.deltaX) > Math.abs(event.deltaY)
-          ? event.deltaX
-          : event.deltaY) *
-        (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-      if (!delta) return;
-      event.preventDefault();
-      const now = performance.now();
-      if (now - at > 150) {
-        locked = false;
-        total = 0;
-      }
-      at = now;
-      if (locked) return;
-      if (Math.sign(total) !== Math.sign(delta)) total = 0;
-      total += delta;
-      if (Math.abs(total) >= 44) {
-        locked = true;
-        step(Math.sign(total));
-      }
-    },
-    { passive: false, signal },
-  );
-
+  // Touchscreen paging is confined to the enlarged photograph. Elsewhere,
+  // the browser owns the wheel, touch inertia, and vertical keyboard scroll.
   let touch: Touch | undefined;
-  root.addEventListener(
+  dialog.addEventListener(
     "touchstart",
     (event) => {
       touch = event.touches.length === 1 ? event.touches[0] : undefined;
     },
-    { signal, passive: true },
+    { passive: true, signal },
   );
-  root.addEventListener(
-    "touchcancel",
-    () => {
-      touch = undefined;
-    },
-    { signal },
-  );
-  root.addEventListener(
+  dialog.addEventListener(
     "touchend",
     (event) => {
       const end = event.changedTouches[0];
       if (!touch || !end || event.touches.length) return;
-      const x = touch.clientX - end.clientX,
-        y = touch.clientY - end.clientY;
+      const dx = touch.clientX - end.clientX,
+        dy = touch.clientY - end.clientY;
       touch = undefined;
-      if (Math.abs(x) > Math.max(48, Math.abs(y) * 1.35)) step(Math.sign(x));
-      else if (
-        !dialog.open &&
-        fits() &&
-        Math.abs(y) > Math.max(60, Math.abs(x) * 1.35)
-      )
-        step(Math.sign(y));
+      if (Math.abs(dx) > Math.max(42, 1.35 * Math.abs(dy))) step(Math.sign(dx));
     },
-    { signal, passive: true },
+    { passive: true, signal },
   );
 
-  all("[data-toggle]").forEach((button) => {
+  all("[data-chapter]").forEach((button) => {
     button.addEventListener(
       "click",
       () => {
-        const diagram = select("#" + button.getAttribute("aria-controls"));
-        const show = diagram.hidden;
-        const copy =
-          button.parentElement!.querySelector<HTMLElement>(".g-copy")!;
-        copy.hidden = show;
-        diagram.hidden = !show;
-        button.setAttribute("aria-expanded", String(show));
-        button
-          .querySelectorAll("span")
-          .forEach((el, i) => (el.hidden = show ? i === 0 : i === 1));
-        if (!fits() || main.scrollTop > 0)
-          (show ? diagram : copy).scrollIntoView({ block: "start" });
+        const chapter = select("#" + button.getAttribute("aria-controls"));
+        const top =
+          main.scrollTop +
+          chapter.getBoundingClientRect().top -
+          main.getBoundingClientRect().top -
+          mast.offsetHeight -
+          24;
+        main.scrollTo({ top, behavior: reduce.matches ? "instant" : "smooth" });
+        chapter.focus({ preventScroll: true });
       },
       { signal },
     );
   });
+  for (const example of all("[data-example]")) {
+    const buttons = Array.from(
+      example.querySelectorAll<HTMLElement>("[data-option]"),
+    );
+    const panes = Array.from(
+      example.querySelectorAll<HTMLElement>("[data-option-copy]"),
+    );
+    for (const button of buttons)
+      button.addEventListener(
+        "click",
+        () => {
+          for (const other of buttons)
+            other.setAttribute("aria-pressed", String(button === other));
+          for (const panel of panes)
+            panel.hidden = panel.id !== button.getAttribute("aria-controls");
+        },
+        { signal },
+      );
+  }
+
   function pause(kind: string) {
     all("[data-pause]").forEach((el) =>
       el.setAttribute("aria-pressed", String(el.dataset.pause === kind)),
@@ -531,6 +597,7 @@ export function activateGaze(root: HTMLElement) {
   route(location.hash.slice(1) || "home", "url", false);
   return () => {
     life.abort();
+    cancelAnimationFrame(scrolling);
     cancelAnimationFrame(frame);
     iris.remove();
     if (dialog.open) dialog.close();

@@ -19,10 +19,8 @@ export interface Project {
   caption: string;
   award?: { place: string; participants: number; event: string; url: string };
   subject: string;
-  title: string;
   description: string;
   role: string;
-  sections: readonly Source[];
   links: readonly Source[];
 }
 
@@ -42,26 +40,10 @@ export const projects: Project[] = [
       event: "Hack for Humanity",
       url: "https://hack-for-humanity-26.devpost.com/",
     },
-    subject:
-      "Eight agents check sustainability claims against evidence, including satellite imagery.",
-    title: "Did the forest grow back?",
+    subject: "Eight agents check sustainability claims.",
     description:
-      "When a company says it replanted a forest, we can look at the land. Sibyl links a sentence in a sustainability report to the evidence that supports or challenges it.",
-    role: "I designed and built the investigation interface, researched how to coordinate the agents and drew the system diagrams.",
-    sections: [
-      [
-        "From a sentence to a site",
-        "The first agent pulls a claim from a PDF. A second routes it to the right specialists. For a reforestation claim, the geography agent compares satellite images over time to measure changes in vegetation.",
-      ],
-      [
-        "What a picture can prove",
-        "Greener land alone can’t establish who planted the trees. The judge weighs the imagery alongside other sources. If the evidence is thin, it asks a specialist a narrower question or leaves the claim unresolved.",
-      ],
-      [
-        "Making the work visible",
-        "I wanted people to be able to follow one claim all the way through. I built a live view of the agents working and connected it to highlights in the original PDF. Our team won first place and Best Use of AI/ML.",
-      ],
-    ],
+      "Sibyl’s orchestrator routes sustainability claims to five agents. They check satellite imagery, legal disclosures, news, research and emissions figures.",
+    role: "I built a live graph where you can follow each agent’s findings back to the highlighted sentence in the PDF.",
     links: [
       ["Devpost", "https://devpost.com/software/sibyl-x8gpor"],
       ["GitHub", "https://github.com/HackForHumanity2026/Sibyl"],
@@ -69,29 +51,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "rosetta",
+    name: "Rosetta",
+    caption: "AI engineering",
+    award: {
+      place: "3rd",
+      participants: 276,
+      event: "HackHive",
+      url: "https://hackhive-2026.devpost.com/",
+    },
+    subject: "Live translation with citations from lecture notes.",
+    description:
+      "Rosetta translates live lectures. Tap a citation to open the exact page of your course notes.",
+    role: "I designed and built the frontend and worked on search. We cut citation lookup from nearly a second to under 150 ms.",
+    links: [
+      ["Devpost", "https://devpost.com/software/rosetta-hq6aby"],
+      ["GitHub", "https://github.com/AbeerDas/Rosetta-HackHive"],
+      ["Competition", "https://hackhive-2026.devpost.com/"],
+    ],
+  },
+  {
     id: "spellbook",
     name: "Spellbook",
-    caption: "Legal AI · 2026",
-    subject:
-      "A workflow builder that turns a lawyer’s instructions into a repeatable review.",
-    title: "When should a legal agent stop?",
+    caption: "Product engineering",
+    subject: "A workflow editor for contract review.",
     description:
-      "A lawyer reviewing an NDA may need to supply a file, choose which side they represent or confirm a name. I built the part of Spellbook that knows when to ask and where to pick up again.",
-    role: "I built the workflow engine and pitched and shipped the plain-English builder during my software engineering internship.",
-    sections: [
-      [
-        "The three pauses",
-        "I read through templates lawyers were already using. Their requests fell into three groups. They wanted to attach files, answer a question or fill in details. Those became three distinct steps in the editor.",
-      ],
-      [
-        "A reliable handoff",
-        "I kept the reusable template separate from each review’s progress. One completion call saves the current step and tells the interface exactly what to ask next. That cut the most frequent category of errors we tracked in Datadog by roughly half.",
-      ],
-      [
-        "From a sentence to a plan",
-        "Even our advisors found the manual setup hard to demonstrate. I built a conversational editor that drafts a validated plan, lets the lawyer revise it and checks that the last step delivers a document. The builder helped close a $100k+ enterprise contract.",
-      ],
-    ],
+      "Lawyers can describe an NDA review in plain English, edit the steps and reuse it on the next contract.",
+    role: "I built the editor and the agent that pauses for files or decisions. The editor helped close a $100k+ enterprise contract.",
     links: [
       ["Spellbook", "https://www.spellbook.legal"],
       [
@@ -105,65 +91,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "rosetta",
-    name: "Rosetta",
-    caption: "AI engineering",
-    award: {
-      place: "3rd",
-      participants: 276,
-      event: "HackHive",
-      url: "https://hackhive-2026.devpost.com/",
-    },
-    subject:
-      "Live lecture translation that points to the right page in a student’s notes.",
-    title: "A lecture in two languages.",
-    description:
-      "I wanted a student to hear a lecture in their own language and see the page the professor was talking about while it still mattered.",
-    role: "I wrote the product brief, designed the interface and worked on the frontend, retrieval and early backend architecture.",
-    sections: [
-      [
-        "One sentence, two paths",
-        "The browser transcribes the lecture. One path translates each sentence and reads it aloud. At the same time, a second path searches the course materials the student uploaded.",
-      ],
-      [
-        "Keeping up with the lecturer",
-        "Our first search used several sentences at once. By the time the citation arrived, the professor had moved on. We switched to one sentence at a time, extracted keywords locally and ranked a smaller set of matches. Citation time dropped from nearly a second to under 150 ms in our tests.",
-      ],
-      [
-        "After class",
-        "Students can turn the transcript and its citations into organized notes. During class, they can type a question in their own language and play it aloud in the language of the lecture. Our team placed third overall.",
-      ],
-    ],
-    links: [
-      ["Devpost", "https://devpost.com/software/rosetta-hq6aby"],
-      ["GitHub", "https://github.com/AbeerDas/Rosetta-HackHive"],
-      ["Competition", "https://hackhive-2026.devpost.com/"],
-    ],
-  },
-  {
     id: "uwmaps",
     name: "UW Maps",
-    caption: "Product design · 2024",
-    subject:
-      "A campus map that takes you past the front door and into the right classroom.",
-    title: "The last hundred metres.",
+    caption: "Product design",
+    subject: "Finding classrooms inside campus buildings.",
     description:
-      "In my first year at Waterloo I could find the right building and still be late. The part of the trip I needed help with was inside.",
-    role: "An independent, three-week design project. I ran the research, prioritized features and built the prototype.",
-    sections: [
-      [
-        "The starting point",
-        "I surveyed 35 people about navigating campus. Then I sat down with six students to hear what they did when a map stopped being useful.",
-      ],
-      [
-        "The decision",
-        "I asked 28 students to rank the ideas from those conversations. Classrooms came first, followed by study spaces and campus updates. I treated accessibility as a requirement throughout.",
-      ],
-      [
-        "The design",
-        "I designed the search around room numbers. Floor plans help students follow the trip indoors. Study spaces and information about closures stay available without getting in the way of the next class.",
-      ],
-    ],
+      "I designed a campus map that takes you past the building entrance and all the way to your classroom.",
+    role: "I surveyed 35 people, interviewed six students and had 28 rank the features. Finding classrooms came first.",
     links: [
       [
         "Research board",
@@ -191,26 +125,27 @@ export const jobs = [
     ],
   },
   {
-    id: "spellbook",
+    id: "spellbook-role",
     name: "Spellbook",
     role: "Software Engineer Intern",
     date: "Jan – May 2026",
     short: "Software engineering",
     href: "https://www.spellbook.legal",
-    headline: "Legal workflows",
-    detail: "I built the workflow engine and its conversational editor.",
+    headline: "A repeatable review for every contract.",
+    detail:
+      "I built the agent that runs a legal workflow, then shipped a way for lawyers to describe one in their own words. I also worked on company profiles, personalization and analytics.",
     links: [],
   },
   {
     id: "blueprint",
     name: "UW Blueprint",
-    role: "Technical Software Lead",
+    role: "Technical Lead",
     date: "Mar 2024 – Present",
-    short: "Technical lead",
+    short: "Technical Lead",
     href: "https://uwblueprint.org",
     headline: "The newspaper delivery route.",
     detail:
-      "I lead a team building a delivery tool for Beach Metro, a community newspaper in Toronto. It turns street addresses into walking routes and counts how many papers go in each bundle, saving volunteers hours on every issue.",
+      "I lead a team building a delivery tool for Beach Metro, a community newspaper. It turns street addresses into walking routes and counts how many papers go in each bundle, saving volunteers hours on every issue.",
     links: [["Beach Metro", "https://beachmetro.com"]],
   },
   {

@@ -79,7 +79,7 @@ export function Diagram({ id }: { id: Project["id"] }) {
           <>
             <Node x={49} y={111} label="Claims" width={86} />
             <Line head={head} d="M92 111H125" />
-            <Node x={169} y={111} label="Router" width={88} />
+            <Node x={169} y={111} label="Bron" width={88} />
             {[
               "Satellite data",
               "Legal standards",
@@ -179,7 +179,7 @@ export function Diagram({ id }: { id: Project["id"] }) {
         {
           {
             sibyl:
-              "Five specialists investigate a claim. The judge can send a specific gap back to the router.",
+              "Bron coordinates the five specialists. The dashed line sends requests for more evidence back to Bron.",
             rosetta:
               "Translation and citation search run in parallel. A slow document search never holds up the audio.",
             uwmaps:

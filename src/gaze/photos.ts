@@ -94,7 +94,7 @@ export const sets = [
   {
     id: "canada",
     title: "Canada",
-    ink: ["Banff", "Toronto"],
+    ink: ["Still", "In motion"],
     frames: [7, 12, 11, 13],
   },
 ] as const;

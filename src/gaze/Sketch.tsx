@@ -39,7 +39,6 @@ export function Eye() {
             </clipPath>
           </defs>
         </svg>
-        <div className="g-sclera" aria-hidden="true" />
         <div className="g-moving" aria-hidden="true" />
       </div>
     </figure>
@@ -67,7 +66,7 @@ function MarkArt({ name }: { name: MarkName }) {
           )}
         </g>
       );
-    case "spellbook":
+    case "spellbook-role":
       return (
         <g>
           <path d="M4 21 17 5H47L60 21 32 58Z M4 21H60 M17 5L32 58 47 5M21 21 32 5 43 21" />
@@ -155,7 +154,7 @@ export function Skyline() {
       stroke="currentColor"
       strokeLinejoin="round"
       fill="none"
-      aria-label="The Golden Gate Bridge and Toronto skyline"
+      aria-label="A suspension bridge and a city skyline"
       role="img"
     >
       <path
@@ -222,12 +221,12 @@ export function Flags() {
   return (
     <span className="g-flags">
       <svg viewBox="0 0 34 22" role="img" aria-label="Bangladesh">
-        <path d="M1 2C14 -2 20 7 33 2V20C20 25 14 15 1 20Z" fill="#245b4b" />
-        <ellipse cx="15" cy="10.5" rx="6.1" ry="6" fill="#b94232" />
+        <path d="M1 2C14 -2 20 7 33 2V20C20 25 14 15 1 20Z" fill="#006a4e" />
+        <ellipse cx="15" cy="10.5" rx="6.1" ry="6" fill="#f42a41" />
       </svg>
-      <svg viewBox="0 0 38 22" role="img" aria-label="Canada" fill="#ae322a">
+      <svg viewBox="0 0 38 22" role="img" aria-label="Canada" fill="#d52b1e">
         <path
-          fill="#fffcf5"
+          fill="#ffffff"
           stroke="#b3a69b"
           strokeWidth=".5"
           d="M1 2C16 -2 22 7 37 2V20C22 25 16 15 1 20Z"
