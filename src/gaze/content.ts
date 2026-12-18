@@ -115,12 +115,12 @@ export const featuredRoles = [
     ink: ["Evals", "Traces"],
     name: "Theory Ventures",
     role: "AI Engineering Intern",
-    date: "Sep 2026 – Present",
+    date: "Sep – Dec 2026",
     short: "AI engineering",
     href: "https://theory.ventures",
     headline: "Long-horizon agents and evals.",
     detail:
-      "I built an agent that runs for hours to find duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer.",
+      "I built a long-horizon agent that works alone on the hardest duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer.",
     links: [],
   },
   {
