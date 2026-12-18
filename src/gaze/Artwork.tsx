@@ -18,7 +18,10 @@ const art = {
   },
   rosetta: {
     prints: [
-      ["pipelines.webp", "Translation and retrieval in parallel"],
+      [
+        "pipelines.svg",
+        "How live translation and citation search run in parallel",
+      ],
       ["rosetta.webp", "Rosetta system architecture"],
       ["indexing.svg", "Overlapping passages with page references"],
       ["retrieval.svg", "From one sentence to three possible citations"],

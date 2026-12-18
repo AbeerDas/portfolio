@@ -43,8 +43,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     photoIndex = 0,
     coarse = false;
 
-  // Hold the copperplate and lashes still relative to each other. Only the iris
-  // is reprinted through the aperture, with a subtle independent breathing cycle.
+  // Keep the engraving at its printed size. Only the iris follows the pointer.
   const iris = original.cloneNode(false) as HTMLImageElement;
   iris.alt = "";
   select(".g-moving").appendChild(iris);
@@ -73,16 +72,13 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       0.17 * Math.cos(0.95 * clock) +
       0.14 * Math.sin(1.77 * clock) +
       (looking ? 0.27 : 0);
-    const dilation = 1.007 + 0.007 * Math.sin(0.98 * clock);
-    iris.style.transform = `translate3d(${dx.toFixed(3)}%,${dy.toFixed(3)}%,0) scale(${dilation.toFixed(4)})`;
+    iris.style.transform = `translate3d(${dx.toFixed(3)}%,${dy.toFixed(3)}%,0)`;
     frame = requestAnimationFrame(draw);
   }
   function syncGaze() {
     cancelAnimationFrame(frame);
-    if (reduce.matches || current !== "home" || document.hidden) {
-      iris.style.transform = "none";
-      return;
-    }
+    if (reduce.matches) iris.style.transform = "none";
+    if (reduce.matches || current !== "home" || document.hidden) return;
     last = performance.now();
     frame = requestAnimationFrame(draw);
   }
@@ -116,9 +112,9 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
   window.addEventListener("resize", placePreview, { signal });
   // Decode the next prints before their first visible step, without loading
   // the whole album on the cover or holding up the navigation.
-  function preparePhotos(id: string) {
+  function preparePrints(id: string) {
     const page = views.get(id);
-    if (page?.dataset.group !== "photos") return;
+    if (!page) return;
     for (const image of page.querySelectorAll<HTMLImageElement>(
       'img[loading="lazy"]',
     )) {
@@ -129,7 +125,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     }
   }
   function preview(item?: HTMLElement) {
-    if (item?.dataset.nav === "photos") preparePhotos("photos");
+    if (item?.dataset.nav === "photos") preparePrints("photos");
     for (const group of groups) {
       const active = group === item;
       group.querySelector("a")!.setAttribute("aria-expanded", String(active));
@@ -199,6 +195,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     }
   }
   function viewFor(id: string) {
+    if (id === "uoft" || id === "questrade") return "early-roles";
     return id === "projects" || id === "experience" ? "work" : id;
   }
   function chapter(id: string) {
@@ -215,7 +212,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
         : "home";
     }
     return (
-      sequence[sequence.indexOf(current) + direction] ??
+      sequence[sequence.indexOf(viewFor(current)) + direction] ??
       (direction < 0 ? "home" : "contact")
     );
   }
@@ -242,10 +239,11 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
   const summary = select<HTMLAnchorElement>("[data-summary]");
   const motion = features.createMotion(reduce);
   const reader = features.createReader(root, signal, motion.turn);
-  const viewer = features.createViewer(root, signal);
+  const viewer = features.createViewer(root, signal, motion.turn);
+  reduce.addEventListener?.("change", motion.clear, { signal });
 
   function returnView() {
-    const parent = views.get(current)?.dataset.parent;
+    const parent = views.get(viewFor(current))?.dataset.parent;
     if (parent) return parent;
     const section = chapter(current);
     return section === "photos" || section === current ? "home" : section;
@@ -283,7 +281,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
         : label(dest),
     );
     const siblings = sequence.filter((id) => chapter(id) === section);
-    const index = siblings.indexOf(current);
+    const index = siblings.indexOf(viewFor(current));
     select(".g-transport").hidden = index < 0;
     number.textContent =
       index < 0
@@ -297,11 +295,10 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     mast.hidden = id === "home";
     controls.hidden = id === "home";
     if (!mast.hidden) nav();
-    if (chapter(id) === "photos") {
-      preparePhotos(id);
-      preparePhotos(neighbor(-1));
-      preparePhotos(neighbor(1));
-    }
+    preparePrints(id);
+    if (chapter(id) === "photos") preparePrints(neighbor(-1));
+    if (id === "home" || id === "projects" || sequence.includes(viewFor(id)))
+      preparePrints(neighbor(1));
     syncGaze();
   }
 
@@ -366,7 +363,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     }
     const dest = neighbor(direction);
     if (dest !== current)
-      route(dest, sequence.includes(current) ? "replace" : "push");
+      route(dest, sequence.includes(viewFor(current)) ? "replace" : "push");
   }
 
   root.addEventListener(

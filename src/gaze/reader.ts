@@ -15,21 +15,20 @@ export function createReader(
   let leaves: Page[] = [];
   let index = 0;
 
-  function showFigure(art: HTMLElement, at: number) {
+  function showFigure(art: HTMLElement, at: number, direction = 0) {
     const prints = art.querySelectorAll<HTMLElement>("[data-figure]");
     const i = (at + prints.length) % prints.length;
     art.dataset.active = String(i);
     prints.forEach((el, j) => (el.hidden = j !== i));
+    if (direction) turn(prints[i]!, direction);
   }
   for (const btn of root.querySelectorAll<HTMLElement>("[data-art-step]")) {
     btn.addEventListener(
       "click",
       () => {
         const art = btn.closest<HTMLElement>("[data-art]")!;
-        showFigure(
-          art,
-          Number(art.dataset.active ?? 0) + Number(btn.dataset.artStep),
-        );
+        const dir = Number(btn.dataset.artStep);
+        showFigure(art, Number(art.dataset.active ?? 0) + dir, dir);
       },
       { signal },
     );
@@ -61,8 +60,7 @@ export function createReader(
     });
     const art = reader.querySelector<HTMLElement>("[data-art]")!;
     if (action !== "turn" || movedChapter) {
-      showFigure(art, entry.chapter);
-      if (animate) turn(art, dir);
+      showFigure(art, entry.chapter, animate ? dir : 0);
     }
     previous.disabled = index === 0;
     forward.disabled = index === leaves.length - 1;

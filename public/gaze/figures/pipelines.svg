@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">One sentence, two paths</title>
+  <desc id="description">Web Speech transcribes the lecture. In parallel, Haiku translates the sentence for ElevenLabs to read aloud, and a search compares it to indexed passages from the course PDFs. TinyBERT reranks the matches. Up to three citations stay with the transcript.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <style>
+      text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+      .label { fill:#006d69; font:19px 'Courier New', monospace }
+      .heading { font:44px Georgia, 'Times New Roman', serif }
+      .strong { font-weight:700; font-size:27px }
+      .flow { fill:none; stroke:#263731; stroke-width:2.4; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="900" height="600" fill="#f1f8f6"/>
+  <text class="label" x="38" y="45">ROSETTA</text>
+  <text class="label" x="862" y="45" text-anchor="end">00 / OVERVIEW</text>
+  <path d="M38 62H862" stroke="#006d69" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">One sentence, two paths</text>
+
+  <g text-anchor="middle">
+    <path d="M48 185v8m8-14v20m8-30v40m8-29v18m8-13v8m8-28v48m8-59v70m8-55v40m8-34v28m8-18v8m8-12v16m8-28v40m8-51v62m8-42v22m8-16v10m8-9v8" fill="none" stroke="#006d69" stroke-width="4"/>
+    <text x="108" y="248">Lecture audio</text>
+    <path class="flow" d="M186 197H246"/>
+    <rect x="248" y="150" width="320" height="95" fill="#c6ece1"/>
+    <text class="strong" x="408" y="190">Live transcript</text>
+    <text x="408" y="222">Web Speech API</text>
+    <rect x="618" y="150" width="244" height="95" fill="#fff" stroke="#006d69" stroke-width="1.5"/>
+    <text class="strong" x="740" y="190">Course PDFs</text>
+    <text x="740" y="222">Indexed passages</text>
+
+    <path class="flow" d="M316 245V268H225V300"/>
+    <path class="flow" d="M500 245V268H551V300"/>
+    <path class="flow" d="M740 245V300"/>
+    <rect x="38" y="302" width="374" height="133" fill="#c9e2ef"/>
+    <text class="strong" x="225" y="341">Translate the sentence</text>
+    <text x="225" y="379">Claude Haiku via OpenRouter</text>
+    <text x="225" y="410">ElevenLabs text to speech</text>
+    <rect x="456" y="302" width="406" height="133" fill="#fae4cc"/>
+    <text class="strong" x="659" y="341">Find the source</text>
+    <text x="659" y="379">KeyBERT + BGE → ChromaDB</text>
+    <text x="659" y="410">TinyBERT reranks matches</text>
+    <path class="flow" d="M225 435V488"/>
+    <path class="flow" d="M659 435V488"/>
+  </g>
+  <g stroke="#006d69" stroke-width="3.5" fill="none">
+    <path d="M59 541v-12a30 30 0 0 1 60 0v12"/>
+    <path d="M59 531h12v24H59zM107 531h12v24h-12z" fill="#c9e2ef"/>
+  </g>
+  <text class="strong" x="142" y="526">Translated audio</text>
+  <text x="142" y="558">In your headphones</text>
+  <g fill="white" stroke="#006d69" stroke-width="1.5">
+    <path d="M502 518h36v46h-36z"/>
+    <path d="M488 508h36v46h-36z"/>
+    <path d="M474 498h36v46h-36z"/>
+    <path d="M481 510h22m-22 9h22m-22 9h14"/>
+  </g>
+  <text class="strong" x="561" y="526">Up to 3 citations</text>
+  <text x="561" y="558">Saved with the transcript</text>
+</svg>

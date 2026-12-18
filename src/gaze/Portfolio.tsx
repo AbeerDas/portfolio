@@ -5,6 +5,8 @@ import {
   degree,
   school,
   jobs,
+  featuredRoles,
+  earlyRoles,
   links,
   outcome,
   projects,
@@ -68,7 +70,7 @@ function Cover() {
                   aria-expanded="false"
                   aria-controls={"quick-" + key}
                 >
-                  {label}
+                  {key === "projects" ? "Technical Writing" : label}
                 </a>
                 <div className="g-quick" id={"quick-" + key} hidden>
                   {key === "projects" &&
@@ -79,7 +81,7 @@ function Cover() {
                       </a>
                     ))}
                   {key === "experience" &&
-                    jobs.slice(0, 4).map((j) => (
+                    featuredRoles.map((j) => (
                       <a href={"#" + j.id} key={j.id}>
                         <span>{j.name}</span>
                         <small>{j.short}</small>
@@ -269,7 +271,7 @@ function Case({ project: p }: { project: Project }) {
 function Roles() {
   return (
     <>
-      {jobs.map((j) => (
+      {featuredRoles.map((j) => (
         <article
           key={j.id}
           data-view={j.id}
@@ -303,6 +305,29 @@ function Roles() {
           </div>
         </article>
       ))}
+      <section
+        className="g-pair"
+        data-view="early-roles"
+        data-sequence="U of T & Questrade"
+        data-group="experience"
+        aria-label="2024 internships"
+        hidden
+      >
+        {earlyRoles.map((j) => (
+          <article key={j.id} id={j.id}>
+            <div className="g-pair-mark">
+              <Mark name={j.id} />
+              <Print first={j.ink[0]} second={j.ink[1]} />
+            </div>
+            <p className="g-kicker">{j.date}</p>
+            <h2 tabIndex={-1}>
+              <External name={j.name} href={j.href} />
+            </h2>
+            <p className="g-role">{j.role}</p>
+            <p className="g-deck">{j.detail}</p>
+          </article>
+        ))}
+      </section>
     </>
   );
 }

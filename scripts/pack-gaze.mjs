@@ -37,6 +37,8 @@ const { photos } = require("../build/gaze-render/src/gaze/photos.js");
 const {
   projects,
   jobs,
+  earlyRoles,
+  featuredRoles,
   bio,
 } = require("../build/gaze-render/src/gaze/content.js");
 const types = {
@@ -59,8 +61,23 @@ function embed(path) {
 const markup = renderToStaticMarkup(createElement(Portfolio));
 for (const item of [...projects, ...jobs]) {
   assert(markup.includes('href="#' + item.id + '"'));
+}
+for (const item of [...projects, ...featuredRoles]) {
   assert(markup.includes('data-view="' + item.id + '"'));
 }
+const paired = markup
+  .split('data-view="early-roles"')[1]
+  ?.split("</section>")[0];
+for (const role of earlyRoles) {
+  assert(
+    paired?.includes('id="' + role.id + '"'),
+    "Missing shared role " + role.id,
+  );
+}
+assert.equal(
+  (markup.match(/data-group="experience"/g) ?? []).length,
+  featuredRoles.length + 1,
+);
 for (const project of projects) {
   const reader = "read-" + project.id;
   assert(

@@ -1,6 +1,10 @@
 // One full-screen viewer for photo prints and project figures. Drag to inspect
 // small diagram labels without introducing a nested scrolling region.
-export function createViewer(root: HTMLElement, signal: AbortSignal) {
+export function createViewer(
+  root: HTMLElement,
+  signal: AbortSignal,
+  turn: (el: HTMLElement, dir: number) => void,
+) {
   const dialog = root.querySelector<HTMLDialogElement>("dialog")!;
   const area = dialog.querySelector<HTMLElement>(".g-zoom-area")!;
   const image = area.querySelector("img")!;
@@ -41,6 +45,7 @@ export function createViewer(root: HTMLElement, signal: AbortSignal) {
     paint();
   }
   function show(at: number) {
+    const direction = dialog.open && at < index ? -1 : 1;
     index = (at + files.length) % files.length;
     const original = files[index]!;
     image.src = original.src;
@@ -56,6 +61,7 @@ export function createViewer(root: HTMLElement, signal: AbortSignal) {
     x = y = 0;
     drag = undefined;
     paint();
+    turn(image, direction);
   }
   zoom.addEventListener("click", () => magnify(), { signal });
   area.addEventListener(

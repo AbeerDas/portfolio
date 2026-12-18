@@ -99,7 +99,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const jobs = [
+export const featuredRoles = [
   {
     id: "theory",
     ink: ["Evals", "Traces"],
@@ -111,11 +111,7 @@ export const jobs = [
     headline: "Long-horizon agents and evals.",
     detail:
       "I built an agent that runs for hours to find duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer.",
-    links: [
-      ["Attio", "https://attio.com"],
-      ["Notion", "https://www.notion.com"],
-      ["Sail", "https://sailresearch.com"],
-    ],
+    links: [],
   },
   {
     id: "spellbook-role",
@@ -159,6 +155,9 @@ export const jobs = [
       "I built a Python pipeline that turns S3 uploads into application documents. I also automated checks against Canadian immigration rules, cutting over 30 minutes from each visitor visa application.",
     links: [],
   },
+] as const;
+
+export const earlyRoles = [
   {
     id: "uoft",
     ink: ["Access", "Records"],
@@ -167,7 +166,6 @@ export const jobs = [
     date: "Sep – Dec 2024",
     short: "Backend engineering",
     href: "https://www.utoronto.ca",
-    headline: "Student records behind one sign-in.",
     detail:
       "I split a single student financial records API into independent services. Students could still reach them through the university’s existing sign-in.",
     links: [],
@@ -180,12 +178,13 @@ export const jobs = [
     date: "Jan – Apr 2024",
     short: "UX research",
     href: "https://www.questrade.com",
-    headline: "How people make financial decisions.",
     detail:
       "I interviewed customers and ran usability tests, card sorts and A/B tests for Questrade’s trading, auto insurance and mortgage products.",
     links: [],
   },
 ] as const;
+
+export const jobs = [...featuredRoles, ...earlyRoles] as const;
 
 export const archive = [
   [
