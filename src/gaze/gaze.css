@@ -355,7 +355,7 @@ body:has(#gaze) {
   background: var(--paper);
 }
 .g-negative .g-eye {
-  filter: grayscale(1) invert(1);
+  filter: invert(1);
   mix-blend-mode: screen;
 }
 .g-negative .g-intro h1 {
@@ -429,7 +429,6 @@ body:has(#gaze) {
   width: 33%;
   aspect-ratio: 1.48;
   background: 50% / cover;
-  filter: grayscale(1);
 }
 .g-quick-prints a:nth-child(1) {
   left: 1%;
@@ -686,7 +685,6 @@ body:has(#gaze) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.09);
   display: block;
 }
 .g-snap:focus-visible {
@@ -888,7 +886,6 @@ body:has(#gaze) {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(1);
 }
 .g-lightbox figcaption {
   display: flex;
@@ -1635,11 +1632,6 @@ body:has(#gaze) {
   width: 100%;
   height: 100%;
   min-height: 0;
-  filter: grayscale(1);
-  transition: filter 0.32s;
-}
-.g-plate-open:is(:hover, :focus-visible) img {
-  filter: none;
 }
 .g-plate-caption {
   display: flex;
@@ -1695,9 +1687,6 @@ body:has(#gaze) {
 }
 .g-zoom-area.is-zoomed:active {
   cursor: grabbing;
-}
-.g-dialog[data-kind="art"] .g-zoom-area img {
-  filter: none;
 }
 
 /* A case is paginated at paragraph boundaries. The type column has a

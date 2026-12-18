@@ -1,8 +1,14 @@
 import { createMotion } from "./motion";
 import { createViewer } from "./viewer";
 import { createReader } from "./reader";
+import { createWheelStep } from "./wheel";
 
-export const helpers = { createMotion, createViewer, createReader };
+export const helpers = {
+  createMotion,
+  createViewer,
+  createReader,
+  createWheelStep,
+};
 export function activateGaze(root: HTMLElement) {
   return mountGaze(root, helpers);
 }
@@ -449,13 +455,50 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     { signal },
   );
 
-  // Only horizontal swipes turn a page. Vertical gestures never move the scene.
+  // Keep scrolling within the current scene, case study or open image viewer.
+  function gesture(direction: number) {
+    if (!dialog.open && current === "contact" && direction > 0) return;
+    step(direction);
+  }
+  function inspecting() {
+    return (
+      (dialog.open && viewer.zoomed()) ||
+      (window.visualViewport?.scale ?? 1) > 1
+    );
+  }
+  const wheelStep = features.createWheelStep();
+  root.addEventListener(
+    "wheel",
+    (event) => {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.shiftKey ||
+        inspecting()
+      )
+        return;
+      const unit =
+        event.deltaMode === 1
+          ? 32
+          : event.deltaMode === 2
+            ? window.innerHeight
+            : 1;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (event.cancelable) event.preventDefault();
+      const direction = wheelStep(event.deltaY * unit, event.timeStamp);
+      if (direction) gesture(direction);
+    },
+    { passive: false, signal },
+  );
+
   let touch: Touch | undefined;
   root.addEventListener(
     "touchstart",
     (event) => {
       touch =
-        !(dialog.open && viewer.zoomed()) && event.touches.length === 1
+        !inspecting() && event.touches.length === 1
           ? event.touches[0]
           : undefined;
     },
@@ -469,9 +512,20 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       const dx = touch.clientX - end.clientX,
         dy = touch.clientY - end.clientY;
       touch = undefined;
-      if (Math.abs(dx) > Math.max(42, 1.35 * Math.abs(dy))) step(Math.sign(dx));
+      if (inspecting()) return;
+      if (Math.abs(dy) > Math.max(42, 1.2 * Math.abs(dx)))
+        gesture(Math.sign(dy));
+      else if (Math.abs(dx) > Math.max(42, 1.2 * Math.abs(dy)))
+        step(Math.sign(dx));
     },
     { passive: true, signal },
+  );
+  root.addEventListener(
+    "touchcancel",
+    () => {
+      touch = undefined;
+    },
+    { signal },
   );
 
   for (const example of all("[data-example]")) {

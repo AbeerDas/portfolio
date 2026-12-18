@@ -1,8 +1,10 @@
 # abeerkdas.com
 
-Gaze runs on a single screen. Open Projects or Experience for the index. Select a title for a short summary or choose Read case for the full write-up. Use the arrows, left and right keys or a horizontal swipe to move between pages. Vertical gestures leave the screen in place.
+Gaze runs on a single screen. Scroll down or swipe up to transition to the next scene. Scroll up or swipe down to go back. The arrows, left and right keys and horizontal swipes work too.
 
-Each case has an overview and four chapters. The reader measures complete paragraphs and figures to fit the screen. Hover over a screenshot to see it in color, click it to open the viewer, then click to zoom and drag to pan. The arrows by the caption cycle through the original figures. Escape closes the viewer or returns to the previous level. Click the pupil to invert the cover. Reduced motion disables the eye movement, title transitions and falling prints.
+Open Projects or Experience for the index. Select a title for a short summary or choose Read case for the full write-up. Inside a case, scrolling turns one page at a time and stops at either end. In the image viewer, it changes images until you zoom in.
+
+Each case has an overview and four chapters. The reader measures complete paragraphs and figures to fit the screen. Photos and figures keep their original colors. Click an image to open the viewer, then click to zoom and drag to pan. The arrows by the caption cycle through the original figures. Escape closes the viewer or returns to the previous level. Click the pupil to invert the cover. Reduced motion disables the eye movement, title transitions and falling prints.
 
 Run `npm ci` and `npm run dev` to work on the Next.js site. Run `npm run type-check` and `npm run build` to check the production build.
 

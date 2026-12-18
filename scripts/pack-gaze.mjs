@@ -20,6 +20,19 @@ const {
   mountGaze,
   helpers,
 } = require("../build/gaze-render/src/gaze/activate.js");
+
+// A trackpad flick can generate dozens of wheel events. Its tail must not
+// advance a second page, even if it outlasts the page animation.
+const wheel = helpers.createWheelStep();
+const flick = [3, 8, 18, 50, 80, 54, 36, 31, 23, 16, 9, 5, 3, 2, 1];
+assert.deepEqual(
+  flick.map((delta, i) => wheel(delta, i * 32)).filter(Boolean),
+  [1],
+);
+assert.equal(wheel(40, 470), 1, "A fresh flick interrupts the previous tail");
+assert.equal(wheel(-55, 520), -1, "Reversing direction responds immediately");
+assert.equal(wheel(-500, 820), -1, "A large wheel step turns just one page");
+
 const { photos } = require("../build/gaze-render/src/gaze/photos.js");
 const {
   projects,
