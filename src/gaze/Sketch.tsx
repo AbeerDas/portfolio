@@ -240,22 +240,3 @@ export function Flags() {
     </span>
   );
 }
-
-export function Candle() {
-  return (
-    <svg
-      viewBox="0 0 35 49"
-      aria-hidden="true"
-      stroke="currentColor"
-      fill="none"
-      strokeWidth="1.4"
-    >
-      <path
-        className="g-flame"
-        fill="currentColor"
-        d="M17 15Q9 12 18 2Q17 7 21 9Q24 13 17 15Z"
-      />
-      <path d="M10 40V19Q18 16 25 19V40M10 20Q18 23 25 20M18 19L17 14M3 40Q4 48 18 47Q31 48 32 40Q17 44 3 40ZM22 25V38M20 30V39" />
-    </svg>
-  );
-}

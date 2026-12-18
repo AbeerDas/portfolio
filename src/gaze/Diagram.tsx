@@ -51,13 +51,17 @@ function Line({
   );
 }
 
-export function Diagram({ id }: { id: Project["id"] }) {
+export function Diagram({
+  id,
+}: {
+  id: Extract<Project["id"], "uwmaps" | "spellbook">;
+}) {
   const head = "pointer-" + id;
   return (
     <figure className="g-diagram">
       <svg
         aria-hidden="true"
-        viewBox={id === "sibyl" ? "0 0 520 268" : "0 0 520 194"}
+        viewBox="0 0 520 194"
         textAnchor="middle"
         fontSize="15"
       >
@@ -75,34 +79,6 @@ export function Diagram({ id }: { id: Project["id"] }) {
             <path d="M0 1 10 5 0 9 3 5Z" fill="currentColor" />
           </marker>
         </defs>
-        {id === "sibyl" && (
-          <>
-            <Node x={49} y={111} label="Claims" width={86} />
-            <Line head={head} d="M92 111H125" />
-            <Node x={169} y={111} label="Bron" width={88} />
-            {[
-              "Satellite data",
-              "Legal standards",
-              "News",
-              "Research",
-              "Arithmetic",
-            ].map((name, i) => {
-              const y = 23 + i * 44;
-              return (
-                <g key={name}>
-                  <Line head={head} d={`M213 111C240 111 231 ${y} 259 ${y}`} />
-                  <Node label={name} x={321} y={y} width={124} />
-                  <Line head={head} d={`M383 ${y}C408 ${y} 401 111 429 111`} />
-                </g>
-              );
-            })}
-            <Node x={471} y={111} width={84} label="Judge" />
-            <Line head={head} secondary d="M471 127V242H169V127" />
-            <text x="320" y="233" fill="var(--accent)">
-              Request more evidence
-            </text>
-          </>
-        )}
         {id === "spellbook" && (
           <>
             <Node x={53} y={97} width={96} label="Template" />
@@ -126,24 +102,6 @@ export function Diagram({ id }: { id: Project["id"] }) {
             <Node x={470} y={97} width={88} label="Resume" />
             <text x="325" y="13" fill="var(--accent)" fontStyle="italic">
               When needed
-            </text>
-          </>
-        )}
-        {id === "rosetta" && (
-          <>
-            <Node x={66} y={76} width={112} label="Transcript" />
-            <Node x={66} y={162} width={112} label="Course PDFs" />
-            <Line head={head} d="M122 76C158 76 151 33 193 33" />
-            <Line head={head} d="M122 76C158 76 151 119 193 119" />
-            <Line head={head} d="M122 162C158 162 151 119 193 119" />
-            <Node x={254} y={33} label="Translate" width={122} />
-            <Node x={254} y={119} label="Find passages" width={122} />
-            <Line head={head} d="M315 33H376" />
-            <Line head={head} d="M315 119H376" />
-            <Node x={443} y={33} label="Spoken audio" width={134} />
-            <Node x={443} y={119} label="Page citations" width={134} />
-            <text x="443" y="160" fill="var(--accent)">
-              Under 150 ms
             </text>
           </>
         )}
@@ -178,10 +136,6 @@ export function Diagram({ id }: { id: Project["id"] }) {
       <figcaption>
         {
           {
-            sibyl:
-              "Bron coordinates the five specialists. The dashed line sends requests for more evidence back to Bron.",
-            rosetta:
-              "Translation and citation search run in parallel. A slow document search never holds up the audio.",
             uwmaps:
               "Students helped define the problem, describe what they needed and rank the proposed features.",
             spellbook:

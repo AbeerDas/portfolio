@@ -11,7 +11,8 @@ import {
   type Project,
 } from "./content";
 import { photos, sets } from "./photos";
-import { Arrow, Candle, Eye, Flags, Mark, Skyline } from "./Sketch";
+import { Arrow, Eye, Flags, Mark, Skyline } from "./Sketch";
+import { Artwork, Print } from "./Artwork";
 import { Study } from "./Study";
 
 function External({ name, href }: { name: string; href: string }) {
@@ -34,21 +35,6 @@ function Contacts() {
         <External key={name} name={name} href={href} />
       ))}
     </div>
-  );
-}
-
-// Decorative overprint. The readable caption stays outside the stamped text.
-function Print({ first, second }: { first: string; second: string }) {
-  return (
-    <span className="g-print" aria-hidden="true">
-      {[first, second].map((word, i) => (
-        <span key={i}>
-          {[0, 1, 2, 3].map((n) => (
-            <b key={n}>{word}</b>
-          ))}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -135,7 +121,8 @@ function Masthead() {
   return (
     <header className="g-mast" hidden>
       <a className="g-name" href="#home" aria-label="Abeer Das, home">
-        Abeer Das
+        <span>Abeer Das</span>
+        <span aria-hidden="true">AD</span>
       </a>
       <a data-summary className="g-return" href="#projects">
         <Arrow />
@@ -156,35 +143,20 @@ function Masthead() {
   );
 }
 
-function OtherProjects({ compact = false }: { compact?: boolean }) {
+function OtherProjects() {
   return (
-    <ul className={compact ? "g-archive-inline" : "g-archive-all"}>
+    <ul className="g-archive-all">
       {archive.map(([name, summary, href]) => (
         <li key={name}>
-          <a
-            href={href}
-            title={summary}
-            target={href.startsWith("#") ? undefined : "_blank"}
-            rel="noopener noreferrer"
-          >
-            <span>{name}</span>
-            {!compact && <small>{summary}</small>}
-            {!href.startsWith("#") && <Arrow out />}
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            <span>
+              {name} [{summary}]
+            </span>
+            <Arrow out />
           </a>
         </li>
       ))}
     </ul>
-  );
-}
-
-function Result({ project: p }: { project: Project }) {
-  return p.award ? (
-    <span className="g-result">
-      <strong>{p.award.place} place</strong>
-      <span>{p.award.participants} participants</span>
-    </span>
-  ) : (
-    <span className="g-field">{p.caption}</span>
   );
 }
 
@@ -197,29 +169,38 @@ function Work() {
           {projects.map((p) => (
             <li key={p.id}>
               <a href={"#" + p.id} className="g-feature">
-                <div>
-                  <h3>{p.name}</h3>
-                  <Result project={p} />
-                </div>
-                <p>{p.subject}</p>
+                <span>
+                  {p.name}
+                  {p.award && (
+                    <>
+                      {" "}
+                      [{p.award.place} place
+                      <span className="g-entrants">
+                        {" "}
+                        · {p.award.participants} participants
+                      </span>
+                      ]
+                    </>
+                  )}
+                </span>
               </a>
               <a
                 href={"#read-" + p.id}
                 className="g-study-link"
                 aria-label={"Read the " + p.name + " case study"}
               >
-                <span>
-                  {p.id === "uwmaps" ? "Read design case" : "Read case"}
-                </span>
+                <span>Read case</span>
                 <Arrow />
               </a>
             </li>
           ))}
+          <li>
+            <a className="g-more" href="#archive">
+              <span>Other projects [{archive.length}]</span>
+              <Arrow />
+            </a>
+          </li>
         </ol>
-        <a className="g-more" href="#archive">
-          <span>Other projects ({archive.length})</span>
-          <Arrow />
-        </a>
       </div>
       <div id="experience">
         <h2 tabIndex={-1}>Experience</h2>
@@ -228,20 +209,13 @@ function Work() {
             <li key={j.id}>
               <a className="g-position" href={"#" + j.id}>
                 <Mark name={j.id} />
-                <div>
-                  <h3>{j.name}</h3>
-                  <p>{j.role}</p>
-                </div>
-                <small>{j.date}</small>
+                <span>{j.name}</span>
+                <span>{j.role}</span>
               </a>
             </li>
           ))}
         </ol>
       </div>
-      <aside className="g-archive">
-        <h3>Other projects</h3>
-        <OtherProjects compact />
-      </aside>
     </section>
   );
 }
@@ -256,9 +230,26 @@ function Case({ project: p }: { project: Project }) {
       hidden
     >
       <div className="g-lead">
-        <Result project={p} />
-        <h2 tabIndex={-1}>{p.name}</h2>
+        <h2 tabIndex={-1}>
+          {p.name}
+          {p.award && <span>[{p.award.place} place]</span>}
+        </h2>
+        <p className="g-kicker">
+          {p.award
+            ? p.award.event + " · " + p.award.participants + " participants"
+            : p.caption}
+        </p>
+        <div className="g-abstract">
+          <p>{p.description}</p>
+          <p>{p.role}</p>
+        </div>
         <div className="g-links">
+          <a className="g-read" href={"#read-" + p.id}>
+            <span>
+              {p.id === "uwmaps" ? "Read the design case" : "Read full case"}
+            </span>
+            <Arrow />
+          </a>
           {p.links
             .filter(([name]) => name !== "Competition")
             .map(([name, href]) => (
@@ -266,18 +257,7 @@ function Case({ project: p }: { project: Project }) {
             ))}
         </div>
       </div>
-      <div className="g-abstract">
-        <p>{p.description}</p>
-        <p>{p.role}</p>
-        <a className="g-read" href={"#read-" + p.id}>
-          <span>
-            {p.id === "uwmaps"
-              ? "Read the design case"
-              : "Read the full case study"}
-          </span>
-          <Arrow />
-        </a>
-      </div>
+      <Artwork id={p.id} cover />
     </article>
   );
 }
@@ -315,7 +295,7 @@ function Roles() {
           </div>
           <div className="g-insignia">
             <Mark name={j.id} />
-            <Print first={j.name} second={j.date.split(" – ")[0] ?? j.date} />
+            <Print first={j.ink[0]} second={j.ink[1]} />
           </div>
         </article>
       ))}
@@ -393,15 +373,6 @@ function Contact() {
         <Skyline />
         <div className="g-symbols">
           <Flags />
-          <button
-            data-candle
-            type="button"
-            title="Light the candle"
-            aria-label="Light the candle"
-            aria-pressed="false"
-          >
-            <Candle />
-          </button>
         </div>
       </div>
     </section>
@@ -434,7 +405,7 @@ function Controls() {
 
 export default function Portfolio() {
   return (
-    <div id="gaze" data-current="home" data-mode="stories">
+    <div id="gaze" data-current="home" data-mode="stage">
       <main>
         <Masthead />
         <Cover />
@@ -452,18 +423,7 @@ export default function Portfolio() {
           <Case key={p.id} project={p} />
         ))}
         <Roles />
-        <article
-          className="g-onepass"
-          data-view="onepass"
-          data-group="projects"
-          hidden
-        >
-          <h2 tabIndex={-1}>OnePass</h2>
-          <p className="g-deck">
-            I built OnePass with Next.js and Firebase to generate passwords,
-            check their strength and store them in one place.
-          </p>
-        </article>
+
         <Photographs />
         <Contact />
         {projects.map((project) => (
@@ -473,25 +433,26 @@ export default function Portfolio() {
       </main>
       <dialog aria-label="Photograph" className="g-dialog">
         <figure className="g-lightbox">
-          <img alt="" />
+          <div className="g-zoom-area">
+            <img alt="" draggable={false} />
+          </div>
           <figcaption>
             <button
               type="button"
               data-image-step="-1"
-              aria-label="Previous photograph"
+              aria-label="Previous image"
             >
               <Arrow />
             </button>
             <span aria-live="polite" />
-            <button
-              type="button"
-              data-image-step="1"
-              aria-label="Next photograph"
-            >
+            <button type="button" data-image-step="1" aria-label="Next image">
               <Arrow />
             </button>
           </figcaption>
         </figure>
+        <button type="button" data-zoom aria-pressed="false">
+          Zoom in
+        </button>
         <button type="button" data-close>
           Close
         </button>

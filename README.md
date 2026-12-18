@@ -1,6 +1,8 @@
 # abeerkdas.com
 
-Gaze is the homepage. Click Projects or Experience to open the index. Select a title for a short summary or use the reading link for a full case study. Scroll vertically through the summaries, roles and photo sets, or step between them with the left and right arrow keys. Each full case has its own chapter links and vertical scroll. Click the pupil to invert the cover. Escape returns to the index or home.
+Gaze runs on a single screen. Open Projects or Experience for the index. Select a title for a short summary or choose Read case for the full write-up. Use the arrows, left and right keys or a horizontal swipe to move between pages. Vertical gestures leave the screen in place.
+
+Each case has an overview and four chapters. The reader measures complete paragraphs and figures to fit the screen. Hover over a screenshot to see it in color, click it to open the viewer, then click to zoom and drag to pan. The arrows by the caption cycle through the original figures. Escape closes the viewer or returns to the previous level. Click the pupil to invert the cover. Reduced motion disables the eye movement, title transitions and falling prints.
 
 Run `npm ci` and `npm run dev` to work on the Next.js site. Run `npm run type-check` and `npm run build` to check the production build.
 
@@ -13,4 +15,6 @@ Run `npm run gaze:pack` after making changes. Open `build/portfolio/gaze.html` i
 - Update the introduction, projects, awards, experience and links in `src/gaze/content.ts`.
 - Edit full case studies, examples and chapter links in `src/gaze/Study.tsx`.
 - Edit photo captions and the four sets in `src/gaze/photos.ts`.
-- The artwork is in `public/gaze`. The eye aperture, employer marks, skyline and flags are in `src/gaze/Sketch.tsx`. The diagrams are in `src/gaze/Diagram.tsx`.
+- The artwork is in `public/gaze`. The eye aperture, employer marks, skyline and flags are in `src/gaze/Sketch.tsx`. Interactive drawings live in `src/gaze/Diagram.tsx`.
+- Match figures to chapters in `src/gaze/Artwork.tsx`. The WebP files in `public/gaze/figures` come from the existing Sibyl, UW Maps and Spellbook artwork and the [Rosetta Devpost gallery](https://devpost.com/software/rosetta-hq6aby).
+- Navigation lives in `src/gaze/activate.ts`. Page transitions, case pagination and the image viewer live in `motion.ts`, `reader.ts` and `viewer.ts` in the same directory.

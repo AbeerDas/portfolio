@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Artwork } from "./Artwork";
 import { Diagram } from "./Diagram";
 import { Arrow } from "./Sketch";
 import { outcome, type Project } from "./content";
@@ -22,7 +23,7 @@ function Sequence({
     <figure className="g-sequence">
       <ol>
         {steps.map(([name, description]) => (
-          <li key={name}>
+          <li key={name + description}>
             <strong>{name}</strong>
             <span>{description}</span>
           </li>
@@ -131,7 +132,6 @@ const sibyl: Manuscript = {
             about emissions at a specific facility might need a location check
             and a calculation at the same time.
           </p>
-          <Diagram id="sibyl" />
           <Examples
             id="specialist"
             label="Explore the five specialists and their tools"
@@ -295,7 +295,6 @@ const rosetta: Manuscript = {
             each finished sentence triggers a search of the student’s course
             files.
           </p>
-          <Diagram id="rosetta" />
           <p>
             If a PDF has no relevant passage, the lecture keeps playing. A
             matching passage adds a small superscript to the transcript. The
@@ -718,40 +717,38 @@ export function Study({ project: p }: { project: Project }) {
       data-group="projects"
       hidden
     >
-      <aside>
-        <nav aria-label={p.name + " contents"}>
-          {story.chapters.map(({ label }, i) => (
+      <nav className="g-toc" aria-label={p.name + " contents"}>
+        {["Overview", ...story.chapters.map((chapter) => chapter.label)].map(
+          (label, i) => (
             <button
               key={label}
               type="button"
+              aria-label={i ? "0" + i + " " + label : label}
               aria-controls={p.id + "-section-" + i}
               data-chapter={i}
             >
-              <span>0{i + 1}</span>
-              {label}
+              {i > 0 && <span>0{i}</span>}
+              <span>{label}</span>
             </button>
-          ))}
-        </nav>
-      </aside>
+          ),
+        )}
+      </nav>
       <div className="g-manuscript">
-        <header>
-          <p className="g-context">
-            {p.name} · {p.award ? outcome(p) : p.caption}
-          </p>
-          <h2 tabIndex={-1}>{story.title}</h2>
-          <p className="g-byline">{story.context}</p>
-          <p className="g-introduction">{story.intro}</p>
-        </header>
-        {story.chapters.map(({ label, title, body }, index) => (
-          <section id={p.id + "-section-" + index} key={label} tabIndex={-1}>
-            <p className="g-chapter-label">
-              0{index + 1} / {label}
+        <section
+          className="g-spread"
+          data-spread={0}
+          id={p.id + "-section-0"}
+          tabIndex={-1}
+        >
+          <header>
+            <p className="g-context">
+              {p.name}
+              {p.award ? " " + outcome(p) : " · " + p.caption}
             </p>
-            <h3>{title}</h3>
-            {body}
-          </section>
-        ))}
-        <footer>
+            <h2 tabIndex={-1}>{story.title}</h2>
+            <p className="g-byline">{story.context}</p>
+          </header>
+          <p className="g-introduction">{story.intro}</p>
           <div className="g-links">
             {p.links.map(([name, href]) => (
               <a
@@ -765,12 +762,27 @@ export function Study({ project: p }: { project: Project }) {
               </a>
             ))}
           </div>
-          <a className="g-return" href="#projects">
-            <Arrow />
-            <span>All projects</span>
-          </a>
-        </footer>
+        </section>
+        {story.chapters.map(({ label, title, body }, i) => (
+          <section
+            className="g-spread"
+            id={p.id + "-section-" + (i + 1)}
+            key={label}
+            tabIndex={-1}
+            data-spread={i + 1}
+            hidden
+          >
+            <header>
+              <p className="g-chapter-label">
+                {p.name} · 0{i + 1} / {label}
+              </p>
+              <h3>{title}</h3>
+            </header>
+            {body}
+          </section>
+        ))}
       </div>
+      <Artwork id={p.id} />
     </article>
   );
 }

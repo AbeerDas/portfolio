@@ -1,5 +1,14 @@
-// Shared by the Next page and the portable HTML. Keep browser dependencies local.
+import { createMotion } from "./motion";
+import { createViewer } from "./viewer";
+import { createReader } from "./reader";
+
+export const helpers = { createMotion, createViewer, createReader };
 export function activateGaze(root: HTMLElement) {
+  return mountGaze(root, helpers);
+}
+
+// Shared by the Next page and the portable HTML. Keep browser dependencies local.
+export function mountGaze(root: HTMLElement, features: typeof helpers) {
   const life = new AbortController(),
     { signal } = life;
   const select = <T extends HTMLElement = HTMLElement>(selector: string) => {
@@ -9,8 +18,7 @@ export function activateGaze(root: HTMLElement) {
   };
   const all = <T extends HTMLElement = HTMLElement>(selector: string) =>
     Array.from(root.querySelectorAll<T>(selector));
-  const main = select("main"),
-    mast = select(".g-mast"),
+  const mast = select(".g-mast"),
     controls = select(".g-controls");
   const primary = select(".g-primary"),
     groups = all("[data-nav]");
@@ -91,12 +99,22 @@ export function activateGaze(root: HTMLElement) {
   document.addEventListener("visibilitychange", syncGaze, { signal });
   reduce.addEventListener?.("change", syncGaze, { signal });
 
+  function placePreview() {
+    const panel = primary.querySelector<HTMLElement>(".g-quick:not([hidden])");
+    const space = window.innerHeight - primary.getBoundingClientRect().bottom;
+    primary.classList.toggle(
+      "g-above",
+      Boolean(panel && panel.offsetHeight + 8 > space),
+    );
+  }
+  window.addEventListener("resize", placePreview, { signal });
   function preview(item?: HTMLElement) {
     for (const group of groups) {
       const active = group === item;
       group.querySelector("a")!.setAttribute("aria-expanded", String(active));
       group.querySelector<HTMLElement>(".g-quick")!.hidden = !active;
     }
+    placePreview();
   }
   for (const group of groups) {
     group.addEventListener(
@@ -169,7 +187,7 @@ export function activateGaze(root: HTMLElement) {
     if (current === "home") return direction > 0 ? sequence[0]! : "home";
     if (current === "contact")
       return direction > 0 ? "home" : sequence[sequence.length - 1]!;
-    if (current === "onepass" || current === "archive") return "projects";
+    if (current === "archive") return "projects";
     if (current === "experience" || current === "projects") {
       return direction > 0
         ? sequence.find((id) => chapter(id) === current)!
@@ -199,13 +217,11 @@ export function activateGaze(root: HTMLElement) {
     el.href = "#" + id;
     el.querySelector("span")!.textContent = text;
   }
-  // Use a continuous native scroll surface for the short pieces. The index
-  // and each full-length article get their own reading surface instead.
-  const stories = ["home", ...sequence, "contact"];
-  const sheets = stories.map((id) => views.get(id)!);
+
   const summary = select<HTMLAnchorElement>("[data-summary]");
-  let scrolling = 0;
-  let storyOffset = 0;
+  const motion = features.createMotion(reduce);
+  const reader = features.createReader(root, signal, motion.turn);
+  const viewer = features.createViewer(root, signal);
 
   function returnView() {
     const parent = views.get(current)?.dataset.parent;
@@ -221,6 +237,9 @@ export function activateGaze(root: HTMLElement) {
       else a.removeAttribute("aria-current");
     }
     if (root.dataset.mode === "reader") {
+      next.hidden = false;
+      link(back, "projects", "All projects");
+      select(".g-transport").hidden = false;
       const parent = returnView();
       link(summary, parent, "Summary");
       summary.setAttribute(
@@ -255,85 +274,20 @@ export function activateGaze(root: HTMLElement) {
     current = id;
     root.dataset.current = id;
     mast.hidden = id === "home";
-    controls.hidden = id === "home" || root.dataset.mode === "reader";
+    controls.hidden = id === "home";
     if (!mast.hidden) nav();
     syncGaze();
   }
 
   function showImage(index: number, fromURL = false) {
     photoIndex = (index + prints.length) % prints.length;
-    const frame = album[photoIndex]!,
-      photo = prints[photoIndex]!;
-    const img = select<HTMLImageElement>(".g-lightbox img");
-    img.src = photo.getAttribute("src")!;
-    img.alt = photo.alt;
-    select(".g-lightbox figcaption span").textContent =
-      frame.dataset.place ?? photo.alt;
-    if (!fromURL) address(frame.hash.slice(1), dialog.open);
-    if (!dialog.open) {
-      dialog.showModal();
-      select("[data-close]").focus({ preventScroll: true });
-    }
+    if (!fromURL) address(album[photoIndex]!.hash.slice(1), dialog.open);
+    viewer.photos(prints, photoIndex);
   }
   function closeImage() {
     dialog.close();
-    address(current, true);
+    if (!viewer.isFigure()) address(current, true);
   }
-
-  function updateReadingPosition() {
-    scrolling = 0;
-    if (dialog.open || !main.clientHeight) return;
-    if (root.dataset.mode === "reader") {
-      const view = views.get(current)!;
-      const headings = Array.from(
-        view.querySelectorAll<HTMLElement>("section"),
-      );
-      const threshold =
-        main.getBoundingClientRect().top + main.clientHeight * 0.31;
-      let active = 0;
-      headings.forEach((h, i) => {
-        if (h.getBoundingClientRect().top <= threshold) active = i;
-      });
-      if (main.scrollHeight - main.clientHeight - main.scrollTop < 3)
-        active = headings.length - 1;
-      view.querySelectorAll("[data-chapter]").forEach((button, i) => {
-        if (i === active) button.setAttribute("aria-current", "location");
-        else button.removeAttribute("aria-current");
-      });
-      return;
-    }
-    if (root.dataset.mode !== "stories") return;
-    const middle = main.scrollTop + main.clientHeight / 2;
-    const visible = sheets.find(
-      (el) => el.offsetTop + el.offsetHeight > middle,
-    );
-    if (!visible) return;
-    storyOffset = (main.scrollTop - visible.offsetTop) / visible.offsetHeight;
-    const id = visible.dataset.view;
-    if (!id || current === id) return;
-    preview();
-    publish(id);
-    address(id, true);
-  }
-  function syncReadingPosition() {
-    if (!scrolling) scrolling = requestAnimationFrame(updateReadingPosition);
-  }
-  main.addEventListener("scroll", syncReadingPosition, {
-    signal,
-    passive: true,
-  });
-  // Preserve the same part of the active story across rotation or a viewport resize.
-  function keepStoryPosition() {
-    if (root.dataset.mode === "stories") {
-      const view = views.get(current)!;
-      main.scrollTop = view.offsetTop + storyOffset * view.offsetHeight;
-    }
-    syncReadingPosition();
-  }
-  window.addEventListener("resize", keepStoryPosition, {
-    signal,
-    passive: true,
-  });
 
   function route(
     request: string,
@@ -343,57 +297,50 @@ export function activateGaze(root: HTMLElement) {
     preview();
     const photo = album.findIndex((el) => el.hash === "#" + request);
     if (photo >= 0) {
-      if (chapter(current) !== "photos") {
-        const page = album[photo]!.closest<HTMLElement>("[data-view]")!;
-        route(page.dataset.view!, "url", false);
-      }
+      const parent =
+        album[photo]!.closest<HTMLElement>("[data-view]")!.dataset.view!;
+      if (current !== parent) route(parent, "url", false);
       showImage(photo, mode === "url");
       return;
     }
     if (dialog.open) dialog.close();
     let id = request === "work" || request === "cases" ? "projects" : request;
     if (!views.has(viewFor(id))) id = "home";
+    const last = views.get(viewFor(current))!;
     const view = views.get(viewFor(id))!;
-    const inFlow = stories.includes(id);
-    root.dataset.mode = inFlow
-      ? "stories"
-      : view.dataset.parent
-        ? "reader"
-        : "index";
-    views.forEach((el, key) => {
-      const hidden = inFlow ? !stories.includes(key) : el !== view;
-      if (el.hidden !== hidden) el.hidden = hidden;
-    });
     if (mode !== "url") address(id, mode === "replace");
-    publish(id);
-    storyOffset = 0;
-    main.scrollTop = inFlow ? view.offsetTop : 0;
-    if (view.dataset.parent) updateReadingPosition();
-    if (focus) {
-      const title = view.querySelector<HTMLElement>(
-        viewFor(id) === "work" ? "#" + id + " h2" : "h1,h2",
-      );
-      title?.focus({ preventScroll: true });
-    }
+    motion.change(
+      last,
+      view,
+      current,
+      id,
+      () => {
+        root.dataset.mode = view.dataset.parent
+          ? "reader"
+          : view.dataset.view === "work" || id === "archive"
+            ? "index"
+            : "stage";
+        publish(id);
+        reader.open(view.dataset.parent ? view : undefined);
+        if (focus) motion.heading(view, id)?.focus({ preventScroll: true });
+      },
+      focus,
+    );
   }
+
   function step(direction: number) {
     if (dialog.open) {
-      showImage(photoIndex + direction);
+      if (viewer.isFigure()) viewer.step(direction);
+      else showImage(photoIndex + direction);
+      return;
+    }
+    if (root.dataset.mode === "reader") {
+      reader.step(direction);
       return;
     }
     const dest = neighbor(direction);
-    if (dest === current) return;
-    const i = stories.indexOf(current),
-      j = stories.indexOf(dest);
-    if (
-      !reduce.matches &&
-      i >= 0 &&
-      j >= 0 &&
-      Math.abs(i - j) === 1 &&
-      main.clientHeight
-    ) {
-      main.scrollTo({ top: sheets[j]!.offsetTop, behavior: "smooth" });
-    } else route(dest, i <= 0 ? "push" : "replace");
+    if (dest !== current)
+      route(dest, sequence.includes(current) ? "replace" : "push");
   }
 
   root.addEventListener(
@@ -493,7 +440,7 @@ export function activateGaze(root: HTMLElement) {
         }
         return;
       }
-      if (!dialog.open && root.dataset.mode === "reader") return;
+
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         event.preventDefault();
         if (!event.repeat) step(event.key === "ArrowRight" ? 1 : -1);
@@ -502,17 +449,19 @@ export function activateGaze(root: HTMLElement) {
     { signal },
   );
 
-  // Touchscreen paging is confined to the enlarged photograph. Elsewhere,
-  // the browser owns the wheel, touch inertia, and vertical keyboard scroll.
+  // Only horizontal swipes turn a page. Vertical gestures never move the scene.
   let touch: Touch | undefined;
-  dialog.addEventListener(
+  root.addEventListener(
     "touchstart",
     (event) => {
-      touch = event.touches.length === 1 ? event.touches[0] : undefined;
+      touch =
+        !(dialog.open && viewer.zoomed()) && event.touches.length === 1
+          ? event.touches[0]
+          : undefined;
     },
     { passive: true, signal },
   );
-  dialog.addEventListener(
+  root.addEventListener(
     "touchend",
     (event) => {
       const end = event.changedTouches[0];
@@ -525,23 +474,6 @@ export function activateGaze(root: HTMLElement) {
     { passive: true, signal },
   );
 
-  all("[data-chapter]").forEach((button) => {
-    button.addEventListener(
-      "click",
-      () => {
-        const chapter = select("#" + button.getAttribute("aria-controls"));
-        const top =
-          main.scrollTop +
-          chapter.getBoundingClientRect().top -
-          main.getBoundingClientRect().top -
-          mast.offsetHeight -
-          24;
-        main.scrollTo({ top, behavior: reduce.matches ? "instant" : "smooth" });
-        chapter.focus({ preventScroll: true });
-      },
-      { signal },
-    );
-  });
   for (const example of all("[data-example]")) {
     const buttons = Array.from(
       example.querySelectorAll<HTMLElement>("[data-option]"),
@@ -582,22 +514,10 @@ export function activateGaze(root: HTMLElement) {
   );
   pause("0");
 
-  const candle = select("[data-candle]");
-  candle.addEventListener(
-    "click",
-    () => {
-      const lit = root.classList.toggle("g-lit");
-      candle.setAttribute("aria-pressed", String(lit));
-      candle.title = lit ? "Blow out the candle" : "Light the candle";
-      candle.setAttribute("aria-label", candle.title);
-    },
-    { signal },
-  );
-
   route(location.hash.slice(1) || "home", "url", false);
   return () => {
     life.abort();
-    cancelAnimationFrame(scrolling);
+    motion.clear();
     cancelAnimationFrame(frame);
     iris.remove();
     if (dialog.open) dialog.close();

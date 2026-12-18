@@ -18,7 +18,6 @@ export interface Project {
   name: string;
   caption: string;
   award?: { place: string; participants: number; event: string; url: string };
-  subject: string;
   description: string;
   role: string;
   links: readonly Source[];
@@ -26,7 +25,7 @@ export interface Project {
 
 export function outcome(p: Project) {
   const a = p.award;
-  return a ? `${a.place} place · ${a.participants} participants` : p.caption;
+  return a ? `[${a.place} place · ${a.participants} participants]` : p.caption;
 }
 
 export const projects: Project[] = [
@@ -40,10 +39,9 @@ export const projects: Project[] = [
       event: "Hack for Humanity",
       url: "https://hack-for-humanity-26.devpost.com/",
     },
-    subject: "Eight agents check sustainability claims.",
     description:
-      "Sibyl’s orchestrator routes sustainability claims to five agents. They check satellite imagery, legal disclosures, news, research and emissions figures.",
-    role: "I built a live graph where you can follow each agent’s findings back to the highlighted sentence in the PDF.",
+      "Sibyl checks the claims in a sustainability report. Five agents compare them with satellite images, disclosure rules, news, research and emissions data.",
+    role: "I built the live graph that lets you trace each finding back to the exact sentence in the PDF.",
     links: [
       ["Devpost", "https://devpost.com/software/sibyl-x8gpor"],
       ["GitHub", "https://github.com/HackForHumanity2026/Sibyl"],
@@ -60,7 +58,6 @@ export const projects: Project[] = [
       event: "HackHive",
       url: "https://hackhive-2026.devpost.com/",
     },
-    subject: "Live translation with citations from lecture notes.",
     description:
       "Rosetta translates live lectures. Tap a citation to open the exact page of your course notes.",
     role: "I designed and built the frontend and worked on search. We cut citation lookup from nearly a second to under 150 ms.",
@@ -74,7 +71,6 @@ export const projects: Project[] = [
     id: "spellbook",
     name: "Spellbook",
     caption: "Product engineering",
-    subject: "A workflow editor for contract review.",
     description:
       "Lawyers can describe an NDA review in plain English, edit the steps and reuse it on the next contract.",
     role: "I built the editor and the agent that pauses for files or decisions. The editor helped close a $100k+ enterprise contract.",
@@ -94,7 +90,6 @@ export const projects: Project[] = [
     id: "uwmaps",
     name: "UW Maps",
     caption: "Product design",
-    subject: "Finding classrooms inside campus buildings.",
     description:
       "I designed a campus map that takes you past the building entrance and all the way to your classroom.",
     role: "I surveyed 35 people, interviewed six students and had 28 rank the features. Finding classrooms came first.",
@@ -110,6 +105,7 @@ export const projects: Project[] = [
 export const jobs = [
   {
     id: "theory",
+    ink: ["Identity", "Resolution"],
     name: "Theory Ventures",
     role: "AI Engineering Intern",
     date: "Sep 2026 – Present",
@@ -126,6 +122,7 @@ export const jobs = [
   },
   {
     id: "spellbook-role",
+    ink: ["Review", "Redline"],
     name: "Spellbook",
     role: "Software Engineer Intern",
     date: "Jan – May 2026",
@@ -138,6 +135,7 @@ export const jobs = [
   },
   {
     id: "blueprint",
+    ink: ["Paper", "Routes"],
     name: "UW Blueprint",
     role: "Technical Lead",
     date: "Mar 2024 – Present",
@@ -150,6 +148,7 @@ export const jobs = [
   },
   {
     id: "borderpass",
+    ink: ["Document", "Check"],
     name: "BorderPass",
     role: "Software Engineer Intern",
     date: "Apr – Aug 2025",
@@ -162,6 +161,7 @@ export const jobs = [
   },
   {
     id: "uoft",
+    ink: ["Access", "Records"],
     name: "University of Toronto",
     role: "Backend Engineering Intern",
     date: "Sep – Dec 2024",
@@ -174,6 +174,7 @@ export const jobs = [
   },
   {
     id: "questrade",
+    ink: ["Risk", "Return"],
     name: "Questrade",
     role: "UX Research Intern",
     date: "Jan – Apr 2024",
@@ -187,15 +188,19 @@ export const jobs = [
 ] as const;
 
 export const archive = [
-  ["Dungeon Maps", "WEC 2024 winner", "https://github.com/tawsifrm/WEC-2024"],
+  [
+    "Dungeon Maps",
+    "1st place · Waterloo Engineering Competition",
+    "https://github.com/tawsifrm/WEC-2024",
+  ],
   [
     "ScoutFox",
-    "Shopping extension · 261 installs",
+    "Chrome extension · 261 installs",
     "https://github.com/AbeerDas/ScoutFox",
   ],
   [
     "Go-Phish",
-    "Phishing detection",
+    "CTRL+HACK+DEL hackathon",
     "https://devpost.com/software/go-phish-e7qzo3",
   ],
   ["Estia", "100+ coding projects", "https://estiafrontend.vercel.app/"],
@@ -205,5 +210,4 @@ export const archive = [
     "Stock price model",
     "https://github.com/AbeerDas/StockMarketPrediction",
   ],
-  ["OnePass", "Password manager", "#onepass"],
 ] as const;

@@ -16,7 +16,10 @@ writeFileSync(
 const {
   default: Portfolio,
 } = require("../build/gaze-render/src/gaze/Portfolio.js");
-const { activateGaze } = require("../build/gaze-render/src/gaze/activate.js");
+const {
+  mountGaze,
+  helpers,
+} = require("../build/gaze-render/src/gaze/activate.js");
 const { photos } = require("../build/gaze-render/src/gaze/photos.js");
 const {
   projects,
@@ -26,6 +29,7 @@ const {
 const types = {
   ".woff2": "font/woff2",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".png": "image/png",
 };
 function embed(path) {
@@ -56,7 +60,7 @@ for (const project of projects) {
 }
 assert.equal(
   (markup.match(/data-chapter="/g) ?? []).length,
-  projects.length * 4,
+  projects.length * 5,
 );
 for (const [i, photo] of photos.entries()) {
   assert(markup.includes('src="' + photo.src + '"'));
@@ -64,8 +68,8 @@ for (const [i, photo] of photos.entries()) {
 }
 assert.equal(
   (markup.match(/<img [^>]*src="/g) ?? []).length,
-  photos.length + 1,
-  "Only the original eye and personal photographs should be embedded",
+  photos.length + 1 + (markup.match(/data-figure="/g) ?? []).length,
+  "Every photo and case figure must be embedded",
 );
 const targets = new Set(
   [...markup.matchAll(/ (?:id|data-view)="([^"]+)"/g)].map((match) => match[1]),
@@ -88,6 +92,9 @@ const css = readFileSync("src/gaze/gaze.css", "utf8").replace(
 assert(!html.includes('src="/'));
 assert(!css.includes('url("/'));
 assert(html.includes('alt="A finely engraved eye'));
+const features = Object.entries(helpers)
+  .map(([name, fn]) => name + ":" + fn.toString())
+  .join(",");
 const snapshot = `<!doctype html>
 <html lang="en">
 <head>
@@ -100,7 +107,7 @@ const snapshot = `<!doctype html>
 <style>${css}</style>
 </head>
 <body>${html}
-<script>(${activateGaze.toString()})(document.getElementById("gaze"))</script>
+<script>(${mountGaze.toString()})(document.getElementById("gaze"),{${features}})</script>
 </body>
 </html>`;
 writeFileSync(join(out, "gaze.html"), snapshot);
