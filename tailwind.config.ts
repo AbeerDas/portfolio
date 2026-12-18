@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config = {
   darkMode: ["class"],
@@ -16,6 +17,11 @@ const config = {
     },
 
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
       colors: {
         borderColour: "#1f2a3c",
         inputColour: "#0e0e1b", // Define the custom border color
@@ -91,6 +97,14 @@ const config = {
         "dash-flow": {
           to: { strokeDashoffset: "-20" },
         },
+        flag: {
+          "0%, 100%": { transform: "skewY(0deg) scaleX(1)" },
+          "50%": { transform: "skewY(-5deg) scaleX(0.9)" },
+        },
+        caret: {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
+        },
       },
 
       animation: {
@@ -100,10 +114,17 @@ const config = {
         "marquee-down": "marquee-down 70s linear infinite",
         shimmer: "shimmer 8s linear infinite",
         "dash-flow": "dash-flow 1.2s linear infinite",
+        flag: "flag 2.4s ease-in-out infinite",
+        caret: "caret 1.1s steps(1) infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // Screens big enough for the homepage to fit everything without scrolling. Added as a variant rather than a
+    // screen, since a screen with a height in it switches off Tailwind's max-width variants.
+    plugin(({ addVariant }) => addVariant("one-screen", "@media (min-width: 1024px) and (min-height: 680px)")),
+  ],
 } satisfies Config;
 
 export default config;

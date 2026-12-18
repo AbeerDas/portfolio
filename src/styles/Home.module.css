@@ -1,9 +1,0 @@
-/* hero */
-.pill {
-    @apply relative transition-colors border border-input bg-background flex items-center text-xs px-2.5 py-1.5 rounded-full hover:text-white duration-300;
-}
-
-/* projects */
-.project-card {
-    @apply p-14 bg-white/[1%] rounded-md;
-}

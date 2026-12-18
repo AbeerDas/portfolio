@@ -71,10 +71,10 @@ type Agent = {
 
 // Laid out the way a claim travels, extraction and routing on the left, specialists in the middle, the judge on the right.
 const agents: Agent[] = [
-  { name: "Menny", role: "Claims", model: "Gemini 3 Flash", color: "#7c9cbf", x: 70, y: 170, body: "Extracts and categorizes every verifiable claim before anything else runs." },
+  { name: "Menny", role: "Claims", model: "Gemini 3 Flash", color: "#8aa39b", x: 70, y: 170, body: "Extracts and categorizes every verifiable claim before anything else runs." },
   { name: "Bron", role: "Orchestrator", model: "Claude Sonnet 4.5", color: "#b8a99a", x: 230, y: 170, body: "Routes claims, brokers requests between agents and takes re-investigation orders from the judge." },
   { name: "Columbo", role: "Geography", model: "Gemini 2.5 Pro", color: "#6aaa64", x: 470, y: 40, labelRight: true, body: "Pulls Sentinel-2 satellite imagery and measures vegetation change, so a reforestation claim gets checked from space." },
-  { name: "Mike", role: "Legal", model: "Claude Sonnet 4.5", color: "#9b6dd0", x: 470, y: 105, labelRight: true, body: "Maps each claim to IFRS paragraphs like S2.14(a)(iv) and checks every sub-requirement." },
+  { name: "Mike", role: "Legal", model: "Claude Sonnet 4.5", color: "#b08a6a", x: 470, y: 105, labelRight: true, body: "Maps each claim to IFRS paragraphs like S2.14(a)(iv) and checks every sub-requirement." },
   { name: "Izzy", role: "News", model: "Claude Sonnet 4.5", color: "#e8b84b", x: 470, y: 170, labelRight: true, body: "Searches company, industry and controversy coverage, weighting each source by credibility." },
   { name: "Newton", role: "Academic", model: "DeepSeek V3.2", color: "#4db6ac", x: 470, y: 235, labelRight: true, body: "Checks methods against frameworks like the GHG Protocol and Science Based Targets." },
   { name: "Rhea", role: "Data", model: "Claude Sonnet 4.5", color: "#e8855a", x: 470, y: 300, labelRight: true, body: "Recomputes totals, reduction rates and target feasibility with a calculator tool instead of model math." },
@@ -86,10 +86,10 @@ const JUDGE = 7;
 const SPECIALISTS = [2, 3, 4, 5, 6];
 
 const rubric: Array<{ label: string; weight: number; color: string; detail: string }> = [
-  { label: "Sufficiency", weight: 30, color: "#7980fe", detail: "Is there enough evidence to decide at all" },
-  { label: "Consistency", weight: 25, color: "#9a70ff", detail: "Do the agents' findings agree with each other" },
-  { label: "Quality", weight: 25, color: "#b794f6", detail: "How authoritative the sources are, with legal weighted above news" },
-  { label: "Completeness", weight: 20, color: "#d8ccff", detail: "Did every relevant agent weigh in" },
+  { label: "Sufficiency", weight: 30, color: "#6f8358", detail: "Is there enough evidence to decide at all" },
+  { label: "Consistency", weight: 25, color: "#8fa076", detail: "Do the agents' findings agree with each other" },
+  { label: "Quality", weight: 25, color: "#b2bf98", detail: "How authoritative the sources are, with legal weighted above news" },
+  { label: "Completeness", weight: 20, color: "#d6dcc6", detail: "Did every relevant agent weigh in" },
 ];
 
 const verdictTypes: Array<{ label: string; className: string }> = [
@@ -313,7 +313,7 @@ function PipelineStepper() {
       <div className="relative">
         <div className="absolute left-10 right-10 top-5 h-px bg-white/10">
           <motion.div
-            className="h-full bg-gradient-to-r from-primary to-[#c4b5fd]"
+            className="h-full bg-gradient-to-r from-primary to-[#c9d3b8]"
             animate={{ width: `${(step / (phases.length - 1)) * 100}%` }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           />
@@ -377,7 +377,7 @@ function AgentMap() {
           {menny && bron && (
             <path
               d={`M ${menny.x + 26} ${menny.y} H ${bron.x - 26}`}
-              stroke={linked(0, ORCHESTRATOR) ? "#c4b5fd" : "rgba(255,255,255,0.15)"}
+              stroke={linked(0, ORCHESTRATOR) ? "#c9d3b8" : "rgba(255,255,255,0.15)"}
               strokeDasharray="4 6"
               className="animate-dash-flow motion-reduce:animate-none"
             />
@@ -582,7 +582,7 @@ function DecisionAccordion() {
               <span className={cn("text-lg font-semibold transition-colors", isOpen ? "text-foreground" : "text-foreground/80")}>
                 {decision.title}
               </span>
-              <Plus className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300", isOpen && "rotate-45 text-[#c4b5fd]")} />
+              <Plus className={cn("h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300", isOpen && "rotate-45 text-[#c9d3b8]")} />
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
@@ -776,7 +776,7 @@ const Sibyl = () => {
               each step, so a failed run resumes from the last good node.
             </p>
           </Reveal>
-          <pre className="mt-6 overflow-x-auto rounded-xl border borderColour bg-[#0A0A13] p-6 font-mono text-sm leading-relaxed text-[#d4d4d4]">
+          <pre className="mt-6 overflow-x-auto rounded-xl border borderColour bg-[#0b0f0c] p-6 font-mono text-sm leading-relaxed text-[#d4d4d4]">
             {stateSchema.split("\n").map((line, i) => (
               <div key={i}>{colourSchemaLine(line)}</div>
             ))}
@@ -870,7 +870,7 @@ const Sibyl = () => {
                 <h4 className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Kinds of contradiction</h4>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {["Direct", "Contextual", "Omission", "Timeline"].map((kind) => (
-                    <span key={kind} className="rounded-full border border-[#a78bfa]/30 bg-primary/10 px-3 py-1 text-sm text-[#d8ccff]">
+                    <span key={kind} className="rounded-full border border-[#a9b88f]/30 bg-primary/10 px-3 py-1 text-sm text-[#d6dcc6]">
                       {kind}
                     </span>
                   ))}
@@ -882,7 +882,7 @@ const Sibyl = () => {
                   Totals and reduction rates run through a calculator tool, so the numbers are right by
                   construction.
                 </p>
-                <code className="mt-3 block rounded-lg bg-[#0A0A13] px-4 py-3 font-mono text-sm text-[#d8ccff]">
+                <code className="mt-3 block rounded-lg bg-[#0b0f0c] px-4 py-3 font-mono text-sm text-[#d6dcc6]">
                   safe_eval(&quot;(baseline - current) / baseline&quot;)
                 </code>
               </div>

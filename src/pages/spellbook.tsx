@@ -288,7 +288,7 @@ const Spellbook = () => {
             </p>
           </div>
 
-          <pre className="mt-6 overflow-x-auto rounded-xl border borderColour bg-[#0A0A13] p-6 font-mono text-sm leading-relaxed text-foreground/90">
+          <pre className="mt-6 overflow-x-auto rounded-xl border borderColour bg-[#0b0f0c] p-6 font-mono text-sm leading-relaxed text-foreground/90">
 {`type StepResult =
   | { status: "in_progress"; nextStep: NextStep }
   | { status: "workflow_complete" };

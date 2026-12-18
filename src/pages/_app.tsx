@@ -2,18 +2,37 @@ import { type AppType } from "next/dist/shared/lib/utils";
 import Head from "next/head";
 
 import "@/styles/globals.css";
-import "@/styles/locomotive-scroll.css";
 
-import { DM_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { cn } from "@/lib/utils";
 
-const dmSans = DM_Sans({
+const instrumentSans = Instrument_Sans({
   display: "swap",
   subsets: ["latin"],
+  variable: "--font-sans",
+});
+
+const instrumentSerif = Instrument_Serif({
+  display: "swap",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+const plexMono = IBM_Plex_Mono({
+  display: "swap",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <div lang={"en"} className={dmSans.className}>
+    <div
+      lang={"en"}
+      className={cn(instrumentSans.variable, instrumentSerif.variable, plexMono.variable, instrumentSans.className)}
+    >
       <Head>
         <link rel="icon" type="image/png" href="/AbeerDas.png?v=3" />
         <link rel="shortcut icon" type="image/png" href="/AbeerDas.png?v=3" />

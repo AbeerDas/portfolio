@@ -1,692 +1,499 @@
-import Container from "@/components/Container";
-import { useEffect, useRef, useState } from "react";
-import styles from "@/styles/Home.module.css";
-// import { SpeedInsights } from "@vercel/speed-insights/next"
-
-
-import Modal from '../components/modal';
-import AdminModal from '../components/AdminModal';
-
-
-import {
-  ArrowUpRight,
-  Github,
-  Linkedin,
-} from "lucide-react";
+import Head from "next/head";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { cn, updateResumeUrl, loadResumeUrl } from "@/lib/utils";
-import Image from "next/image";
-import PhotoWall, { type Photo } from "@/components/PhotoWall";
-import ExperienceScroller, { OutboundLink, type Experience } from "@/components/ExperienceScroller";
-import Glow from "@/components/Glow";
-import ProjectShowcase, { type Project } from "@/components/ProjectShowcase";
-import SkylineHologram from "@/components/SkylineHologram";
+import { useEffect, useMemo, useState } from "react";
 
-import uwmapsImage from '@/images/uwmaps.png';
-import spellbookLongLogo from '@/images/spellbook/SpellbookLongLogo.svg';
+import AdminModal from "@/components/AdminModal";
+import AskBox, { type Answer } from "@/components/AskBox";
+import Compass from "@/components/Compass";
+import Modal from "@/components/modal";
+import Postcards, { type Postcard } from "@/components/Postcards";
+import SideTrails, { type SideTrail } from "@/components/SideTrails";
+import Skyline from "@/components/Skyline";
+import TrailRegister from "@/components/TrailRegister";
+import TrailRidge, { type Stop } from "@/components/TrailRidge";
+import { OutboundLink } from "@/components/OutboundLink";
+import { CONFIG, loadResumeUrl, updateResumeUrl } from "@/lib/utils";
 
+const EMAIL = "ak5das@uwaterloo.ca";
 
-
-const projects: Project[] = [
+// Oldest on the left. Jobs climb toward the current one, and each competition win stands as its own summit.
+const stops: Stop[] = [
   {
-    title: "Rosetta",
-    badge: "3rd Place · HackHive",
-    description: "Live lecture translation that cites students' own notes as the professor speaks.",
-    image: "/assets/rosetta.jpg",
-    tint: "#038382",
-    href: "https://devpost.com/software/rosetta-hq6aby",
-    stack: ["TypeScript", "RAG", "OpenRouter", "ElevenLabs"],
-  },
-  {
-    title: "Go-Phish",
-    description: "Browser extension that flags phishing emails with 96% accuracy, gamified with fish to collect.",
-    tint: "#13171A",
-    href: "https://devpost.com/software/go-phish-e7qzo3",
-    stack: ["TypeScript", "Django", "Scikit-Learn", "Groq"],
-  },
-  {
-    title: "ScoutFox",
-    description: "Chrome extension with 261 installs that puts YouTube reviews on Amazon listings.",
-    image: "/assets/scoutfox.jpg",
-    tint: "#fe6b35",
-    href: "https://github.com/AbeerDas/ScoutFox",
-    stack: ["TypeScript", "MV3", "React", "Vercel", "LLMs"],
-  },
-  {
-    title: "Estia",
-    description: "A library of 100+ coding projects with AI-generated project ideas.",
-    image: "/assets/estia.png",
-    tint: "#0e1011",
-    href: "https://estiafrontend.vercel.app/",
-    stack: ["React", "Node.js", "PostgreSQL", "Groq", "Vercel"],
-  },
-  {
-    title: "Statsanity",
-    description: "Predicts NBA games and the MVP with a linear regression model.",
-    image: "/assets/statsanity.png",
-    tint: "linear-gradient(#1d1300, #0e0e0e)",
-    href: "https://github.com/achow111/Statsanity",
-    stack: ["React", "Tensorflow", "Python (BeautifulSoup)", "Flask"],
-  },
-  {
-    title: "OnePass",
-    description: "Password manager that generates, checks and stores strong passwords.",
-    image: "/assets/onepassv2.png",
-    tint: "#070707",
-    href: "#",
-    stack: ["Next.js", "Firebase", "Node.js"],
-  },
-  {
-    title: "StockAI",
-    description: "LSTM model that predicts next-day stock prices from candlestick data.",
-    image: "/assets/stockai.png",
-    tint: "#0e1117",
-    href: "https://github.com/AbeerDas/StockMarketPrediction",
-    stack: ["Python", "Keras", "Pandas", "NumPy"],
-  },
-  {
+    id: "wec",
+    kind: "win",
+    label: "WEC",
+    when: "2024",
+    placing: "1st",
+    place: "WEC 2024",
     title: "Dungeon Map Generator",
-    description: "Won WEC 2024 with tile-based dungeon maps and Dijkstra pathfinding.",
-    image: "/assets/wecv4.png",
-    tint: "#031e0f",
     href: "https://github.com/tawsifrm/WEC-2024",
-    stack: ["Python", "Turtle Graphics"],
+    summary: "Tile-based dungeon maps with Dijkstra pathfinding, built in Python with Turtle graphics.",
+    elevation: 0.56,
   },
-];
-
-const experiences: Experience[] = [
   {
-    date: "Sept 2026 - Present",
+    id: "questrade",
+    kind: "job",
+    label: "Questrade",
+    when: "Jan – Apr 2024",
+    title: "UX Research Intern",
+    place: "Questrade",
+    href: "https://www.questrade.com",
+    logo: "/assets/questrade.png",
+    summary: "Ran usability tests, card sorts, A/B tests and interviews across Questrade's trading, auto insurance and mortgage products.",
+    elevation: 0.38,
+  },
+  {
+    id: "blueprint",
+    kind: "job",
+    label: "Blueprint",
+    when: "Mar 2024 – now",
+    title: "Technical Software Lead",
+    place: "UW Blueprint",
+    href: "https://uwblueprint.org",
+    logo: "/assets/blueprint.png",
+    summary: (
+      <>
+        Leading a delivery platform for <OutboundLink href="https://beachmetro.com">Beach Metro</OutboundLink> that routes
+        real Toronto addresses and splits bundles, saving volunteers hours every issue.
+      </>
+    ),
+    elevation: 0.43,
+  },
+  {
+    id: "uoft",
+    kind: "job",
+    label: "UofT",
+    when: "Sept – Dec 2024",
+    title: "Backend Engineering Intern",
+    place: "University of Toronto",
+    href: "https://www.utoronto.ca",
+    logo: "/assets/uoft.png",
+    summary: "Split a monolithic student financial records API into independent services behind university single sign-on.",
+    elevation: 0.48,
+  },
+  {
+    id: "borderpass",
+    kind: "job",
+    label: "BorderPass",
+    when: "Apr – Aug 2025",
+    title: "Software Engineer Intern",
+    place: "BorderPass",
+    href: "https://www.borderpass.ai",
+    logo: "/assets/borderpass.png",
+    summary: "Cut time off Visitor Visa applications by auto-checking uploaded documents against government rules.",
+    elevation: 0.54,
+  },
+  {
+    id: "rosetta",
+    kind: "win",
+    label: "HackHive",
+    when: "2026",
+    placing: "3rd",
+    place: "HackHive 2026",
+    title: "Rosetta",
+    href: "https://devpost.com/software/rosetta-hq6aby",
+    summary: "Live lecture translation that cites students' own notes as the professor speaks.",
+    elevation: 0.7,
+  },
+  {
+    id: "spellbook",
+    kind: "job",
+    label: "Spellbook",
+    when: "Jan – May 2026",
+    title: "Software Engineer Intern",
+    place: "Spellbook",
+    href: "https://www.spellbook.legal",
+    logo: "/assets/spellbook.svg",
+    summary: "Solo-shipped an AI agent that runs multi-step legal workflows, helping close a major enterprise contract.",
+    elevation: 0.62,
+    caseStudy: "/spellbook",
+  },
+  {
+    id: "sibyl",
+    kind: "win",
+    label: "Hack for Humanity",
+    when: "2026",
+    placing: "1st",
+    place: "Hack for Humanity 2026",
+    title: "Sibyl",
+    href: "https://devpost.com/software/sibyl-x8gpor",
+    summary: "Eight AI agents that check sustainability reports against real-world evidence.",
+    extraPrize: "Best Use of AI/ML",
+    elevation: 0.9,
+    caseStudy: "/sibyl",
+  },
+  {
+    id: "theory",
+    kind: "job",
+    label: "Theory",
+    when: "Sept 2026 – now",
     title: "AI Engineering Intern",
-    company: "Theory Ventures",
+    place: "Theory Ventures",
     href: "https://theory.ventures",
     logo: "/assets/theory.svg",
     summary: (
       <>
-        Built entity resolution for the firm&apos;s company records, merging duplicates across Postgres,{" "}
+        Building entity resolution for the firm&apos;s company records, merging duplicates across Postgres,{" "}
         <OutboundLink href="https://attio.com">Attio</OutboundLink> and{" "}
         <OutboundLink href="https://www.notion.com">Notion</OutboundLink> with long-horizon Python agents on{" "}
         <OutboundLink href="https://sailresearch.com">Sail</OutboundLink>.
       </>
     ),
-  },
-  {
-    date: "Jan 2026 - May 2026",
-    title: "Software Engineer Intern",
-    company: "Spellbook",
-    href: "https://www.spellbook.legal",
-    logo: "/assets/spellbook.svg",
-    summary: "Solo-shipped an AI agent that runs multi-step legal workflows, helping close a major enterprise contract.",
-  },
-  {
-    date: "Mar 2024 - Present",
-    title: "Technical Software Lead",
-    company: "UW Blueprint",
-    href: "https://uwblueprint.org",
-    logo: "/assets/blueprint.png",
-    summary: (
-      <>
-        Leading a delivery platform for <OutboundLink href="https://beachmetro.com">Beach Metro</OutboundLink> that
-        routes real Toronto addresses and splits bundles, saving volunteers hours every issue.
-      </>
-    ),
-  },
-  {
-    date: "Apr 2025 - Aug 2025",
-    title: "Software Engineer Intern",
-    company: "BorderPass",
-    href: "https://www.borderpass.ai",
-    logo: "/assets/borderpass.png",
-    framed: true,
-    summary: "Cut time off Visitor Visa applications by auto-checking uploaded documents against government rules.",
-  },
-  {
-    date: "Sept 2024 - Dec 2024",
-    title: "Backend Engineering Intern",
-    company: "University of Toronto",
-    href: "https://www.utoronto.ca",
-    logo: "/assets/uoft.png",
-    summary: "Split a monolithic student financial records API into independent services behind university single sign-on.",
-  },
-  {
-    date: "Jan 2024 - Apr 2024",
-    title: "UX Research Intern",
-    company: "Questrade",
-    href: "https://www.questrade.com",
-    logo: "/assets/questrade.png",
-    summary: "Ran usability tests, card sorts, A/B tests and interviews across Questrade's trading, auto insurance and mortgage products.",
+    elevation: 0.78,
+    current: true,
   },
 ];
 
-// Ordered so mountain shots alternate with city, people and event photos.
-const photos: Photo[] = [
-  { src: "/images/gallery/01-yosemite-railing.jpg", alt: "Abeer smiling at a railing in Yosemite", caption: "Yosemite" },
-  { src: "/images/gallery/09-friends.jpg", alt: "Abeer with friends on a night out", caption: "Out with friends!" },
-  { src: "/images/gallery/03-coast-deer.jpg", alt: "A deer on a hillside above the ocean at Point Reyes", caption: "Point Reyes" },
-  { src: "/images/gallery/04-museum.jpg", alt: "Abeer at the Museo Nacional de Antropología in Mexico City", caption: "Museo de Antropología" },
-  { src: "/images/gallery/06-hike-descent.jpg", alt: "Hikers heading down Mount Tam above the fog", caption: "Mount Tam" },
-  { src: "/images/gallery/13-concert.jpg", alt: "The Weeknd in concert at a stadium lit with fire", caption: "The Weeknd" },
-  { src: "/images/gallery/11-lake.jpg", alt: "Abeer by a lake in Banff, Alberta", caption: "Banff, Alberta" },
-  { src: "/images/gallery/12-library.jpg", alt: "Abeer among the hanging shelves of Biblioteca Vasconcelos", caption: "Biblioteca Vasconcelos" },
-  { src: "/images/gallery/05-yosemite-overlook.jpg", alt: "Abeer giving a thumbs up at a Yosemite overlook", caption: "Yosemite" },
-  { src: "/images/gallery/10-parade.jpg", alt: "A crowd cheering at a WNBA championship parade", caption: "WNBA Parade" },
+const CURRENT_STOP = "theory";
+
+const sideTrails: SideTrail[] = [
+  { title: "Spellbook", blurb: "Owning an AI legal workflow agent from idea to enterprise launch.", href: "/spellbook", image: "/assets/spellbook.svg", caseStudy: true },
+  { title: "Sibyl", blurb: "Eight AI agents that check sustainability reports against real-world evidence. 1st place at Hack for Humanity.", href: "/sibyl", image: "/assets/sibyl.jpg", caseStudy: true },
+  { title: "UW Maps", blurb: "Redesigning how students find their way around Waterloo's campus.", href: "/uwmaps", image: "/assets/port.png", caseStudy: true },
+  { title: "Rosetta", blurb: "Live lecture translation that cites students' own notes as the professor speaks. 3rd at HackHive.", href: "https://devpost.com/software/rosetta-hq6aby", image: "/assets/rosetta.jpg" },
+  { title: "Go-Phish", blurb: "Browser extension that flags phishing emails with 96% accuracy, gamified with fish to collect.", href: "https://devpost.com/software/go-phish-e7qzo3" },
+  { title: "ScoutFox", blurb: "Chrome extension with 261 installs that puts YouTube reviews on Amazon listings.", href: "https://github.com/AbeerDas/ScoutFox", image: "/assets/scoutfox.jpg" },
+  { title: "Estia", blurb: "A library of 100+ coding projects with AI-generated project ideas.", href: "https://estiafrontend.vercel.app/", image: "/assets/estia.png" },
+  { title: "Statsanity", blurb: "Predicts NBA games and the MVP with a linear regression model.", href: "https://github.com/achow111/Statsanity", image: "/assets/statsanity.png" },
+  { title: "OnePass", blurb: "Password manager that generates, checks and stores strong passwords.", image: "/assets/onepassv2.png" },
+  { title: "StockAI", blurb: "LSTM model that predicts next-day stock prices from candlestick data.", href: "https://github.com/AbeerDas/StockMarketPrediction", image: "/assets/stockai.png" },
+  { title: "Dungeon Maps", blurb: "Won WEC 2024 with tile-based dungeon maps and Dijkstra pathfinding.", href: "https://github.com/tawsifrm/WEC-2024", image: "/assets/wecv4.png" },
 ];
 
-const featured: Array<{ href: string; kicker: string; title: string; blurb: string; visual: React.ReactNode }> = [
-  {
-    href: "/spellbook",
-    kicker: "Software case",
-    title: "Spellbook",
-    blurb: "Owning an AI legal workflow agent from idea to enterprise launch.",
-    visual: (
-      <div style={{ backgroundColor: "#13171A" }} className="flex h-full w-full items-center justify-center">
-        <Image alt="Spellbook" src={spellbookLongLogo as string} className="h-auto w-44" />
-      </div>
-    ),
-  },
-  {
-    href: "/uwmaps",
-    kicker: "Design case",
-    title: "UW Maps",
-    blurb: "Redesigning how students find their way around Waterloo's campus.",
-    visual: <Image src={uwmapsImage} alt="UW Maps design case" fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />,
-  },
-  {
-    href: "/sibyl",
-    kicker: "Software case",
-    title: "Sibyl",
-    blurb: "Eight AI agents that check sustainability reports against real-world evidence. 1st place at Hack for Humanity.",
-    // Its pale title card would outshine the darker cards beside it.
-    visual: <Image src="/assets/sibyl.jpg" alt="Sibyl" fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover opacity-80" />,
-  },
+// The Oʻahu lookouts first, then the rest of the trips.
+const postcards: Postcard[] = [
+  { src: "/images/gallery/14-makapuu.jpg", alt: "Abeer pointing out over the coast from the Makapuʻu trail", place: "Makapuʻu, Oʻahu" },
+  { src: "/images/gallery/16-kualoa.jpg", alt: "Abeer with arms out in front of the ridges at Kualoa", place: "Kualoa, Oʻahu" },
+  { src: "/images/gallery/15-diamond-head.jpg", alt: "Abeer watching the sun set over Waikīkī from Diamond Head", place: "Diamond Head, Oʻahu" },
+  { src: "/images/gallery/17-koko-head.jpg", alt: "Abeer sitting at the top of Koko Head at dusk", place: "Koko Head, Oʻahu" },
+  { src: "/images/gallery/05-yosemite-overlook.jpg", alt: "Abeer giving a thumbs up at a Yosemite overlook", place: "Yosemite" },
+  { src: "/images/gallery/03-coast-deer.jpg", alt: "A deer on a hillside above the ocean at Point Reyes", place: "Point Reyes" },
+  { src: "/images/gallery/06-hike-descent.jpg", alt: "Hikers heading down Mount Tam above the fog", place: "Mount Tam" },
+  { src: "/images/gallery/11-lake.jpg", alt: "Abeer by a lake in Banff, Alberta", place: "Banff" },
+  { src: "/images/gallery/12-library.jpg", alt: "Abeer among the hanging shelves of Biblioteca Vasconcelos", place: "Biblioteca Vasconcelos" },
+  { src: "/images/gallery/04-museum.jpg", alt: "Abeer at the Museo Nacional de Antropología in Mexico City", place: "Mexico City" },
+  { src: "/images/gallery/01-yosemite-railing.jpg", alt: "Abeer smiling at a railing in Yosemite", place: "Yosemite" },
+  { src: "/images/gallery/09-friends.jpg", alt: "Abeer with friends on a night out", place: "Out with friends" },
+  { src: "/images/gallery/13-concert.jpg", alt: "The Weeknd in concert at a stadium lit with fire", place: "The Weeknd" },
+  { src: "/images/gallery/10-parade.jpg", alt: "A crowd cheering at a WNBA championship parade", place: "WNBA parade" },
 ];
+
+const suggestions = ["what are you working on?", "what have you won?", "can I see your resume?"];
+
+// Built per render because the resume link can change once the saved one loads.
+function answersFor(resumeUrl: string): Answer[] {
+  return [
+    {
+      words: ["now", "current", "currently", "working", "job", "theory", "doing", "today", "intern"],
+      reply:
+        "I'm an AI engineering intern at Theory Ventures, building entity resolution that merges duplicate company records across Postgres, Attio and Notion.",
+      stop: "theory",
+      link: { href: "https://theory.ventures", label: "theory.ventures" },
+    },
+    {
+      words: ["spellbook", "legal", "law", "contract"],
+      reply: "At Spellbook I solo-shipped an AI agent that runs multi-step legal workflows. It helped close a major enterprise contract.",
+      stop: "spellbook",
+      link: { href: "/spellbook", label: "Read the Spellbook case study" },
+    },
+    {
+      words: ["won", "win", "wins", "hackathon", "award", "prize", "competition", "place", "podium", "trophy", "first"],
+      reply:
+        "Three podiums. 1st at Hack for Humanity 2026 with Sibyl, 1st at WEC 2024, and 3rd at HackHive 2026 with Rosetta. They're the flagged summits.",
+      stop: "sibyl",
+    },
+    {
+      words: ["sibyl", "sustainability", "humanity", "esg"],
+      reply: "Sibyl is eight AI agents that check sustainability reports against real-world evidence. It won 1st and Best Use of AI/ML at Hack for Humanity 2026.",
+      stop: "sibyl",
+      link: { href: "/sibyl", label: "Read the Sibyl case study" },
+    },
+    {
+      words: ["rosetta", "hackhive", "translation", "lecture"],
+      reply: "Rosetta translates lectures live and cites students' own notes as the professor speaks. 3rd at HackHive 2026.",
+      stop: "rosetta",
+      link: { href: "https://devpost.com/software/rosetta-hq6aby", label: "Rosetta on Devpost" },
+    },
+    {
+      words: ["wec", "dungeon", "dijkstra"],
+      reply: "At WEC 2024 we won with a tile-based dungeon map generator that finds paths with Dijkstra's algorithm.",
+      stop: "wec",
+      link: { href: "https://github.com/tawsifrm/WEC-2024", label: "See the code" },
+    },
+    {
+      words: ["blueprint", "nonprofit", "volunteer", "beach metro", "lead"],
+      reply: "I'm technical lead at UW Blueprint, building a delivery platform for Beach Metro that routes real Toronto addresses and splits bundles.",
+      stop: "blueprint",
+    },
+    {
+      words: ["borderpass", "visa", "immigration"],
+      reply: "At BorderPass I cut time off Visitor Visa applications by auto-checking uploaded documents against government rules.",
+      stop: "borderpass",
+    },
+    {
+      words: ["uoft", "university of toronto", "backend", "microservice", "services"],
+      reply: "At the University of Toronto I split a monolithic student financial records API into independent services behind single sign-on.",
+      stop: "uoft",
+    },
+    {
+      words: ["questrade", "ux", "design", "usability", "research", "designer"],
+      reply: "I started in UX research at Questrade, running usability tests, card sorts and interviews. The UW Maps case study is my design work.",
+      stop: "questrade",
+      link: { href: "/uwmaps", label: "Read the UW Maps case study" },
+    },
+    {
+      words: ["project", "projects", "built", "build", "side", "made", "portfolio"],
+      reply:
+        "The side trails along the bottom are my projects. ScoutFox puts YouTube reviews on Amazon and has 261 installs. Go-Phish flags phishing emails with 96% accuracy.",
+      pointsAtSideTrails: true,
+    },
+    {
+      words: ["stack", "tech", "language", "languages", "tools", "skills", "typescript", "python", "react"],
+      reply: "Mostly TypeScript and Python. React and Next.js up front, Postgres, Django and Flask behind, and a lot of LLM agents lately.",
+    },
+    {
+      words: ["school", "study", "studying", "waterloo", "university", "student", "uw"],
+      reply: "I study at the University of Waterloo.",
+    },
+    {
+      words: ["resume", "cv", "résumé"],
+      reply: "Here it is.",
+      link: { href: resumeUrl, label: "Open my resume" },
+    },
+    {
+      words: ["contact", "email", "hire", "reach", "talk", "chat", "coffee", "connect"],
+      reply: `Email me at ${EMAIL}. I read everything.`,
+      link: { href: `mailto:${EMAIL}`, label: "Write an email" },
+    },
+    {
+      words: ["github", "code", "repo"],
+      reply: "My code lives on GitHub.",
+      link: { href: "https://github.com/AbeerDas", label: "github.com/AbeerDas" },
+    },
+    {
+      words: ["linkedin"],
+      reply: "Here's my LinkedIn.",
+      link: { href: "https://www.linkedin.com/in/abeerdas/", label: "linkedin.com/in/abeerdas" },
+    },
+    {
+      words: ["photo", "photos", "picture", "hawaii", "oahu", "hike", "hiking", "travel", "postcard", "postcards"],
+      reply: "Those postcards are from lookouts I've hiked to, on Oʻahu, in Yosemite and around the Bay. Drag the top one away to see the next.",
+    },
+    {
+      words: ["flag", "flags", "bangladesh", "canada", "skyline", "city", "cities"],
+      reply: "The skyline is San Francisco and Toronto. The flags on the two tallest towers are Bangladesh's and Canada's.",
+    },
+    {
+      words: ["who", "about", "yourself"],
+      reply: "I'm Abeer, a product engineer. I like building AI tools people actually use, and I've won three hackathon podiums doing it.",
+    },
+    {
+      words: ["hi", "hello", "hey", "yo", "sup"],
+      reply: "Hey! Try asking what I'm working on, or what I've won.",
+    },
+  ];
+}
+
+// A few hundred pale stars in the sky above the ridge, placed the same way on every load.
+function useStars(count: number) {
+  return useMemo(() => {
+    let seed = 7;
+    const next = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    return Array.from({ length: count }, () => ({
+      left: next() * 100,
+      top: next() * 62,
+      size: next() < 0.9 ? 1 : 2,
+      opacity: 0.12 + next() * 0.4,
+    }));
+  }, [count]);
+}
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 14, filter: "blur(8px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  transition: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
 export default function Home() {
-  const refScrollContainer = useRef(null);
-  // const [expandAll, setExpandAll] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [active, setActive] = useState(CURRENT_STOP);
+  const [visited, setVisited] = useState<Set<string>>(() => new Set([CURRENT_STOP]));
+  const [resumeUrl, setResumeUrl] = useState(CONFIG.resume.url);
+  const [contactMessage, setContactMessage] = useState<string | null>(null);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
-  const [pillClickCount, setPillClickCount] = useState(0);
-  const [lastPillClickTime, setLastPillClickTime] = useState(0);
+  const [kickerClicks, setKickerClicks] = useState<number[]>([]);
+  const [projectsLit, setProjectsLit] = useState(false);
+  const stars = useStars(140);
 
-  const [isOverlayVisible, setIsOverlayVisible] = useState(false);
+  useEffect(() => {
+    void loadResumeUrl().then(() => setResumeUrl(CONFIG.resume.url));
+  }, []);
 
-  const spanRef = useRef<HTMLSpanElement>(null);
+  function goTo(id: string) {
+    setActive(id);
+    setVisited((seen) => (seen.has(id) ? seen : new Set(seen).add(id)));
+  }
 
-  {/* Function to handle mouse enter event */ }
-  const handleMouseEnter = () => {
-    setIsOverlayVisible(true);
-  };
-
-  {/* Function to handle mouse leave event */ }
-  const handleMouseLeave = () => {
-    setIsOverlayVisible(false);
-  };
-
-  // Function to handle pill clicks for admin access
-  const handlePillClick = () => {
+  // Three clicks on the trail log label within three seconds opens the panel for changing the resume link.
+  function handleKickerClick() {
     const now = Date.now();
-    const timeDiff = now - lastPillClickTime;
-    
-    // Reset count if more than 3 seconds have passed
-    if (timeDiff > 3000) {
-      setPillClickCount(1);
-    } else {
-      setPillClickCount(prev => prev + 1);
-    }
-    
-    setLastPillClickTime(now);
-    
-    // Open admin modal after 3 clicks within 3 seconds
-    if (pillClickCount >= 2) { // 0-indexed, so 2 means 3rd click
+    const recent = [...kickerClicks.filter((time) => now - time < 3000), now];
+    if (recent.length >= 3) {
       setIsAdminModalOpen(true);
-      setPillClickCount(0);
+      setKickerClicks([]);
+    } else {
+      setKickerClicks(recent);
     }
-  };
+  }
 
-  // Function to handle resume URL update
-  const handleResumeUpdate = async (newUrl: string, password: string) => {
+  async function handleResumeUpdate(newUrl: string, password: string) {
     const result = await updateResumeUrl(newUrl, password);
-    if (result.success) {
-      // Force a re-render by updating a dummy state
-      setPillClickCount(prev => prev + 1);
-    }
+    if (result.success) setResumeUrl(newUrl);
     return result;
-  };
+  }
 
-
-  // Load resume URL from server on mount
-  useEffect(() => {
-    void loadResumeUrl();
-  }, []);
-
-  // handle scroll
-  useEffect(() => {
-    const sections = document.querySelectorAll("section");
-    const navLinks = document.querySelectorAll(".nav-link, .nav-sub-link");
-
-    async function getLocomotive() {
-      const Locomotive = (await import("locomotive-scroll")).default;
-      new Locomotive({
-        el: refScrollContainer.current ?? new HTMLElement(),
-        smooth: true,
-      });
-    }
-
-    function handleScroll() {
-      let current = "";
-
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 250) {
-          current = section.getAttribute("id") ?? "";
-        }
-      });
-
-      navLinks.forEach((li) => {
-        li.classList.remove("nav-active");
-
-        const href = li.getAttribute("href");
-        if (href === `#${current}`) {
-          li.classList.add("nav-active");
-        }
-      });
-    }
-
-    void getLocomotive();
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  // const handleToggleExpand = () => {
-  //   setExpandAll((prevExpandAll) => !prevExpandAll);
-  // }
-
-  // useEffect(() => {
-  //   const CollapsibleTimeline = class {
-  //     el: Element | null;
-  //     animation: Animation | undefined;
-
-  //     constructor(el: string) {
-  //       this.el = document.querySelector(el)!;
-  //       this.init();
-  //     }
-  //     init() {
-  //       this.el?.addEventListener("click", this.itemAction.bind(this) as EventListener);
-  //     }
-  //     animateItemAction(button: Element | null | undefined, ctrld: Element | null | undefined, contentHeight: number, shouldCollapse: boolean) {
-
-  //       if (!button || !ctrld) return;
-
-  //       const expandedClass = "timeline__item-body--expanded";
-  //       const animOptions = {
-  //         duration: 300,
-  //         easing: "cubic-bezier(0.65,0,0.35,1)"
-  //       };
-
-  //       if (shouldCollapse) {
-  //         button.ariaExpanded = "false";
-  //         ctrld.ariaHidden = "true";
-  //         ctrld.classList.remove(expandedClass);
-  //         animOptions.duration *= 2;
-  //         this.animation = ctrld.animate([
-  //           { height: `${contentHeight}px` },
-  //           { height: `${contentHeight}px` },
-  //           { height: "0px" }
-  //         ], animOptions);
-  //       } else {
-  //         button.ariaExpanded = "true";
-  //         ctrld.ariaHidden = "false";
-  //         ctrld.classList.add(expandedClass);
-  //         this.animation = ctrld.animate([
-  //           { height: "0px" },
-  //           { height: `${contentHeight}px` }
-  //         ], animOptions);
-  //       }
-  //     }
-  //     itemAction(e: MouseEvent) {
-  //       const { target } = e;
-  //       const action = (target as HTMLElement)?.getAttribute("data-action");
-  //       const item = (target as HTMLElement)?.getAttribute("data-item");
-
-  //       if (action) {
-  //         const targetExpanded = action === "expand" ? "false" : "true";
-  //         const buttons = Array.from(this.el?.querySelectorAll(`[aria-expanded="${targetExpanded}"]`) ?? []);
-  //         const wasExpanded = action === "collapse";
-
-  //         for (const button of buttons) {
-  //           const buttonID = button.getAttribute("data-item");
-  //           const ctrld = this.el?.querySelector(`#item${buttonID}-ctrld`);
-  //           const contentHeight = ctrld?.firstElementChild?.clientHeight ?? 0;
-
-  //           this.animateItemAction(button, ctrld, contentHeight, wasExpanded);
-  //         }
-
-  //       } else if (item) {
-  //         const button = this.el?.querySelector(`[data-item="${item}"]`);
-  //         const expanded = button?.getAttribute("aria-expanded");
-
-  //         if (!expanded) return;
-
-  //         const wasExpanded = expanded === "true";
-  //         const ctrld = this.el?.querySelector(`#item${item}-ctrld`);
-  //         const contentHeight = ctrld?.firstElementChild?.clientHeight ?? 0;
-
-  //         this.animateItemAction(button, ctrld, contentHeight, wasExpanded);
-  //       }
-  //     }
-  //   };
-
-  //   const ctl = new CollapsibleTimeline("#timeline");
-
-  //   return () => {
-  //     // Cleanup code if needed
-  //   };
-  // }, []);
-
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
-
+  const answers = answersFor(resumeUrl);
+  const allVisited = visited.size === stops.length;
 
   return (
+    <>
+      <Head>
+        <title>Abeer Das</title>
+        <meta name="description" content="Abeer Das, product engineer. AI engineering at Theory Ventures, previously Spellbook. Three hackathon podiums." />
+        <meta name="theme-color" content="#0e120f" />
+        <meta property="og:title" content="Abeer Das" />
+        <meta property="og:description" content="Product engineer. AI engineering at Theory Ventures, previously Spellbook." />
+        <meta property="og:image" content="/assets/logo.png" />
+      </Head>
 
-    <Container>
+      <main className="grain relative isolate flex min-h-svh flex-col overflow-x-clip bg-background one-screen:h-svh one-screen:overflow-clip">
+        {/* Dusk sky, darkest overhead and warming a little toward the horizon. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,#0a0d0b_0%,#0e130f_45%,#161a12_72%,#0e120f_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          {stars.map((star, i) => (
+            <span
+              key={i}
+              className="absolute rounded-full bg-[#e7e3d6]"
+              style={{ left: `${star.left}%`, top: `${star.top}%`, width: star.size, height: star.size, opacity: star.opacity }}
+            />
+          ))}
+        </div>
 
-      <div ref={refScrollContainer}>
-        <Gradient />
-
-        {/* Intro */}
-        <section
-          id="home"
-          data-scroll-section
-          className="relative flex min-h-[calc(100vh-9rem)] w-full flex-col justify-center pb-10 pt-24"
+        {/* The strip along the top, like the header of a field notebook page. */}
+        <motion.header
+          {...rise(0.1)}
+          className="relative z-20 flex items-center justify-between gap-4 px-5 pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:px-10"
         >
-          {isModalOpen && <Modal onClose={closeModal} />}
-          {isAdminModalOpen && <AdminModal onClose={() => setIsAdminModalOpen(false)} onUpdateResume={handleResumeUpdate} />}
+          <button type="button" onClick={handleKickerClick} className="cursor-default whitespace-nowrap text-left">
+            Trail log<span className="max-sm:hidden"> <span className="text-foreground/30">·</span> Abeer Das</span>
+          </button>
+          <nav className="flex items-center gap-3.5 md:gap-6">
+            <HeaderLink href="https://github.com/AbeerDas">GitHub</HeaderLink>
+            <HeaderLink href="https://www.linkedin.com/in/abeerdas/">LinkedIn</HeaderLink>
+            <HeaderLink href={resumeUrl}>Resume</HeaderLink>
+            <HeaderLink href={`mailto:${EMAIL}`} sameTab className="max-sm:hidden">
+              Email
+            </HeaderLink>
+          </nav>
+        </motion.header>
 
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <div className="space-y-5">
-              <div className="flex flex-row items-center space-x-1.5">
-                {["Software Engineering", "ML/AI", "UX Design"].map((label, i) => (
-                  <motion.span key={label} className="inline-block" {...blurIn(HERO_DELAY + i * 0.2, "above")}>
-                    <Pill onClick={handlePillClick}>{label}</Pill>
-                  </motion.span>
-                ))}
-              </div>
-              <h1 className="text-6xl tracking-tighter text-foreground xl:text-8xl">
-                {"Abeer".split("").map((letter, i) => (
-                  <motion.span key={i} className="inline-block" {...blurIn(HERO_DELAY + 0.5 + i * 0.07)}>
-                    {letter}
-                  </motion.span>
-                ))}{" "}
-                <motion.span
-                  className="clash-grotesk text-shimmer inline-block animate-shimmer motion-reduce:animate-none"
-                  {...blurIn(HERO_DELAY + 1.05)}
-                >
-                  Das.
-                </motion.span>
-              </h1>
-              <motion.p {...blurIn(HERO_DELAY + 1.5)} className="max-w-md text-lg tracking-tight text-muted-foreground xl:text-xl">
-                Product engineer. Currently at a VC firm, previously at two of the fastest-growing legal tech startups.
-              </motion.p>
-              <div className="flex flex-row items-center space-x-1.5 pt-2">
-                <motion.span className="mr-3 inline-block" {...blurIn(HERO_DELAY + 1.9)}>
-                  <button
-                    type="button"
-                    onClick={openModal}
-                    className="group relative py-1 text-base font-bold text-[#8f97e8] transition-colors duration-300 hover:text-[#c3c9ff]"
-                  >
-                    Contact Me
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#8f97e8] transition-transform duration-300 group-hover:scale-x-100"
-                    />
-                  </button>
-                </motion.span>
-                <motion.span className="inline-block" {...blurIn(HERO_DELAY + 2.05)}>
-                  <SocialLink href="https://github.com/AbeerDas" label="GitHub">
-                    <Github className="h-6 w-6" />
-                  </SocialLink>
-                </motion.span>
-                <motion.span className="inline-block" {...blurIn(HERO_DELAY + 2.2)}>
-                  <SocialLink href="https://www.linkedin.com/in/abeerdas/" label="LinkedIn">
-                    <Linkedin className="h-6 w-6" />
-                  </SocialLink>
-                </motion.span>
-              </div>
-            </div>
-            <motion.div {...heroIn(2)}>
-              <PhotoWall photos={photos} className="h-72 sm:h-80 lg:-ml-6 lg:-mr-2 lg:h-[30rem] xl:-mr-12 min-[1400px]:-mr-28" />
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Case studies */}
-        <section id="cases" data-scroll-section className="relative mx-auto max-w-6xl scroll-mt-24">
-          <Glow className="left-1/2 top-1/2 h-[34rem] w-[64rem] -translate-x-1/2 -translate-y-1/2" />
-          <motion.div {...heroIn(4)} className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h2 className="clash-grotesk text-gradient text-2xl font-semibold tracking-tight md:text-3xl">Case studies</h2>
-            <p className="text-base text-muted-foreground md:text-lg">Full write-ups of three projects</p>
-          </motion.div>
-          <div className="grid gap-x-5 gap-y-10 md:grid-cols-3">
-            {featured.map((card, i) => (
-              <motion.div key={card.href} {...heroIn(5 + i)} className="h-full">
-                <FeatureCard {...card} />
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" data-scroll-section className="relative mx-auto mt-28 max-w-6xl scroll-mt-24">
-          <Glow className="-left-80 top-16" />
-          <Glow className="-right-80 bottom-0" />
-          <ProjectShowcase projects={projects}>
-            <span className="text-gradient clash-grotesk text-sm font-semibold tracking-tighter">
-              ✨ Projects
-            </span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-6xl">
-              Things I&apos;ve built
-            </h2>
-            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
-              Hackathon wins, side projects and experiments, most of them with an AI twist.
-            </p>
-          </ProjectShowcase>
-        </section>
-
-        {/* Work Experience */}
-        <section id="experience" data-scroll-section className="relative mx-auto mt-32 max-w-6xl scroll-mt-24">
-          <ExperienceScroller experiences={experiences}>
-            <span className="text-gradient clash-grotesk text-sm font-semibold tracking-tighter">
-              ✨ Experience
-            </span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-6xl">
-              Where I&apos;ve worked
-            </h2>
-            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
-              From a VC firm to legal tech startups.
-            </p>
-          </ExperienceScroller>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" data-scroll-section className="relative -mb-24 mt-40">
-          <SkylineHologram>
-            <a
-              href="mailto:ak5das@uwaterloo.ca"
-              className="-ml-[1.5vw] block w-fit whitespace-nowrap text-[15vw] font-bold leading-none tracking-tighter text-[#2a2e5c] transition-colors duration-500 hover:text-[#5a65a3] sm:text-[10vw]"
-              style={fadeToLeft}
+        {/* Name and introduction, the postcards, and the radio. */}
+        <section className="relative z-20 grid gap-8 px-5 pt-8 md:px-10 lg:grid-cols-12 lg:gap-6 lg:pt-[3.5vh]">
+          <div className="lg:col-span-5">
+            <motion.h1
+              {...rise(0.25)}
+              className="font-serif text-[clamp(3.6rem,min(8.4vw,13vh),8rem)] leading-[0.86] tracking-[-0.02em] text-foreground"
             >
-              Get in touch
-            </a>
-          </SkylineHologram>
+              Abeer <span className="italic text-primary">Das</span>
+            </motion.h1>
+            <motion.p {...rise(0.45)} className="mt-5 max-w-[26rem] text-[16px] leading-[1.45] text-foreground/70">
+              Product engineer. Right now I&apos;m building entity resolution at{" "}
+              <span className="text-foreground">Theory Ventures</span>. Before that, an AI legal agent at{" "}
+              <span className="text-foreground">Spellbook</span>. Three hackathon podiums along the way.
+            </motion.p>
+            <motion.p {...rise(0.6)} className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              Software <span className="text-foreground/30">/</span> ML &amp; AI <span className="text-foreground/30">/</span> UX
+            </motion.p>
+          </div>
+
+          <motion.div {...rise(0.7)} className="mx-auto w-[min(15rem,62vw)] lg:col-span-3 lg:mx-0 lg:w-[min(12.5rem,22vh)] lg:justify-self-center">
+            <Postcards cards={postcards} />
+          </motion.div>
+
+          {/* Fixed height, so a long reply never pushes the ridge down mid-answer. */}
+          <motion.div {...rise(0.85)} className="lg:col-span-4 lg:h-[13.5rem] lg:pl-6">
+            <AskBox
+              answers={answers}
+              suggestions={suggestions}
+              onStop={goTo}
+              onUnanswered={(question) => setContactMessage(question)}
+              onAsked={(answer) => setProjectsLit(answer?.pointsAtSideTrails === true)}
+            />
+          </motion.div>
         </section>
-      </div>
-    </Container>
+
+        {/* The ridge, with the field note hanging over it, and the city standing in front of its foot. The ridge's
+            wrapper only fades, since a transform or filter would stop the city slotting between its hills and markers. */}
+        <section className="relative mt-[15rem] h-[15rem] md:h-[22rem] one-screen:mt-0 one-screen:h-auto one-screen:min-h-0 one-screen:flex-1">
+          {/* The band starts low enough below the top row to leave the field note room to hang over the peaks. On a
+              phone it's kept short, so the hills don't squeeze into spikes across the narrow screen. */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.4, delay: 0.9 }}
+            className="absolute inset-x-0 bottom-[14%] top-[6%] md:inset-x-6 one-screen:bottom-[27%] one-screen:top-[12.5rem]"
+          >
+            <TrailRidge stops={stops} active={active} onActive={goTo} className="h-full" />
+          </motion.div>
+          <motion.div {...rise(1.1)} className="absolute left-10 top-4 hidden one-screen:block">
+            <Compass />
+          </motion.div>
+          {/* On a phone the strip keeps the drawing's own shape, so both towers with flags stay on screen. */}
+          <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] aspect-[1600/270] one-screen:aspect-auto one-screen:h-[40%]" />
+        </section>
+
+        {/* Below the city on a phone, and laid over its foot when everything fits on one screen. */}
+        <div className="relative z-[4] flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-5 pb-6 pt-5 md:px-10 one-screen:absolute one-screen:inset-x-0 one-screen:bottom-0 one-screen:bg-gradient-to-t one-screen:from-background one-screen:via-background/80 one-screen:to-transparent one-screen:pb-4 one-screen:pt-8">
+          <SideTrails trails={sideTrails} lit={projectsLit} className="max-w-4xl" />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+            <span className={allVisited ? "text-primary" : "text-muted-foreground"}>
+              {allVisited ? "Every stop walked. Thanks" : `${visited.size} / ${stops.length} stops visited`}
+            </span>
+            <TrailRegister />
+          </div>
+        </div>
+      </main>
+
+      {contactMessage !== null && <Modal message={contactMessage} onClose={() => setContactMessage(null)} />}
+      {isAdminModalOpen && <AdminModal onClose={() => setIsAdminModalOpen(false)} onUpdateResume={handleResumeUpdate} />}
+    </>
   );
 }
 
-// Lets the big "Get in touch" trail away into the page's left edge.
-const fadeToLeft = {
-  maskImage: "linear-gradient(to right, transparent, black 10%)",
-  WebkitMaskImage: "linear-gradient(to right, transparent, black 10%)",
-};
-
-// The preloader covers the first two seconds, so the intro animates in once it lifts.
-const HERO_DELAY = 2;
-const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const heroIn = (step: number) => ({
-  initial: { opacity: 0, y: 32, filter: "blur(14px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  transition: { duration: 1.6, delay: HERO_DELAY + 0.4 + step * 0.18, ease },
-});
-// Drifts into place out of a soft blur, from below unless told otherwise, the way the intro arrives.
-const blurIn = (delay: number, from: "below" | "above" = "below") => ({
-  initial: { opacity: 0, y: from === "below" ? 44 : -32, filter: "blur(20px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  transition: { duration: 1.8, delay, ease },
-});
-
-function FeatureCard(props: {
+// A link off the page in the top strip, with an arrow so it reads as leaving.
+function HeaderLink({
+  href,
+  children,
+  sameTab,
+  className,
+}: {
   href: string;
-  kicker: string;
-  title: string;
-  blurb: string;
-  visual: React.ReactNode;
+  children: React.ReactNode;
+  sameTab?: boolean;
+  className?: string;
 }) {
-  return (
-    <Link
-      href={props.href}
-      className="group block h-full transition duration-200 ease-out hover:scale-[0.995] active:scale-[0.985]"
-    >
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl">
-        <div className="relative h-full w-full opacity-[0.88] transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100">
-          {props.visual}
-        </div>
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/85 opacity-0 transition duration-300 group-hover:opacity-100">
-          <span className="flex items-center gap-2 text-base font-medium text-white">
-            Read the case study <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </div>
-      </div>
-      <div className="mt-3.5">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">{props.kicker}</p>
-        <h3 className="relative mt-0.5 w-fit text-lg font-semibold tracking-tight">
-          {props.title}
-          <span
-            aria-hidden
-            className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100"
-          />
-        </h3>
-        <p className="mt-1 text-sm leading-snug text-muted-foreground">{props.blurb}</p>
-      </div>
-    </Link>
-  );
-}
-
-// A small label whose outline lights up by racing once around its edge on hover.
-function Pill({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
-  return (
-    <span className={cn(styles.pill, "group cursor-pointer")} onClick={onClick}>
-      {children}
-      <svg aria-hidden className="pointer-events-none absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] overflow-visible">
-        <rect
-          x="0.5"
-          y="0.5"
-          width="100%"
-          height="100%"
-          ry="50%"
-          pathLength={1}
-          className="fill-none stroke-[#c7d2fe]/45 transition-[stroke-dashoffset] duration-300 ease-out [stroke-dasharray:1] [stroke-dashoffset:1] group-hover:[stroke-dashoffset:0]"
-        />
-      </svg>
-    </span>
-  );
-}
-
-function SocialLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
     <a
       href={href}
-      target="_blank"
+      target={sameTab ? undefined : "_blank"}
       rel="noopener noreferrer"
-      aria-label={label}
-      className="group relative inline-block px-2 py-1 text-foreground/80 transition-colors hover:text-white"
+      className={`inline-flex items-center gap-0.5 text-foreground/70 transition-colors hover:text-secondary ${className ?? ""}`}
     >
       {children}
-      <span
-        aria-hidden
-        className="absolute inset-x-2 -bottom-0.5 h-px origin-left scale-x-0 bg-[#a78bfa] transition-transform duration-300 group-hover:scale-x-100"
-      />
+      <ArrowUpRight aria-hidden className="h-3 w-3" />
     </a>
-  );
-}
-
-function Gradient() {
-  return (
-    <>
-      {/* Upper gradient */}
-      <div className="absolute -top-40 right-0 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
-        <svg
-          className="relative left-[calc(50%-11rem)] -z-10 h-[21.1875rem] max-w-none -translate-x-1/2 rotate-[30deg] sm:left-[calc(50%-30rem)] sm:h-[42.375rem]"
-          viewBox="0 0 1155 678"
-        >
-          <path
-            fill="url(#45de2b6b-92d5-4d68-a6a0-9b9b2abad533)"
-            fillOpacity=".1"
-            d="M317.219 518.975L203.852 678 0 438.341l317.219 80.634 204.172-286.402c1.307 132.337 45.083 346.658 209.733 145.248C936.936 126.058 882.053-94.234 1031.02 41.331c119.18 108.451 130.68 295.337 121.53 375.223L855 299l21.173 362.054-558.954-142.079z"
-          />
-          <defs>
-            <linearGradient
-              id="45de2b6b-92d5-4d68-a6a0-9b9b2abad533"
-              x1="1155.49"
-              x2="-78.208"
-              y1=".177"
-              y2="474.645"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#7980fe" />
-              <stop offset={1} stopColor="#f0fff7" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* Lower gradient */}
-      <div className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]">
-        <svg
-          className="relative left-[calc(50%+3rem)] h-[21.1875rem] max-w-none -translate-x-1/2 sm:left-[calc(50%+36rem)] sm:h-[42.375rem]"
-          viewBox="0 0 1155 678"
-        >
-          <path
-            fill="url(#ecb5b0c9-546c-4772-8c71-4d3f06d544bc)"
-            fillOpacity=".1"
-            d="M317.219 518.975L203.852 678 0 438.341l317.219 80.634 204.172-286.402c1.307 132.337 45.083 346.658 209.733 145.248C936.936 126.058 882.053-94.234 1031.02 41.331c119.18 108.451 130.68 295.337 121.53 375.223L855 299l21.173 362.054-558.954-142.079z"
-          />
-          <defs>
-            <linearGradient
-              id="ecb5b0c9-546c-4772-8c71-4d3f06d544bc"
-              x1="1155.49"
-              x2="-78.208"
-              y1=".177"
-              y2="474.645"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#9A70FF" />
-              <stop offset={1} stopColor="#838aff" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-    </>
   );
 }

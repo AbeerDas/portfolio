@@ -110,7 +110,7 @@ export default function Footer() {
           <span className="hidden md:flex">{EMAIL}</span>
         </Button>
       </div>
-      <div className="h-1 bg-[radial-gradient(closest-side,#8486ff,#42357d,#5d83ff,transparent)] opacity-50" />
+      <div className="h-1 bg-[radial-gradient(closest-side,#a9b88f,#4b5a3f,#c8b07a,transparent)] opacity-50" />
       <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
         <AnimatePresence>
           {toast && (
@@ -120,9 +120,9 @@ export default function Footer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.25 }}
-              className="flex items-center gap-2 rounded-full border border-[#a78bfa]/40 bg-background/90 px-4 py-2 text-sm text-white shadow-lg backdrop-blur"
+              className="flex items-center gap-2 rounded-full border border-[#a9b88f]/40 bg-background/90 px-4 py-2 text-sm text-white shadow-lg backdrop-blur"
             >
-              {toast.copied && <Check className="h-4 w-4 text-[#a78bfa]" />}
+              {toast.copied && <Check className="h-4 w-4 text-[#a9b88f]" />}
               {toast.message}
             </motion.div>
           )}
