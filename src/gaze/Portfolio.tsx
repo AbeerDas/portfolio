@@ -70,7 +70,7 @@ function Cover() {
                   aria-expanded="false"
                   aria-controls={"quick-" + key}
                 >
-                  {key === "projects" ? "Technical Writing" : label}
+                  {key === "projects" ? "Technical Writings" : label}
                 </a>
                 <div className="g-quick" id={"quick-" + key} hidden>
                   {key === "projects" &&

@@ -2,7 +2,7 @@
 
 Gaze runs on a single screen. Scroll down or swipe up to transition to the next scene. Scroll up or swipe down to go back. The arrows, left and right keys and horizontal swipes work too.
 
-Hovering a section name shows its links immediately. Open Technical Writing or Experience for the index. The two 2024 internships share one screen. Both original links still work. Select a title for a short summary or choose Read case for the full write-up. Inside a case, scrolling turns one page at a time and stops at either end. In the image viewer, it changes images until you zoom in.
+Hovering a section name shows its links immediately. Open Technical Writings or Experience for the index. The two 2024 internships share one screen. Both original links still work. Select a title for a short summary or choose Read case for the full write-up. Inside a case, scrolling turns one page at a time and stops at either end. In the image viewer, it changes images until you zoom in.
 
 Each case has an overview and five or six chapters, each with a different figure. The reader measures complete paragraphs and figures to fit the screen. Photos and figures keep their original colors. Click an image to open the viewer, then click to zoom and drag to pan. The arrows by the caption cycle through the figures. Escape closes the viewer or returns to the previous level. A rectangular negative overlays the moving iris. The eye stays at a fixed scale while hard-edged strips reveal or remove the engraving. Click the pupil to invert the entire cover. On My Life, each photo either appears in square fragments or zooms in discrete steps. Reduced motion disables the eye movement, title transitions and photo effects.
 
