@@ -150,11 +150,11 @@ export function Skyline() {
   return (
     <svg
       className="g-sky"
-      viewBox="0 -114 540 211"
+      viewBox="0 0 540 94"
       stroke="currentColor"
       strokeLinejoin="round"
       fill="none"
-      aria-label="The flags of Bangladesh and Canada flying above a bridge and the city skyline"
+      aria-label="A suspension bridge and a city skyline"
       role="img"
     >
       <path
@@ -212,87 +212,7 @@ export function Skyline() {
         d="M457 82Q478 47 508 82ZM464 79Q475 61 497 79M15 81L41 68 58 81ZM104 12Q110 10 113 14Q117 8 122 9M319 22Q323 21 326 24Q329 19 334 21"
         fill="var(--paper)"
       />
-      <path
-        d="M141 5Q246 -76 349 -29T509 -20"
-        strokeDasharray="1.6 4"
-        opacity=".56"
-      />
-      <defs>
-        <pattern
-          id="g-stitch"
-          width="2.7"
-          height="2.7"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(25)"
-        >
-          <path d="M0 0V3" strokeWidth=".8" />
-        </pattern>
-        <linearGradient id="g-fold">
-          <stop offset="0" stopOpacity=".19" />
-          <stop offset=".21" stopColor="white" stopOpacity=".12" />
-          <stop offset=".48" stopOpacity=".18" />
-          <stop offset=".76" stopColor="white" stopOpacity=".03" />
-          <stop offset="1" stopOpacity=".08" />
-        </linearGradient>
-      </defs>
-      <Banner x={66} y={-67} to={14} />
-      <Banner x={344} y={-93} to={25} maple />
+      <path d="M151 11Q280 -17 429 17" strokeDasharray="2 5" opacity=".55" />
     </svg>
-  );
-}
-
-// The hoist stays pinned to its tower. A second stroke follows the trailing
-// edge of the cloth like the offset ink in the rest of the illustration.
-function Banner({
-  x,
-  y,
-  to,
-  maple = false,
-}: {
-  x: number;
-  y: number;
-  to: number;
-  maple?: boolean;
-}) {
-  const cloth = maple
-    ? "M0 0C44 -17 68 19 121 0L117 19 121 56C72 75 44 39 0 56Z"
-    : "M0 0C42 -16 57 17 104 0L101 28 104 59C58 76 43 43 0 59Z";
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path
-        d={`M-1 ${to - y}V-5H1V${to - y} M-4 3V49L-1 ${to - y - 5}`}
-        fill="white"
-        strokeWidth="1.1"
-      />
-      <circle cy="-6" r="2.6" fill="currentColor" />
-      <g className="g-cloth" strokeWidth=".8">
-        <path d={cloth} fill={maple ? "#fff" : "#007454"} />
-        {maple ? (
-          <g fill="#eb2b21" stroke="none">
-            <path d="M0 0Q14 -5 30 -3V53Q14 51 0 56Z M91 6Q106 5.5 121 0L117 19 121 56Q106 62 91 62Z" />
-            <path
-              transform="rotate(8 60 30)"
-              d="M60 7 64 16 68 14 66 28 74 21 75 25 82 24 80 32 83 33 70 43 71 47 61 45 61 54 59 54 59 45 48 47 50 43 37 33 40 32 38 24 45 25 46 21 54 28 52 14 56 16Z"
-            />
-          </g>
-        ) : (
-          <circle cx="47" cy="29" r="19.6" stroke="none" fill="#ff3044" />
-        )}
-        <path d={cloth} fill="url(#g-fold)" />
-        <path d={cloth} fill="url(#g-stitch)" opacity=".28" />
-        <path
-          d={cloth}
-          transform="translate(1.5 1.8)"
-          strokeWidth=".5"
-          opacity=".62"
-        />
-        <path
-          d="M4 2C23 -4 39 1 57 4M5 54Q20 49 35 52"
-          stroke="white"
-          opacity=".78"
-          strokeDasharray="2 1.5"
-        />
-      </g>
-    </g>
   );
 }

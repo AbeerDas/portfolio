@@ -3,7 +3,6 @@
 export function createMotion(reduce: MediaQueryList) {
   const playing = new Set<Animation>();
   const exiting = new Set<Animation>();
-  const restores = new Set<() => void>();
   let departing: HTMLElement | undefined;
   const ease = "cubic-bezier(.17,.81,.25,1)";
 
@@ -14,7 +13,6 @@ export function createMotion(reduce: MediaQueryList) {
     }
     playing.clear();
     exiting.clear();
-    for (const restore of restores) restore();
     if (departing) {
       departing.hidden = true;
       departing.inert = false;
@@ -48,90 +46,52 @@ export function createMotion(reduce: MediaQueryList) {
     };
     return animation;
   }
-  // Each piece shows its own window onto the same, already decoded print.
-  // Stagger the rows like a falling sheet, then register them in three clicks.
-  function leaves(page: HTMLElement, enter: boolean) {
-    const releasePrints: (() => void)[] = [];
-    const photos = page.querySelectorAll<HTMLElement>(".g-snap");
-    const cuts = Array.from(photos, (el) => ({
-      el,
-      cols: el.offsetWidth > 340 ? 5 : 3,
-      rows: el.offsetHeight > 310 ? 4 : 3,
-    }));
-    cuts.forEach(({ el, cols, rows }, i) => {
-      const original = el.querySelector("img")!;
-      const pieces = document.createElement("span");
-      pieces.className = "g-pieces";
-      pieces.setAttribute("aria-hidden", "true");
-      el.append(pieces);
-      el.classList.add("g-fractured");
-
-      for (let n = 0; n < rows * cols; n++) {
-        const row = Math.floor(n / cols),
-          col = n % cols;
-        const piece = document.createElement("span");
-        const print = original.cloneNode(false) as HTMLImageElement;
-        print.alt = "";
-        print.loading = "eager";
-        piece.style.cssText = `left:${(100 * col) / cols}%;top:${(100 * row) / rows}%;width:${100 / cols}%;height:${100 / rows}%`;
-        print.style.cssText = `left:-${col * 100}%;top:-${row * 100}%;width:${cols * 100}%;height:${rows * 100}%`;
-        piece.append(print);
-        pieces.append(piece);
-        const seed = (n * 17 + i * 7 + col * row * 5) % 23;
-        const drop = 54 + seed * 5;
-        const drift = (seed - 11) * 2;
-        const joined = {
-          transform: "translate(0,0) rotate(0) scale(1)",
-          opacity: 1,
-        };
-        const loose = {
-          transform: `translate(${drift}%,${enter ? -drop : drop}%) rotate(${drift * 0.55}deg) scale(.68)`,
-          opacity: 0,
-        };
-        const start =
-          (enter ? 212 + row * 37 : (rows - 1 - row) * 30) + seed * 5 + i * 18;
-        tween(
-          piece,
-          enter ? [loose, joined] : [joined, loose],
-          enter ? 335 : 260,
-          start,
-          enter ? "steps(6, end)" : "steps(5, end)",
-        );
-      }
-      const restore = () => {
-        pieces.remove();
-        el.classList.remove("g-fractured");
-        restores.delete(restore);
+  // Reveal square windows in a single stationary print. Identical path
+  // commands in every frame let the browser run the cut in either direction.
+  function squares(print: HTMLElement, index: number) {
+    const width = print.offsetWidth;
+    const height = print.offsetHeight;
+    const size = Math.max(24, Math.ceil(Math.max(width, height) / 7));
+    const cols = Math.ceil(width / size);
+    const rows = Math.ceil(height / size);
+    const cells = Array.from({ length: cols * rows }, (_, n) => {
+      const x = n % cols;
+      const y = Math.floor(n / cols);
+      // A repeatable scatter with a slight bias towards the upper edge.
+      const order = ((37 * n + 17 * y + 7 * index) % 13) + y;
+      return {
+        x: x * size,
+        y: y * size,
+        beat: Math.floor((8 * order) / (12 + rows)),
       };
-      restores.add(restore);
-      if (!enter) releasePrints.push(restore);
-      const onPaper = { scale: "1", translate: "0 0", opacity: 1 };
-      const settle = tween(
-        el,
-        enter
-          ? [
-              { scale: ".72", translate: "0 -13%", opacity: 1 },
-              { scale: ".86", translate: "0 -6%", opacity: 1, offset: 0.33 },
-              { scale: ".95", translate: "0 -2%", opacity: 1, offset: 0.63 },
-              { ...onPaper, offset: 0.85 },
-              onPaper,
-            ]
-          : [
-              onPaper,
-              { scale: ".95", translate: "0 6%", opacity: 1, offset: 0.52 },
-              { scale: ".85", translate: "0 45%", opacity: 0 },
-            ],
-        enter ? 660 : 540,
-        (enter ? 185 : 0) + i * 18,
-        enter ? "steps(4, end)" : "cubic-bezier(.52,0,.88,.5)",
-      );
-      if (settle && enter) {
-        settle.onfinish = () => {
-          restore();
-          playing.delete(settle);
-          settle.cancel();
-        };
-      }
+    });
+    return Array.from({ length: 9 }, (_, beat) => {
+      const path = cells.map((cell) => {
+        const side = cell.beat < beat ? size : 0;
+        return `M${cell.x} ${cell.y}h${side}v${side}h-${side}Z`;
+      });
+      return { clipPath: `path("${path.join("")}")` };
+    });
+  }
+  function animatePhotos(page: HTMLElement, enter: boolean, delay = 0) {
+    const prints = page.querySelectorAll<HTMLElement>(".g-snap");
+    prints.forEach((print, i) => {
+      const cut = print.dataset.effect === "squares";
+      const frames: Keyframe[] = cut
+        ? squares(print, i)
+        : [
+            // Keep the first raster at a usable size, even while hidden.
+            { scale: "0.38", opacity: 0 },
+            { scale: "0.38", opacity: 1 },
+            { scale: "0.63", opacity: 1 },
+            { scale: "0.76", opacity: 1 },
+            { scale: "0.94", opacity: 1 },
+            { scale: "1", opacity: 1 },
+          ];
+      // One treatment per print. The original crop and tilt never animate.
+      if (!enter) frames.reverse();
+      for (const frame of frames) frame.easing = "steps(1, end)";
+      tween(print, frames, cut ? 448 : 390, delay + i * 24, "linear");
     });
     tween(
       page.querySelector(".g-legend"),
@@ -139,9 +99,8 @@ export function createMotion(reduce: MediaQueryList) {
         ? [{ opacity: 0 }, { opacity: 1 }]
         : [{ opacity: 1 }, { opacity: 0 }],
       215,
-      enter ? 585 : 0,
+      enter ? delay + 308 : 0,
     );
-    return () => releasePrints.forEach((release) => release());
   }
   function heading(view: HTMLElement, id: string) {
     return view.querySelector<HTMLElement>(
@@ -201,8 +160,9 @@ export function createMotion(reduce: MediaQueryList) {
         );
       }
     }
-    const releasePhotos = exitPhotos ? leaves(from, false) : undefined;
-    if (enterPhotos) leaves(to, true);
+    if (exitPhotos) animatePhotos(from, false);
+    if (enterPhotos)
+      animatePhotos(to, true, exitEye ? 350 : exitPhotos ? 215 : 140);
     // Carry the serif baseline from the name to the next title. Two impressions
     // meet briefly at the midpoint before the second one settles into place.
     if (bounds?.width && incoming && title && !enterPhotos && !exitPhotos) {
@@ -263,20 +223,21 @@ export function createMotion(reduce: MediaQueryList) {
         { opacity: 1 },
         {
           opacity: exitPhotos || exitEye ? 1 : 0.92,
-          offset: exitEye ? 0.95 : 0.58,
+          offset: exitEye || exitPhotos ? 0.95 : 0.58,
         },
         { opacity: 0 },
       ],
       exitPhotos ? 650 : exitEye ? 490 : 280,
       0,
-      exitEye ? "linear" : ease,
+      exitEye || exitPhotos ? "linear" : ease,
     );
-    tween(
-      to,
-      [{ opacity: 0 }, { opacity: 1 }],
-      enterPhotos ? 155 : 320,
-      exitPhotos ? 165 : exitEye ? 362 : 115,
-    );
+    if (!enterPhotos)
+      tween(
+        to,
+        [{ opacity: 0 }, { opacity: 1 }],
+        320,
+        exitPhotos ? 165 : exitEye ? 362 : 115,
+      );
     if (fadeOut)
       fadeOut.onfinish = () => {
         if (departing === from) {
@@ -284,7 +245,6 @@ export function createMotion(reduce: MediaQueryList) {
           from.inert = false;
           departing = undefined;
         }
-        releasePhotos?.();
         for (const animation of exiting) {
           animation.cancel();
           playing.delete(animation);

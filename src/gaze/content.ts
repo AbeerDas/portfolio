@@ -1,8 +1,5 @@
-import settings from "../../public/config.json";
-
 export const links = [
   ["Email", "mailto:ak5das@uwaterloo.ca"],
-  ["Résumé", settings.resumeUrl],
   ["GitHub", "https://github.com/AbeerDas"],
   ["LinkedIn", "https://www.linkedin.com/in/abeerdas/"],
 ] as const;
@@ -113,7 +110,7 @@ export const jobs = [
     href: "https://theory.ventures",
     headline: "Long-horizon agents and evals.",
     detail:
-      "I built an agent that runs for hours to find duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer. People approve each merge. Code checks the records before and after.",
+      "I built an agent that runs for hours to find duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer.",
     links: [
       ["Attio", "https://attio.com"],
       ["Notion", "https://www.notion.com"],
@@ -135,28 +132,31 @@ export const jobs = [
   },
   {
     id: "blueprint",
-    ink: ["Paper", "Routes"],
+    ink: ["Routes", "Literacy"],
     name: "UW Blueprint",
     role: "Technical Lead",
     date: "Mar 2024 – Present",
     short: "Technical Lead",
     href: "https://uwblueprint.org",
-    headline: "The newspaper delivery route.",
+    headline: "Beach Metro and Extend-A-Family.",
     detail:
-      "I lead a team building a delivery tool for Beach Metro, a community newspaper. It turns street addresses into walking routes and counts how many papers go in each bundle, saving volunteers hours on every issue.",
-    links: [["Beach Metro", "https://beachmetro.com"]],
+      "I lead the team building Beach Metro’s route planner. It counts papers for each delivery bundle, saving volunteers 20 hours per issue. For Extend-A-Family, I led 12 engineers building a financial literacy app for 200+ children with disabilities and their caregivers.",
+    links: [
+      ["Beach Metro", "https://beachmetro.com"],
+      ["Extend-A-Family", "https://www.eafwr.on.ca/"],
+    ],
   },
   {
     id: "borderpass",
-    ink: ["Document", "Check"],
+    ink: ["Lambda", "Triggers"],
     name: "BorderPass",
     role: "Software Engineer Intern",
     date: "Apr – Aug 2025",
     short: "Software engineering",
     href: "https://www.borderpass.ai",
-    headline: "Catching missing paperwork earlier.",
+    headline: "105,000+ PDFs on AWS Lambda.",
     detail:
-      "I automated document checks for visitor visa applications. The software checked uploaded files against government requirements so applicants could fix problems before submitting.",
+      "I built a Python pipeline that turns S3 uploads into application documents. I also automated checks against Canadian immigration rules, cutting over 30 minutes from each visitor visa application.",
     links: [],
   },
   {

@@ -114,7 +114,22 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     );
   }
   window.addEventListener("resize", placePreview, { signal });
+  // Decode the next prints before their first visible step, without loading
+  // the whole album on the cover or holding up the navigation.
+  function preparePhotos(id: string) {
+    const page = views.get(id);
+    if (page?.dataset.group !== "photos") return;
+    for (const image of page.querySelectorAll<HTMLImageElement>(
+      'img[loading="lazy"]',
+    )) {
+      image.loading = "eager";
+      void image.decode?.().catch(() => {
+        // A failed pre-decode still leaves the original image and alt text.
+      });
+    }
+  }
   function preview(item?: HTMLElement) {
+    if (item?.dataset.nav === "photos") preparePhotos("photos");
     for (const group of groups) {
       const active = group === item;
       group.querySelector("a")!.setAttribute("aria-expanded", String(active));
@@ -282,6 +297,11 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     mast.hidden = id === "home";
     controls.hidden = id === "home";
     if (!mast.hidden) nav();
+    if (chapter(id) === "photos") {
+      preparePhotos(id);
+      preparePhotos(neighbor(-1));
+      preparePhotos(neighbor(1));
+    }
     syncGaze();
   }
 

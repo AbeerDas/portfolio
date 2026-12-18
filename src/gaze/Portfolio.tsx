@@ -21,7 +21,6 @@ function External({ name, href }: { name: string; href: string }) {
       href={href}
       target={href.startsWith("mailto:") ? undefined : "_blank"}
       rel="noopener noreferrer"
-      data-resume={name === "Résumé" ? "" : undefined}
     >
       <span>{name}</span>
       <Arrow out />
@@ -130,12 +129,8 @@ function Masthead() {
   return (
     <header className="g-mast" hidden>
       <a className="g-name" href="#home" aria-label="Abeer Das, home">
-        <span className="g-overprint" data-ink="Abeer Das">
-          Abeer Das
-        </span>
-        <span className="g-overprint" data-ink="AD" aria-hidden="true">
-          AD
-        </span>
+        <span>Abeer Das</span>
+        <span aria-hidden="true">AD</span>
       </a>
       <a data-summary className="g-return" href="#projects">
         <Arrow />
@@ -325,7 +320,7 @@ function Photographs() {
           hidden
         >
           <div className="g-layout" data-set={number}>
-            {set.frames.map((n) => {
+            {set.frames.map((n, i) => {
               const p = photos[n];
               return (
                 p && (
@@ -333,6 +328,7 @@ function Photographs() {
                     key={p.src}
                     href={"#photo-" + (n + 1)}
                     data-print={n}
+                    data-effect={(number + i) % 2 === 0 ? "squares" : "zoom"}
                     data-place={p.place}
                     className="g-snap"
                   >

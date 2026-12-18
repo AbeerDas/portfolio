@@ -363,6 +363,16 @@ body:has(#gaze) {
 }
 .g-eye {
   isolation: isolate;
+  background: #fff;
+}
+/* The paper and both moving layers pass behind the same fixed negative. */
+.g-eye::after {
+  content: "";
+  position: absolute;
+  inset: 0.6% 3.2% 46% 40%;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
 }
 .g-breath {
   transform-origin: 49% 50%;
@@ -565,16 +575,9 @@ body:has(#gaze) {
   pointer-events: none;
   user-select: none;
   clip-path: polygon(0 51%, 58% 51%, 58% 62%, 100% 62%, 100% 94%, 0 94%);
-  transform: translate(0.052em, 0.09em);
-}
-.g-overprint::after {
-  clip-path: inset(30% 0 52% 35%);
-  transform: translate(-0.08em, -0.048em);
-}
-.g-contact .g-overprint::before {
   transform: translate(0.045em, 0.125em);
 }
-.g-contact .g-overprint::after {
+.g-overprint::after {
   clip-path: inset(12% 0 48% 61%);
   transform: translate(-0.075em, -0.09em);
 }
@@ -779,24 +782,8 @@ body:has(#gaze) {
   object-fit: cover;
   display: block;
 }
-.g-snap.g-fractured {
-  background: transparent;
-}
-.g-fractured > img {
-  visibility: hidden;
-}
-.g-pieces,
-.g-pieces > span,
-.g-pieces img {
-  position: absolute;
-  pointer-events: none;
-  max-width: none;
-}
-.g-pieces {
-  inset: 0;
-}
-.g-pieces > span {
-  overflow: hidden;
+.g-snap[data-effect="zoom"]:nth-child(n + 3) {
+  transform-origin: bottom left;
 }
 .g-snap:focus-visible {
   z-index: 6;
@@ -1058,27 +1045,6 @@ body:has(#gaze) {
   width: 97%;
   height: auto;
 }
-.g-cloth {
-  animation: g-wind 5.2s ease-in-out infinite alternate;
-  transform-origin: 0 30px;
-  transform-box: fill-box;
-}
-.g-sky > g:last-child .g-cloth {
-  animation-delay: -3.9s;
-}
-@keyframes g-wind {
-  from {
-    transform: skewY(-1.4deg) scaleX(0.983);
-  }
-  to {
-    transform: skewY(1.3deg) scaleX(1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .g-cloth {
-    animation: none;
-  }
-}
 /* Compact desktop */
 @media (max-width: 1180px) {
   #gaze {
@@ -1161,6 +1127,10 @@ body:has(#gaze) {
   }
   .g-job {
     column-gap: 5%;
+  }
+  .g-job .g-links {
+    column-gap: 11px;
+    font-size: 13px;
   }
   .g-job .g-lead h2 {
     font-size: 7.55vw;
@@ -2289,8 +2259,6 @@ body:has(#gaze) {
     font-size: min(11vw, 7.6dvh);
   }
   .g-job .g-links {
-    gap: 0 11px;
-    font-size: 13px;
     margin-top: 4px;
   }
   .g-study {
@@ -2378,6 +2346,9 @@ body:has(#gaze) {
   }
 }
 @media (max-width: 365px) {
+  .g-job .g-links a:not(.g-read) svg {
+    display: none;
+  }
   .g-spread .g-links,
   .g-case .g-links {
     gap: 0 11px;
@@ -2445,6 +2416,9 @@ body:has(#gaze) {
     display: grid;
     gap: 4%;
     padding-block: 0;
+  }
+  .g-job {
+    grid-template-columns: 1.65fr 1fr;
   }
   .g-job h3 {
     font-size: 20px;
@@ -2564,5 +2538,15 @@ body:has(#gaze) {
   }
   .g-sequence li strong {
     font-size: 16px;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .g-job .g-lead h2,
+  .g-job[data-view="uoft"] .g-lead h2 {
+    font-size: 9.5dvh;
+    margin-block: 0.08em;
+  }
+  .g-job h3 {
+    margin-block: 0.35em 0.2em;
   }
 }
