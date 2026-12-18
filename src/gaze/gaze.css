@@ -850,6 +850,7 @@ body:has(#gaze) {
 .g-snap {
   left: var(--x);
   top: var(--y);
+  z-index: var(--z, auto);
   width: var(--w);
   height: var(--h);
   transform: rotate(var(--r));
@@ -938,6 +939,7 @@ body:has(#gaze) {
 [data-set="1"] .g-snap:nth-child(2) {
   --x: 2%;
   --y: 16%;
+  --z: 1;
   --w: 31%;
   --h: 45%;
   --r: -10deg;
