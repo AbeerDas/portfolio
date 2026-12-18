@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Eight agents, one investigation</title>
+  <desc id="description">Menny extracts claims from a PDF. Bron routes each claim to the relevant specialists. Columbo, Mike, Izzy, Newton and Rhea share requests and evidence in one message pool. Judy scores the evidence and asks Bron to recheck specific gaps below 0.7. After at most three rounds the report records the verdict and its sources, even for unresolved claims.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <marker id="return" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#9a351e" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <style>
+      text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+      .label { fill:#884921; font:19px 'Courier New', monospace }
+      .heading { font:44px Georgia, 'Times New Roman', serif }
+      .strong { font-weight:700; font-size:27px }
+      .name { font-weight:700 }
+      .flow { fill:none; stroke:#263731; stroke-width:2.2; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="900" height="600" fill="#fff9ed"/>
+  <text class="label" x="38" y="45">SIBYL</text>
+  <text class="label" x="862" y="45" text-anchor="end">00 / OVERVIEW</text>
+  <path d="M38 62H862" stroke="#884921" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">Eight agents, one investigation</text>
+
+  <!-- The source and the report bookend the same claim. -->
+  <g fill="#fff" stroke="#884921" stroke-width="1.6">
+    <path d="M38 151H193L226 184V324H38Z"/>
+    <path d="M193 151V184H226" fill="#f6d477"/>
+    <path d="M674 151H829L862 184V324H674Z"/>
+    <path d="M829 151V184H862" fill="#fbb499"/>
+  </g>
+  <path d="M60 194H198" stroke="#f6d477" stroke-width="13"/>
+  <path d="M60 176H161M60 194H184M60 212H137M713 177H794M713 195H835M713 213H811" fill="none" stroke="#884921" stroke-width="2.5"/>
+  <path d="M693 175l5 5 9-10m-14 23 5 5 9-10m-14 25h13" fill="none" stroke="#1e675b" stroke-width="3"/>
+  <g text-anchor="middle">
+    <text class="strong" x="132" y="254">Menny</text>
+    <text x="132" y="282">Extract claims</text>
+    <text x="132" y="307">from the PDF</text>
+    <text class="strong" x="768" y="254">Final report</text>
+    <text x="768" y="282">Verdicts with</text>
+    <text x="768" y="307">sources</text>
+  </g>
+
+  <!-- The five colors correspond to the routing diagram in chapter 01. -->
+  <rect x="275" y="151" width="350" height="36" fill="#bbdfc2"/>
+  <rect x="275" y="191" width="350" height="36" fill="#c4deef"/>
+  <rect x="275" y="231" width="350" height="36" fill="#f9d8b5"/>
+  <rect x="275" y="271" width="350" height="36" fill="#c4ece6"/>
+  <rect x="275" y="311" width="350" height="36" fill="#f9c4b3"/>
+  <text class="name" x="291" y="177">Columbo</text><text x="413" y="177">Satellite imagery</text>
+  <text class="name" x="291" y="217">Mike</text><text x="413" y="217">Disclosure rules</text>
+  <text class="name" x="291" y="257">Izzy</text><text x="413" y="257">News and filings</text>
+  <text class="name" x="291" y="297">Newton</text><text x="413" y="297">Research papers</text>
+  <text class="name" x="291" y="337">Rhea</text><text x="413" y="337">Emissions math</text>
+
+  <g text-anchor="middle">
+    <rect x="38" y="389" width="188" height="94" fill="#f7e9cf"/>
+    <text class="strong" x="132" y="428">Bron</text>
+    <text x="132" y="460">Route claims</text>
+    <rect x="275" y="389" width="350" height="94" fill="#f6d477"/>
+    <text class="strong" x="450" y="428">Shared message pool</text>
+    <text x="450" y="460">Requests and evidence</text>
+    <rect x="674" y="389" width="188" height="94" fill="#fbb499"/>
+    <text class="strong" x="768" y="428">Judy</text>
+    <text x="768" y="460">Score evidence</text>
+  </g>
+  <path class="flow" d="M132 324V386"/>
+  <path class="flow" d="M226 436H272"/>
+  <path class="flow" d="M435 389V349"/>
+  <path class="flow" d="M465 347V387"/>
+  <path class="flow" d="M625 436H671"/>
+  <path class="flow" d="M768 389V327"/>
+  <path d="M768 483V546H132V486" stroke="#9a351e" stroke-width="2.2" fill="none" marker-end="url(#return)" stroke-dasharray="7 6"/>
+  <rect x="204" y="526" width="492" height="40" fill="#fff9ed"/>
+  <text x="450" y="554" text-anchor="middle" style="fill:#9a351e">Score below 0.7? Recheck · 3 rounds max</text>
+</svg>

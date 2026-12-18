@@ -7,7 +7,7 @@ import { Arrow } from "./Sketch";
 const art = {
   sibyl: {
     prints: [
-      ["sibyl.webp", "How the eight agents work together"],
+      ["orchestration.svg", "How eight agents fact-check a report"],
       ["dispatch.svg", "Routing a claim to five specialists"],
       ["pool.svg", "A request and reply in shared state"],
       ["verdict.svg", "How Judy scores evidence and requests another check"],
@@ -22,7 +22,7 @@ const art = {
         "pipelines.svg",
         "How live translation and citation search run in parallel",
       ],
-      ["rosetta.webp", "Rosetta system architecture"],
+      ["stack.svg", "Rosetta’s browser, API and services"],
       ["indexing.svg", "Overlapping passages with page references"],
       ["retrieval.svg", "From one sentence to three possible citations"],
       ["latency.svg", "Citation lookup before and after optimization"],

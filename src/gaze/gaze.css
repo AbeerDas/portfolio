@@ -1802,6 +1802,11 @@ body:has(#gaze) {
   font-size: clamp(12px, 1.18vw, 25px);
   transform: rotate(-3deg);
 }
+.g-cover-art[data-art="sibyl"] .g-print {
+  top: 0;
+  font-size: clamp(8px, min(1.18vw, 2.1dvh), 25px);
+  transform: translateY(-90%) rotate(-3deg);
+}
 .g-case:is([data-view="rosetta"], [data-view="uwmaps"]) .g-print,
 .g-job:is([data-view="theory"], [data-view="blueprint"]) .g-print {
   right: 0;
@@ -2174,6 +2179,12 @@ body:has(#gaze) {
   }
   .g-cover-art .g-print {
     font-size: 10px;
+  }
+  .g-cover-art[data-art="sibyl"] .g-print {
+    top: 40%;
+    right: 0;
+    font-size: 10px;
+    transform: translate(37%, -50%) rotate(90deg);
   }
   .g-study {
     grid-template-columns: minmax(0, 1fr);
