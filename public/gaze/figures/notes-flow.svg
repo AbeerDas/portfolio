@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">A reference travels with the notes</title>
+  <desc id="description">In this example a transcript sentence is cited to Algorithms page eight. The generated notes retain the reference through editing in TipTap and PDF export.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#f1f8f6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#006d69">ROSETTA</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#006d69">05 / AFTER CLASS</text>
+  <path d="M38 62H862" stroke="#006d69" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">A reference travels with the notes</text>
+  <rect x="40" y="166" width="365" height="136" fill="#fff" stroke="#52635f" stroke-width="1.4" rx="0"/>
+  <text x="60" y="199" text-anchor="start" font-family="'Courier New', monospace" font-size="17" font-weight="400" fill="#52635f">LIVE TRANSCRIPT</text>
+  <text x="60" y="242" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="#202724">“Halve the search space.”</text>
+  <circle cx="378" cy="221" r="13" fill="#006d69" stroke="none" stroke-width="1.6"/>
+  <text x="378" y="227" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#fff">1</text>
+  <rect x="40" y="363" width="365" height="157" fill="#c6ece1" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="61" y="399" text-anchor="start" font-family="'Courier New', monospace" font-size="17" font-weight="400" fill="#52635f">COURSE FILE</text>
+  <text x="61" y="440" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#202724">Algorithms  ·  p. 8</text>
+  <text x="61" y="481" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#202724">Binary search</text>
+  <path d="M405 233H505" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M405 445H505" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+  <rect x="520" y="179" width="331" height="356" fill="#dae5e1" stroke="#a8b7b1" stroke-width="1.4" rx="0"/>
+  <rect x="506" y="165" width="331" height="356" fill="#fff" stroke="#202724" stroke-width="1.4" rx="0"/>
+  <text x="531" y="204" text-anchor="start" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#52635f">TIPTAP → PDF</text>
+  <text x="531" y="264" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="35" font-weight="400" fill="#202724">Binary search</text>
+  <text x="532" y="308" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">Each comparison cuts</text>
+  <text x="532" y="338" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">the remaining sorted</text>
+  <text x="532" y="368" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">list in half.</text>
+  <circle cx="643" cy="355" r="12" fill="#006d69" stroke="none" stroke-width="1.6"/>
+  <text x="643" y="361" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#fff">1</text>
+  <path d="M531 422H814" stroke="#b1b8b1" stroke-width="1.25" fill="none"/>
+  <text x="534" y="467" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" fill="#006d69">[1]  Algorithms, p. 8</text>
+  <text x="40" y="565" text-anchor="start" font-family="'Courier New', monospace" font-size="16" font-weight="400" fill="#52635f">EXAMPLE LECTURE</text>
+</svg>

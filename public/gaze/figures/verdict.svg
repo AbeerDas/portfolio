@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">When to investigate again</title>
+  <desc id="description">Judy uses four weights. Below a score of 0.7, unresolved claims can return to the specialists for another pass, up to three rounds. The score measures strength of evidence, not the truth of a claim.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#fff9ed" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#884921">SIBYL</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#884921">03 / VERDICTS</text>
+  <path d="M38 62H862" stroke="#884921" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">When to investigate again</text>
+  <path d="M213.463 212.008A129 129 0 0 1 335.131 379.469" stroke="#21665a" stroke-width="54" fill="none"/>
+  <path d="M334.226 382.252A129 129 0 0 1 173.531 464.131" stroke="#76b0a0" stroke-width="54" fill="none"/>
+  <path d="M170.748 463.226A129 129 0 0 1 88.869 302.531" stroke="#d59652" stroke-width="54" fill="none"/>
+  <path d="M89.774 299.748A129 129 0 0 1 210.537 212.008" stroke="#efbc9c" stroke-width="54" fill="none"/>
+  <text x="212" y="344" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="400" fill="#202724">0.7</text>
+  <text x="212" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#52635f">Evidence cutoff</text>
+  <rect x="426" y="167" width="20" height="20" fill="#21665a" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="463" y="186" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#202724">Sufficiency</text>
+  <text x="834" y="186" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">30%</text>
+  <rect x="426" y="215" width="20" height="20" fill="#76b0a0" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="463" y="234" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#202724">Consistency</text>
+  <text x="834" y="234" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">25%</text>
+  <rect x="426" y="263" width="20" height="20" fill="#d59652" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="463" y="282" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#202724">Quality</text>
+  <text x="834" y="282" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">25%</text>
+  <rect x="426" y="311" width="20" height="20" fill="#efbc9c" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="463" y="330" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#202724">Completeness</text>
+  <text x="834" y="330" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">20%</text>
+  <path d="M425 359H836" stroke="#b1b8b1" stroke-width="1.25" fill="none"/>
+  <text x="424" y="400" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#202724">Below 0.7 with a round left</text>
+  <text x="425" y="434" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#202724">Judy names the gap. Bron routes</text>
+  <text x="425" y="463" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#202724">it back to the right specialist.</text>
+  <path d="M38 521H862" stroke="#b1b8b1" stroke-width="1.25" fill="none"/>
+  <text x="40" y="561" text-anchor="start" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#9a351e">3 ROUNDS MAX</text>
+  <text x="232" y="561" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#202724">A claim can still end with insufficient evidence.</text>
+</svg>

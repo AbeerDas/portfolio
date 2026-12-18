@@ -210,7 +210,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       (
         {
           home: "Home",
-          photos: "Photos",
+          photos: "My Life",
           projects: "Projects",
           experience: "Experience",
           contact: "Contact",

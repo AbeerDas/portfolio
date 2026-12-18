@@ -78,40 +78,11 @@ function Examples({
   );
 }
 
-function Weighting() {
-  const weights = [
-    ["Sufficiency", 30],
-    ["Consistency", 25],
-    ["Quality", 25],
-    ["Completeness", 20],
-  ] as const;
-  return (
-    <figure className="g-weights">
-      <div aria-hidden="true">
-        {weights.map(([name, value]) => (
-          <span key={name} style={{ width: value + "%" }} />
-        ))}
-      </div>
-      <ol>
-        {weights.map(([name, value]) => (
-          <li key={name}>
-            <strong>{value}%</strong>
-            {name}
-          </li>
-        ))}
-      </ol>
-      <figcaption>
-        Judy’s four checks on the evidence behind one claim.
-      </figcaption>
-    </figure>
-  );
-}
-
 const sibyl: Manuscript = {
-  title: "How do you fact‑check a forest?",
+  title: "How do eight agents fact‑check a forest?",
   context: "Hack for Humanity · 2026 · Best Use of AI/ML",
   intro:
-    "A company says it restored a forest. The satellite images show more vegetation. Can you give the company credit? That gap between a greener patch of land and a verified claim is why we built Sibyl.",
+    "We built a LangGraph workflow where five specialists check a claim in parallel, exchange requests through a shared message pool and send their evidence to a judge. If a satellite sees new trees, who can prove the company planted them?",
   chapters: [
     {
       label: "Orchestration",
@@ -119,18 +90,21 @@ const sibyl: Manuscript = {
       body: (
         <>
           <p>
-            My teammates and I had a month to build a tool that could check a
-            corporate sustainability report against outside evidence. I
-            researched how to coordinate the agents, drew the system diagrams
-            and built the frontend. Aaron Chow implemented the orchestration
-            pipeline. Tawsif Mayaz built the final report and chatbot.
+            Menny extracts each claim from the PDF and keeps its page number.
+            Bron reads the claim and assigns it to the specialists who can test
+            it. Their tools run in parallel. Judy weighs the findings and can
+            send just the missing piece back for another round.
           </p>
           <p>
-            We start with the PDF. Menny, the claims agent, extracts statements
-            we can check and records the page each one came from. Bron, our
-            orchestrator, decides who needs to look at each statement. A claim
-            about emissions at a specific facility might need a location check
-            and a calculation at the same time.
+            For the forest claim, Columbo can measure changes in vegetation.
+            Izzy looks for independent reporting that links the site to the
+            company. Newton checks whether the measurement method supports the
+            conclusion.
+          </p>
+          <p>
+            I researched how the agents should coordinate, drew the architecture
+            and built the live dashboard. Aaron Chow built the orchestration
+            pipeline. Tawsif Mayaz built the report and chatbot.
           </p>
           <Examples
             id="specialist"
@@ -172,26 +146,21 @@ const sibyl: Manuscript = {
       body: (
         <>
           <p>
-            Say Rhea needs the reporting boundary before it can compare two
-            years of emissions. We could have wired the metrics agent directly
-            to the legal agent. Doing that for every possible pairing would have
-            scattered the record of who asked what.
+            A company reports a 20% cut in emissions. Rhea can check the math,
+            but did the company count the same factories in both years? Mike,
+            the legal agent, can look that up in the disclosures.
           </p>
           <p>
-            Instead, each node in our LangGraph workflow writes to the same
-            state. An agent adds an <code>InfoRequest</code>. Bron routes it.
-            The answer comes back as an <code>InfoResponse</code>, attached to
-            the same investigation.
+            We gave all eight agents one typed LangGraph state. Rhea posts an
+            <code> InfoRequest</code> to the message pool. Bron routes it to
+            Mike. His <code>InfoResponse</code> carries the source back to the
+            same investigation. We can replay the exchange from the record.
           </p>
-          <Sequence
-            steps={[
-              ["Rhea", "Needs the scope of the baseline figure"],
-              ["Bron", "Routes the request to legal"],
-              ["Mike", "Returns the disclosure and its source"],
-              ["Rhea", "Rechecks the calculation"],
-            ]}
-            caption="Example of a request that passes through the shared state."
-          />
+          <p>
+            If the company sold a factory, a drop from 100 to 80 could be a
+            change in reporting scope. Rhea needs comparable totals before
+            running the calculator again.
+          </p>
           <p>
             We checkpoint the state in Postgres after each step. A failed run
             can resume with the completed checks intact. Keeping the embeddings
@@ -212,19 +181,44 @@ const sibyl: Manuscript = {
             vegetation. A permit, field study or independent report could help
             connect that change to a particular company and date.
           </p>
-          <Weighting />
+          <p>
+            The judge scores four things. Is there enough evidence? Do the
+            findings agree? How reliable are the sources? Did every relevant
+            specialist weigh in? A confident answer from one agent can still
+            leave the last question open.
+          </p>
           <p>
             When the score falls below 0.7, Judy sends Bron a specific gap to
             close, the specialist to ask and a description of the evidence that
             would settle it. We cap the loop at three rounds. The final result
             can still be unverified or based on insufficient evidence.
           </p>
-          <p>
-            There’s a second pass for omissions. Mike checks the report against
-            the full set of IFRS S1 and S2 requirements. If the company never
-            mentions a required disclosure, there’s no sentence for the claims
-            agent to extract. Mike can still flag the missing disclosure.
-          </p>
+          <Examples
+            id="sources"
+            label="How Izzy weighs a source"
+            options={[
+              [
+                "Regulator",
+                "4 · Independent evidence",
+                "Regulatory findings and investigative journalism carry the most weight.",
+              ],
+              [
+                "News outlet",
+                "3 · Established reporting",
+                "An established outlet can corroborate the timing and location of a project.",
+              ],
+              [
+                "Press release",
+                "2 · Company statement",
+                "The company repeating its own claim adds little independent evidence.",
+              ],
+              [
+                "Social post",
+                "0 · Excluded from the score",
+                "A post can point to a lead. It carries no weight in the evidence score.",
+              ],
+            ]}
+          />
         </>
       ),
     },
@@ -239,18 +233,11 @@ const sibyl: Manuscript = {
             pool in the middle shows requests between them. Click through to the
             PDF and you can read the sentence in context.
           </p>
-          <Sequence
-            steps={[
-              ["LangGraph", "A node emits a claim or finding"],
-              ["FastAPI", "Streams the event to the browser"],
-              ["React Flow", "Updates the relevant agent and edge"],
-            ]}
-            caption="The event stream only has to travel from the server to the browser."
-          />
           <p>
-            I used server-sent events for live updates. Caching the events by
-            report ID lets you leave the graph to inspect the document and come
-            back without losing the investigation so far.
+            FastAPI streams LangGraph events to the browser over server-sent
+            events. Caching the events by report ID lets you leave the graph to
+            inspect the document and come back without losing the investigation
+            so far.
           </p>
           <p>
             The hardest part of the PDF viewer was a highlight that would drift
@@ -268,6 +255,30 @@ const sibyl: Manuscript = {
         </>
       ),
     },
+    {
+      label: "Omissions",
+      title: "How do you flag a sentence that was never written?",
+      body: (
+        <>
+          <p>
+            We could verify every sentence in a report and still miss a gap. A
+            company might talk about climate risk for pages without explaining
+            who oversees it. Menny has no missing sentence to extract.
+          </p>
+          <p>
+            Mike runs a second pass in the opposite direction. He starts with
+            each IFRS S1 or S2 requirement, retrieves the relevant passages and
+            checks each part separately. Searching by meaning finds paraphrases.
+            Exact text search preserves references like S2.14(a)(iv).
+          </p>
+          <p>
+            We grouped the results by disclosure topic. A reviewer can open a
+            requirement alongside the evidence and see what the report left
+            unanswered, even when the rest of the claims check out.
+          </p>
+        </>
+      ),
+    },
   ],
 };
 
@@ -275,11 +286,11 @@ const rosetta: Manuscript = {
   title: "Keeping up with a lecture in a second language.",
   context: "HackHive · 2026",
   intro:
-    "You hear a term you don’t recognize. By the time you’ve translated it and found the right slide, the professor is two examples ahead. We wanted the explanation and the source to arrive while the sentence was still on screen.",
+    "We used the same live transcript to translate speech, search course PDFs and build notes. The tricky part was finding the right page in under 150 ms while the professor kept talking.",
   chapters: [
     {
       label: "The classroom",
-      title: "One transcript feeds two live features.",
+      title: "One transcript, three jobs.",
       body: (
         <>
           <p>
@@ -293,7 +304,7 @@ const rosetta: Manuscript = {
             We send the text to Claude Haiku through OpenRouter for translation,
             then stream synthesized speech from ElevenLabs. At the same time,
             each finished sentence triggers a search of the student’s course
-            files.
+            files. We save the sentence and its citations for notes after class.
           </p>
           <p>
             If a PDF has no relevant passage, the lecture keeps playing. A
@@ -355,18 +366,12 @@ const rosetta: Manuscript = {
     },
     {
       label: "Retrieval",
-      title: "Our first version waited too long.",
+      title: "When should a sentence get a citation?",
       body: (
         <>
           <p>
-            We initially searched with two or three sentences at a time. It
-            sounded sensible to give the search more context. In a live lecture,
-            the previous example could outweigh the exact term the student had
-            just heard. We were also waiting for words we didn’t need.
-          </p>
-          <p>
-            We switched to a single sentence and ran keyword extraction locally
-            with KeyBERT. BGE turns the enriched sentence into a 768-dimensional
+            For each completed sentence, we extract keywords locally with
+            KeyBERT. BGE turns the enriched sentence into a 768-dimensional
             vector. ChromaDB finds five candidate passages and a small TinyBERT
             cross-encoder compares each candidate with the query.
           </p>
@@ -379,6 +384,30 @@ const rosetta: Manuscript = {
             ]}
             caption="If even the nearest passage is farther than our 1.5 cutoff, we skip the reranker."
           />
+          <p>
+            The distance check matters when a professor changes topics or pauses
+            for a question. The nearest result in a folder of algorithms slides
+            can still be a terrible source for “Is everyone back?”
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Latency",
+      title: "What did the extra second buy us?",
+      body: (
+        <>
+          <p>
+            We initially searched with two or three sentences at a time. It
+            sounded sensible to give the search more context. In a live lecture,
+            the previous example could outweigh the exact term the student had
+            just heard. We were also waiting for words we didn’t need.
+          </p>
+          <p>
+            We cut the window to one sentence, replaced a model call with
+            KeyBERT and ran the embeddings locally. A smaller reranker only runs
+            when the first search finds a promising match.
+          </p>
           <div className="g-latency" aria-label="Citation latency in our tests">
             <div>
               <span>First version</span>
@@ -511,9 +540,8 @@ const spellbook: Manuscript = {
           <p>
             For a request like this, Claude Haiku proposes the entire workflow
             in a single structured response. The server fills in defaults and
-            validates the plan. One rule I cared about was that the last step
-            had to produce something the lawyer could use. An unanswered
-            question at the end leaves them stranded.
+            validates the plan. A lawyer can revise the proposal in the same
+            conversation.
           </p>
           <Examples
             id="proposal"
@@ -545,7 +573,26 @@ const spellbook: Manuscript = {
       ),
     },
     {
-      label: "Rollout",
+      label: "Validation",
+      title: "A review can’t end on a question.",
+      body: (
+        <>
+          <p>
+            A plan can contain perfectly valid steps and still be useless. One
+            example is a workflow that collects files, asks which side we
+            represent and stops. The lawyer is still waiting for redlines.
+          </p>
+          <p>
+            I put the check on the server so both the editor and the agent could
+            rely on the same rule. Once the last step produced a draft or
+            review, a lawyer could inspect the wording of each instruction and
+            edit it before saving.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Profiles",
       title: "What carried over to the next matter?",
       body: (
         <>
@@ -555,6 +602,25 @@ const spellbook: Manuscript = {
             attach the profile when they’re saved. The agent can ask to switch
             profiles if the lawyer starts discussing a different company.
           </p>
+          <p>
+            I used structured tool calls to fill in a draft profile from a few
+            details. The legal team could review the company details and change
+            them in one place. A pre-save hook attached that context to new
+            projects.
+          </p>
+          <p>
+            We logged the profile ID on each model call. When someone questioned
+            an answer, we could check which company the agent thought it was
+            advising.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Rollout",
+      title: "One firm can have many writing styles.",
+      body: (
+        <>
           <p>
             Writing preferences belong to the individual. I stored tone,
             verbosity and custom instructions separately in MongoDB and applied
@@ -682,6 +748,19 @@ const uwmaps: Manuscript = {
             more detailed wireframes for Explore and Saved. At that stage I
             could move a control or change how a list opened without redrawing
             the whole map.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "First use",
+      title: "A room code is enough to start.",
+      body: (
+        <>
+          <p>
+            A first-year student might only have a timetable to go on. I wanted
+            them to get from the opening screens to search without learning the
+            campus abbreviations first.
           </p>
           <p>
             I chose Blinker for the interface and tested simplified marks at

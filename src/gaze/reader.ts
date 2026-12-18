@@ -1,4 +1,4 @@
-type Page = { chapter: number; blocks: HTMLElement[] };
+type Page = { chapter: number; blocks: HTMLElement[]; spare: number };
 
 // Break only between complete paragraphs, figures or examples. The same reader
 // drives the live site and the offline edition, with no hidden scroll surface.
@@ -34,12 +34,18 @@ export function createReader(
       { signal },
     );
   }
-  function page(at: number, animate = true) {
+  function page(at: number, action: "turn" | "layout" | "chapter" = "turn") {
+    const animate = action !== "layout";
     const entry = leaves[at];
     if (!reader || !entry) return;
     const dir = Math.sign(at - index);
     const movedChapter = entry.chapter !== leaves[index]?.chapter;
     index = at;
+    // On portrait screens, give unused reading space to the diagram.
+    reader.style.setProperty(
+      "--extra-art",
+      Math.floor(entry.spare * 0.75) + "px",
+    );
     reader.querySelectorAll<HTMLElement>("[data-spread]").forEach((part, i) => {
       part.hidden = i !== entry.chapter;
       if (!part.hidden)
@@ -54,11 +60,10 @@ export function createReader(
       else el.removeAttribute("aria-current");
     });
     const art = reader.querySelector<HTMLElement>("[data-art]")!;
-    if (!animate || movedChapter)
-      showFigure(
-        art,
-        Number(art.dataset.assignment!.split(",")[entry.chapter]),
-      );
+    if (action !== "turn" || movedChapter) {
+      showFigure(art, entry.chapter);
+      if (animate) turn(art, dir);
+    }
     previous.disabled = index === 0;
     forward.disabled = index === leaves.length - 1;
     count.textContent =
@@ -78,6 +83,7 @@ export function createReader(
   }
   function paginate() {
     if (!reader) return;
+    reader.style.removeProperty("--extra-art");
     const saved = leaves[index]?.blocks[0];
     const paper = reader.querySelector<HTMLElement>(".g-manuscript")!;
     const spreads = Array.from(
@@ -97,6 +103,7 @@ export function createReader(
       // Choose the fewest pages first. Among equivalent breaks, balance
       // whitespace and keep the opening links with the introduction.
       const breaks = Array<number>(items.length);
+      const spare = Array<number>(items.length);
       const costs = Array<number>(items.length + 1).fill(Infinity);
       costs[items.length] = 0;
       for (let start = items.length - 1; start >= 0; start--) {
@@ -112,11 +119,16 @@ export function createReader(
           if (cost < costs[start]!) {
             costs[start] = cost;
             breaks[start] = end + 1;
+            spare[start] = Math.max(0, limit - used);
           }
         }
       }
       for (let i = 0; i < items.length; i = breaks[i]!) {
-        leaves.push({ chapter, blocks: items.slice(i, breaks[i]) });
+        leaves.push({
+          chapter,
+          blocks: items.slice(i, breaks[i]),
+          spare: spare[i]!,
+        });
       }
     }
     page(
@@ -124,7 +136,7 @@ export function createReader(
         0,
         leaves.findIndex((leaf) => saved && leaf.blocks.includes(saved)),
       ),
-      false,
+      "layout",
     );
   }
   let pending = 0;
@@ -148,6 +160,7 @@ export function createReader(
           leaves.findIndex(
             (leaf) => leaf.chapter === Number(btn.dataset.chapter),
           ),
+          "chapter",
         ),
       { signal },
     );

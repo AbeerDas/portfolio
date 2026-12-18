@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">The closest match can still be wrong</title>
+  <desc id="description">KeyBERT enriches the sentence. A BGE embedding retrieves five passages from ChromaDB. If none pass the distance check, skip TinyBERT and leave the sentence uncited. Otherwise rank up to three sources.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#f1f8f6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#006d69">ROSETTA</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#006d69">03 / RETRIEVAL</text>
+  <path d="M38 62H862" stroke="#006d69" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">The closest match can still be wrong</text>
+  <rect x="40" y="164" width="221" height="85" fill="#c6ece1" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="150" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#202724">KeyBERT</text>
+  <text x="150" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Add keywords</text>
+  <path d="M261 206H337" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="338" y="164" width="216" height="85" fill="#c6ece1" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="446" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#202724">BGE</text>
+  <text x="446" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Embed query</text>
+  <path d="M554 206H627" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="628" y="164" width="230" height="85" fill="#c6ece1" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="743" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#202724">ChromaDB</text>
+  <text x="743" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Find 5 passages</text>
+  <path d="M743 249V308" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M626 378L743 309 860 378 743 447Z" stroke="#202724" stroke-width="1.8" fill="#fff"/>
+  <text x="743" y="373" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">Nearest</text>
+  <text x="743" y="402" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#202724">distance ≤ 1.5?</text>
+  <path d="M626 378H555" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <text x="591" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#006d69">Yes</text>
+  <rect x="338" y="335" width="216" height="87" fill="#c8e1ee" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="446" y="372" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#202724">TinyBERT</text>
+  <text x="446" y="401" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Rerank pairs</text>
+  <path d="M338 378H262" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="189" y="368" width="71" height="77" fill="#fff" stroke="#467e73" stroke-width="1.4" rx="0"/>
+  <text x="235" y="414" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="400" fill="#006d69">3</text>
+  <rect x="140" y="353" width="71" height="77" fill="#fff" stroke="#467e73" stroke-width="1.4" rx="0"/>
+  <text x="186" y="399" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="400" fill="#006d69">2</text>
+  <rect x="91" y="338" width="71" height="77" fill="#fff" stroke="#467e73" stroke-width="1.4" rx="0"/>
+  <text x="126" y="384" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="400" fill="#006d69">1</text>
+  <text x="175" y="486" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#202724">Up to 3 citations</text>
+  <path d="M743 448V507" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+  <text x="757" y="482" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#202724">No</text>
+  <rect x="614" y="508" width="257" height="55" fill="#fae4ca" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="743" y="543" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#202724">Skip the citation</text>
+</svg>

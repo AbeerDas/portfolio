@@ -2,44 +2,55 @@
 import type { Project } from "./content";
 import { Arrow } from "./Sketch";
 
-// Original portfolio designs and Rosetta's Devpost plates. The last tuple
-// maps the introduction and four chapters to the most relevant illustration.
+// The first print is also the cover. Each subsequent print belongs to the
+// corresponding chapter and remains available in the full-screen viewer.
 const art = {
   sibyl: {
     prints: [
-      ["sibyl", "How the eight agents work together"],
-      ["standards", "IFRS S1 and S2 disclosure requirements"],
+      ["sibyl.webp", "How the eight agents work together"],
+      ["dispatch.svg", "Routing a claim to five specialists"],
+      ["pool.svg", "A request and reply in shared state"],
+      ["verdict.svg", "How Judy scores evidence and requests another check"],
+      ["trace.svg", "From a live event to a sentence in the PDF"],
+      ["standards.webp", "IFRS S1 and S2 disclosure requirements"],
     ],
-    chapters: [0, 0, 0, 1, 0],
     ink: ["Claim", "Evidence"],
   },
   rosetta: {
     prints: [
-      ["pipelines", "Translation and retrieval in parallel"],
-      ["rosetta", "Rosetta system architecture"],
+      ["pipelines.webp", "Translation and retrieval in parallel"],
+      ["rosetta.webp", "Rosetta system architecture"],
+      ["indexing.svg", "Overlapping passages with page references"],
+      ["retrieval.svg", "From one sentence to three possible citations"],
+      ["latency.svg", "Citation lookup before and after optimization"],
+      ["notes-flow.svg", "How a citation survives the PDF export"],
     ],
-    chapters: [0, 0, 1, 0, 1],
     ink: ["Source", "Speech"],
   },
   spellbook: {
     prints: [
-      ["builder", "Building a workflow in plain English"],
-      ["review", "Asking which side the lawyer represents"],
-      ["steps", "The saved workflow and its steps"],
-      ["personalization", "Personal writing preferences"],
+      ["steps.webp", "The saved workflow and its steps"],
+      ["review.webp", "Asking which side the lawyer represents"],
+      [
+        "fields.webp",
+        "The agent uses the lawyer’s answer to review a sublease",
+      ],
+      ["builder.webp", "Building a workflow in plain English"],
+      ["edit.webp", "Checking the final instructions before saving"],
+      ["profile.webp", "Reviewing a company profile in chat"],
+      ["personalization.webp", "Personal writing preferences"],
     ],
-    chapters: [0, 1, 2, 0, 3],
     ink: ["Draft", "Revise"],
   },
   uwmaps: {
     prints: [
-      ["route", "Map, indoor navigation and saved rooms"],
-      ["overview", "Onboarding and campus search"],
-      ["architecture", "Information architecture"],
-      ["room", "Finding a room on the right floor"],
-      ["wireframes", "Paper sketches and wireframes"],
+      ["route.webp", "Map, indoor navigation and saved rooms"],
+      ["notes.webp", "Requests from student interviews"],
+      ["architecture.webp", "Organizing tasks around the map"],
+      ["room.webp", "Finding a room on the right floor"],
+      ["wireframes.webp", "Paper sketches and wireframes"],
+      ["overview.webp", "Onboarding and campus search"],
     ],
-    chapters: [0, 1, 2, 3, 4],
     ink: ["Floor", "Plan"],
   },
 } as const;
@@ -65,12 +76,11 @@ export function Artwork({
   id: Project["id"];
   cover?: boolean;
 }) {
-  const { prints, chapters, ink } = art[id];
+  const { prints, ink } = art[id];
   return (
     <figure
       className={cover ? "g-art g-cover-art" : "g-art g-reader-art"}
       data-art={id}
-      data-assignment={chapters.join(",")}
     >
       {prints.map(([file, caption], i) =>
         cover && i !== 0 ? null : (
@@ -83,7 +93,7 @@ export function Artwork({
             aria-label={"Enlarge " + caption}
           >
             <img
-              src={"/gaze/figures/" + file + ".webp"}
+              src={"/gaze/figures/" + file}
               alt={caption}
               loading="lazy"
               draggable={false}

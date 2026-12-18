@@ -11,7 +11,7 @@ import {
   type Project,
 } from "./content";
 import { photos, sets } from "./photos";
-import { Arrow, Eye, Flags, Mark, Skyline } from "./Sketch";
+import { Arrow, Eye, Mark, Skyline } from "./Sketch";
 import { Artwork, Print } from "./Artwork";
 import { Study } from "./Study";
 
@@ -38,7 +38,12 @@ function Contacts() {
   );
 }
 
-const nav = ["Projects", "Experience", "Photos", "Contact"] as const;
+const nav = [
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["photos", "My Life"],
+  ["contact", "Contact"],
+] as const;
 function Cover() {
   return (
     <section
@@ -55,8 +60,7 @@ function Cover() {
           {degree}, <span className="g-school">{school}</span>
         </p>
         <nav className="g-primary" aria-label="Portfolio">
-          {nav.map((label) => {
-            const key = label.toLowerCase();
+          {nav.map(([key, label]) => {
             return (
               <div key={key} data-nav={key}>
                 <a
@@ -68,21 +72,21 @@ function Cover() {
                   {label}
                 </a>
                 <div className="g-quick" id={"quick-" + key} hidden>
-                  {label === "Projects" &&
+                  {key === "projects" &&
                     projects.map((p) => (
                       <a href={"#" + p.id} key={p.id}>
                         <span>{p.name}</span>
                         <small>{outcome(p)}</small>
                       </a>
                     ))}
-                  {label === "Experience" &&
+                  {key === "experience" &&
                     jobs.slice(0, 4).map((j) => (
                       <a href={"#" + j.id} key={j.id}>
                         <span>{j.name}</span>
                         <small>{j.short}</small>
                       </a>
                     ))}
-                  {label === "Photos" && (
+                  {key === "photos" && (
                     <div className="g-quick-prints">
                       {sets.map((s) => (
                         <a
@@ -94,7 +98,7 @@ function Cover() {
                       ))}
                     </div>
                   )}
-                  {label === "Contact" && <Contacts />}
+                  {key === "contact" && <Contacts />}
                 </div>
               </div>
             );
@@ -110,9 +114,14 @@ function Cover() {
           aria-pressed="false"
         />
         <a className="g-postage" href="#contact" aria-label="Contact Abeer">
-          <Print first="Input" second="Output" />
+          <Print first="Evals" second="Sandbox" />
         </a>
       </div>
+      <a className="g-cue" href="#sibyl">
+        <span aria-hidden="true">Scroll</span>
+        <span className="g-desktop-cue">Scroll or press → to explore</span>
+        <span className="g-touch-cue">Swipe up to explore ↑</span>
+      </a>
     </section>
   );
 }
@@ -121,20 +130,20 @@ function Masthead() {
   return (
     <header className="g-mast" hidden>
       <a className="g-name" href="#home" aria-label="Abeer Das, home">
-        <span>Abeer Das</span>
-        <span aria-hidden="true">AD</span>
+        <span className="g-overprint" data-ink="Abeer Das">
+          Abeer Das
+        </span>
+        <span className="g-overprint" data-ink="AD" aria-hidden="true">
+          AD
+        </span>
       </a>
       <a data-summary className="g-return" href="#projects">
         <Arrow />
         <span>Summary</span>
       </a>
       <nav aria-label="Sections">
-        {nav.map((label) => (
-          <a
-            key={label}
-            data-jump={label.toLowerCase()}
-            href={"#" + label.toLowerCase()}
-          >
+        {nav.map(([key, label]) => (
+          <a key={key} data-jump={key} href={"#" + key}>
             {label}
           </a>
         ))}
@@ -359,7 +368,11 @@ function Contact() {
       hidden
     >
       <div className="g-lead">
-        <h2 tabIndex={-1}>Abeer Das</h2>
+        <h2 tabIndex={-1}>
+          <span className="g-overprint" data-ink="Abeer Das">
+            Abeer Das
+          </span>
+        </h2>
         <a className="g-email" href={links[0][1]}>
           ak5das@uwaterloo.ca
         </a>
@@ -371,9 +384,6 @@ function Contact() {
       </div>
       <div className="g-cities">
         <Skyline />
-        <div className="g-symbols">
-          <Flags />
-        </div>
       </div>
     </section>
   );

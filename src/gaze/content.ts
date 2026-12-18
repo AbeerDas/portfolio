@@ -40,8 +40,8 @@ export const projects: Project[] = [
       url: "https://hack-for-humanity-26.devpost.com/",
     },
     description:
-      "Sibyl checks the claims in a sustainability report. Five agents compare them with satellite images, disclosure rules, news, research and emissions data.",
-    role: "I built the live graph that lets you trace each finding back to the exact sentence in the PDF.",
+      "Eight AI agents fact-check sustainability reports. They share evidence through a message pool, ask each other for missing data and rerun checks when the evidence falls short.",
+    role: "I designed the agent flow with my team and built the live graph that traces a verdict back to the sentence in the PDF.",
     links: [
       ["Devpost", "https://devpost.com/software/sibyl-x8gpor"],
       ["GitHub", "https://github.com/HackForHumanity2026/Sibyl"],
@@ -59,8 +59,8 @@ export const projects: Project[] = [
       url: "https://hackhive-2026.devpost.com/",
     },
     description:
-      "Rosetta translates live lectures. Tap a citation to open the exact page of your course notes.",
-    role: "I designed and built the frontend and worked on search. We cut citation lookup from nearly a second to under 150 ms.",
+      "Rosetta translates a lecture as you listen. In parallel, a second pipeline matches each sentence to a page in your course notes.",
+    role: "I designed and built the frontend and worked on retrieval. We cut citation lookup from nearly a second to under 150 ms.",
     links: [
       ["Devpost", "https://devpost.com/software/rosetta-hq6aby"],
       ["GitHub", "https://github.com/AbeerDas/Rosetta-HackHive"],
@@ -105,15 +105,15 @@ export const projects: Project[] = [
 export const jobs = [
   {
     id: "theory",
-    ink: ["Identity", "Resolution"],
+    ink: ["Evals", "Traces"],
     name: "Theory Ventures",
     role: "AI Engineering Intern",
     date: "Sep 2026 – Present",
     short: "AI engineering",
     href: "https://theory.ventures",
-    headline: "One company, several names.",
+    headline: "Long-horizon agents and evals.",
     detail:
-      "A company can change its domain, shorten its name and show up in three systems as three different companies. I build Python agents that bring the evidence together so a reviewer can decide which records belong to the same business.",
+      "I built an agent that runs for hours to find duplicate company records across three systems. My evals use frozen data to catch mistakes like merging a startup with its acquirer. People approve each merge. Code checks the records before and after.",
     links: [
       ["Attio", "https://attio.com"],
       ["Notion", "https://www.notion.com"],

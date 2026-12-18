@@ -44,6 +44,7 @@ const types = {
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
 };
 function embed(path) {
   const type = types[extname(path)];
@@ -70,11 +71,21 @@ for (const project of projects) {
     markup.split('href="#' + reader + '"').length >= 3,
     "Both the index and summary should link to " + reader,
   );
+  const study = markup
+    .split('data-view="' + reader + '"')[1]
+    .split("</article>")[0];
+  const chapters = (study.match(/data-chapter="/g) ?? []).length;
+  const plates = [...study.matchAll(/src="(\/gaze\/figures\/[^"]+)"/g)].map(
+    ([, file]) => file,
+  );
+  assert(chapters >= 5, reader + " is missing chapters");
+  assert.equal(
+    plates.length,
+    chapters,
+    reader + " needs a figure for each chapter",
+  );
+  assert.equal(new Set(plates).size, chapters, reader + " repeats a figure");
 }
-assert.equal(
-  (markup.match(/data-chapter="/g) ?? []).length,
-  projects.length * 5,
-);
 for (const [i, photo] of photos.entries()) {
   assert(markup.includes('src="' + photo.src + '"'));
   assert(markup.includes('href="#photo-' + (i + 1) + '"'));

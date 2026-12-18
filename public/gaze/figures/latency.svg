@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Time to a citation</title>
+  <desc id="description">The first version took nearly a second per citation lookup. With a one-sentence window, local enrichment, local embeddings and a smaller reranker, it took under 150 milliseconds. This excludes text to speech.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#f1f8f6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#006d69">ROSETTA</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#006d69">04 / LATENCY</text>
+  <path d="M38 62H862" stroke="#006d69" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">Time to a citation</text>
+  <text x="48" y="198" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#202724">Two or three sentences</text>
+  <text x="835" y="198" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#202724">Nearly 1 second</text>
+  <rect x="49" y="220" width="768" height="48" fill="#95b6ae" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="48" y="331" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#202724">One sentence</text>
+  <text x="835" y="331" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="600" fill="#006d69">Under 150 ms</text>
+  <rect x="49" y="353" width="117" height="48" fill="#006d69" stroke="none" stroke-width="1.4" rx="0"/>
+  <path d="M49 435H837" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <path d="M49 435v9" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <text x="49" y="471" text-anchor="middle" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#52635f">0</text>
+  <path d="M246 435v9" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <text x="246" y="471" text-anchor="middle" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#52635f">250</text>
+  <path d="M443 435v9" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <text x="443" y="471" text-anchor="middle" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#52635f">500</text>
+  <path d="M640 435v9" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <text x="640" y="471" text-anchor="middle" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#52635f">750</text>
+  <path d="M837 435v9" stroke="#202724" stroke-width="1.6" fill="none"/>
+  <text x="837" y="471" text-anchor="middle" font-family="'Courier New', monospace" font-size="20" font-weight="400" fill="#52635f">1000</text>
+  <text x="448" y="515" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#202724">Citation lookup in milliseconds</text>
+  <text x="448" y="563" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#52635f">Translation and speech synthesis run separately.</text>
+</svg>

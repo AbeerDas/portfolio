@@ -10,14 +10,14 @@ export const photos = [
     alt: "Abeer with arms out in front of the ridges at Kualoa",
   },
   {
-    src: "/images/gallery/15-diamond-head.jpg",
-    place: "Diamond Head, Oʻahu",
-    alt: "Abeer watching the sun set over Waikīkī from Diamond Head",
+    src: "/images/gallery/20-byodo-in.webp",
+    place: "Byodo-In Temple, Oʻahu",
+    alt: "The red temple reflected in a pond below the mountains of Oʻahu",
   },
   {
-    src: "/images/gallery/17-koko-head.jpg",
-    place: "Koko Head, Oʻahu",
-    alt: "Abeer sitting at the top of Koko Head at dusk",
+    src: "/images/gallery/19-oahu-ridge.webp",
+    place: "Oʻahu",
+    alt: "Abeer on the hillside looking across the green ridges to the ocean",
   },
   {
     src: "/images/gallery/05-yosemite-overlook.jpg",
@@ -69,6 +69,21 @@ export const photos = [
     place: "WNBA parade",
     alt: "A crowd cheering at a WNBA championship parade",
   },
+  {
+    src: "/images/gallery/18-taqueria.webp",
+    place: "Mexico City",
+    alt: "A plate of tacos in a half circle on a dark table",
+  },
+  {
+    src: "/images/gallery/21-yosemite-trail.webp",
+    place: "Yosemite",
+    alt: "Three friends walking through a meadow below the granite cliffs of Yosemite",
+  },
+  {
+    src: "/images/gallery/22-taco-stand.webp",
+    place: "Mexico City",
+    alt: "A cook serving tacos at a street stand in Mexico City",
+  },
 ];
 
 // Frame numbers follow the original photo array, which also keeps #photo-N URLs stable.
@@ -83,13 +98,13 @@ export const sets = [
     id: "california",
     title: "California",
     ink: ["Yosemite", "Point Reyes"],
-    frames: [4, 5, 6, 10],
+    frames: [4, 5, 6, 10, 15],
   },
   {
     id: "mexico-city",
     title: "Mexico City",
     ink: ["Biblioteca", "Vasconcelos"],
-    frames: [8, 9],
+    frames: [8, 9, 16, 14],
   },
   {
     id: "canada",

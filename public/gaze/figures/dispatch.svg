@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Who checks the claim?</title>
+  <desc id="description">Menny extracts a claim and Bron assigns the relevant checks. Five specialists can run in parallel. Judy weighs the resulting evidence and can send a targeted request back to Bron.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#fff9ed" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#884921">SIBYL</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#884921">01 / ORCHESTRATION</text>
+  <path d="M38 62H862" stroke="#884921" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">Who checks the claim?</text>
+  <path d="M152 326H188" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <circle cx="100" cy="326" r="51" fill="#f6d477" stroke="#202724" stroke-width="1.6"/>
+  <text x="100" y="333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">Menny</text>
+  <text x="100" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">Extract</text>
+  <circle cx="241" cy="326" r="51" fill="#f7e9cf" stroke="#202724" stroke-width="1.6"/>
+  <text x="241" y="333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">Bron</text>
+  <text x="241" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">Route</text>
+  <circle cx="789" cy="326" r="51" fill="#fbb499" stroke="#202724" stroke-width="1.6"/>
+  <text x="789" y="333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#202724">Judy</text>
+  <text x="789" y="411" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#202724">Judge</text>
+  <path d="M292 326C347 326 319 180 373 180" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M659 180C712 180 688 326 737 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="374" y="152" width="285" height="56" fill="#bbdfc2" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="389" y="187" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#202724">Columbo</text>
+  <text x="644" y="187" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#202724">Satellite imagery</text>
+  <path d="M292 326C347 326 319 253 373 253" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M659 253C712 253 688 326 737 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="374" y="225" width="285" height="56" fill="#c4deef" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="389" y="260" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#202724">Mike</text>
+  <text x="644" y="260" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#202724">Disclosure rules</text>
+  <path d="M292 326C347 326 319 326 373 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M659 326C712 326 688 326 737 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="374" y="298" width="285" height="56" fill="#f9d8b5" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="389" y="333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#202724">Izzy</text>
+  <text x="644" y="333" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#202724">News and filings</text>
+  <path d="M292 326C347 326 319 399 373 399" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M659 399C712 399 688 326 737 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="374" y="371" width="285" height="56" fill="#c4ece6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="389" y="406" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#202724">Newton</text>
+  <text x="644" y="406" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#202724">Research papers</text>
+  <path d="M292 326C347 326 319 472 373 472" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <path d="M659 472C712 472 688 326 737 326" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="374" y="444" width="285" height="56" fill="#f9c4b3" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="389" y="479" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#202724">Rhea</text>
+  <text x="644" y="479" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#202724">Emissions math</text>
+  <path d="M789 427V539H241V427" stroke="#9a351e" stroke-width="2.1" fill="none" marker-end="url(#tip)" stroke-dasharray="7 6"/>
+  <rect x="366" y="520" width="303" height="40" fill="#fff9ed" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="518" y="546" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" fill="#9a351e">Request a specific recheck</text>
+</svg>

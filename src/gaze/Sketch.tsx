@@ -150,11 +150,11 @@ export function Skyline() {
   return (
     <svg
       className="g-sky"
-      viewBox="0 0 540 94"
+      viewBox="0 -114 540 211"
       stroke="currentColor"
       strokeLinejoin="round"
       fill="none"
-      aria-label="A suspension bridge and a city skyline"
+      aria-label="The flags of Bangladesh and Canada flying above a bridge and the city skyline"
       role="img"
     >
       <path
@@ -212,31 +212,87 @@ export function Skyline() {
         d="M457 82Q478 47 508 82ZM464 79Q475 61 497 79M15 81L41 68 58 81ZM104 12Q110 10 113 14Q117 8 122 9M319 22Q323 21 326 24Q329 19 334 21"
         fill="var(--paper)"
       />
-      <path d="M151 11Q280 -17 429 17" strokeDasharray="2 5" opacity=".55" />
+      <path
+        d="M141 5Q246 -76 349 -29T509 -20"
+        strokeDasharray="1.6 4"
+        opacity=".56"
+      />
+      <defs>
+        <pattern
+          id="g-stitch"
+          width="2.7"
+          height="2.7"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(25)"
+        >
+          <path d="M0 0V3" strokeWidth=".8" />
+        </pattern>
+        <linearGradient id="g-fold">
+          <stop offset="0" stopOpacity=".19" />
+          <stop offset=".21" stopColor="white" stopOpacity=".12" />
+          <stop offset=".48" stopOpacity=".18" />
+          <stop offset=".76" stopColor="white" stopOpacity=".03" />
+          <stop offset="1" stopOpacity=".08" />
+        </linearGradient>
+      </defs>
+      <Banner x={66} y={-67} to={14} />
+      <Banner x={344} y={-93} to={25} maple />
     </svg>
   );
 }
 
-export function Flags() {
+// The hoist stays pinned to its tower. A second stroke follows the trailing
+// edge of the cloth like the offset ink in the rest of the illustration.
+function Banner({
+  x,
+  y,
+  to,
+  maple = false,
+}: {
+  x: number;
+  y: number;
+  to: number;
+  maple?: boolean;
+}) {
+  const cloth = maple
+    ? "M0 0C44 -17 68 19 121 0L117 19 121 56C72 75 44 39 0 56Z"
+    : "M0 0C42 -16 57 17 104 0L101 28 104 59C58 76 43 43 0 59Z";
   return (
-    <span className="g-flags">
-      <svg viewBox="0 0 34 22" role="img" aria-label="Bangladesh">
-        <path d="M1 2C14 -2 20 7 33 2V20C20 25 14 15 1 20Z" fill="#006a4e" />
-        <ellipse cx="15" cy="10.5" rx="6.1" ry="6" fill="#f42a41" />
-      </svg>
-      <svg viewBox="0 0 38 22" role="img" aria-label="Canada" fill="#d52b1e">
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d={`M-1 ${to - y}V-5H1V${to - y} M-4 3V49L-1 ${to - y - 5}`}
+        fill="white"
+        strokeWidth="1.1"
+      />
+      <circle cy="-6" r="2.6" fill="currentColor" />
+      <g className="g-cloth" strokeWidth=".8">
+        <path d={cloth} fill={maple ? "#fff" : "#007454"} />
+        {maple ? (
+          <g fill="#eb2b21" stroke="none">
+            <path d="M0 0Q14 -5 30 -3V53Q14 51 0 56Z M91 6Q106 5.5 121 0L117 19 121 56Q106 62 91 62Z" />
+            <path
+              transform="rotate(8 60 30)"
+              d="M60 7 64 16 68 14 66 28 74 21 75 25 82 24 80 32 83 33 70 43 71 47 61 45 61 54 59 54 59 45 48 47 50 43 37 33 40 32 38 24 45 25 46 21 54 28 52 14 56 16Z"
+            />
+          </g>
+        ) : (
+          <circle cx="47" cy="29" r="19.6" stroke="none" fill="#ff3044" />
+        )}
+        <path d={cloth} fill="url(#g-fold)" />
+        <path d={cloth} fill="url(#g-stitch)" opacity=".28" />
         <path
-          fill="#ffffff"
-          stroke="#b3a69b"
+          d={cloth}
+          transform="translate(1.5 1.8)"
           strokeWidth=".5"
-          d="M1 2C16 -2 22 7 37 2V20C22 25 16 15 1 20Z"
+          opacity=".62"
         />
-        <path d="M1 2Q5 1 10 1.4V19.4Q5 19 1 20ZM28 3.6Q33 3.6 37 2V20Q33 21.6 28 21.6Z" />
         <path
-          transform="rotate(8 19 11)"
-          d="M19 4 21 7 22 6 21 10 23 8 24 9 26 8 25 11 26 12 22 14 22 15H19.4V18H18.6V15H16L16 14 12 11 13 11 12 8 14 9 15 8 17 10 16 6 17 7Z"
+          d="M4 2C23 -4 39 1 57 4M5 54Q20 49 35 52"
+          stroke="white"
+          opacity=".78"
+          strokeDasharray="2 1.5"
         />
-      </svg>
-    </span>
+      </g>
+    </g>
   );
 }

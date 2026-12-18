@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">From one event to the source text</title>
+  <desc id="description">FastAPI streams agent events to React Flow. The viewer matches the claim across PDF.js spans using character offsets. This example highlights a continuous sentence assembled from three separate spans.</desc>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker></defs>
+  <rect x="0" y="0" width="900" height="600" fill="#fff9ed" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="39" y="45" text-anchor="start" font-family="'Courier New', monospace" font-size="19" font-weight="400" fill="#884921">SIBYL</text>
+  <text x="862" y="45" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#884921">04 / LIVE DASHBOARD</text>
+  <path d="M38 62H862" stroke="#884921" stroke-width="1.2" fill="none"/>
+  <text x="38" y="117" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="400" fill="#202724">From one event to the source text</text>
+  <rect x="64" y="163" width="220" height="86" fill="#f6d477" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="174" y="199" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#202724">LangGraph</text>
+  <text x="174" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Finding</text>
+  <path d="M284 206h54" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="339" y="163" width="220" height="86" fill="#f7e9cf" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="449" y="199" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#202724">FastAPI</text>
+  <text x="449" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Event stream</text>
+  <path d="M559 206h54" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <rect x="614" y="163" width="220" height="86" fill="#c6ece1" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="724" y="199" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#202724">React Flow</text>
+  <text x="724" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#202724">Live graph</text>
+
+  <path d="M724 249V293H475V331" stroke="#263731" stroke-width="2.1" fill="none" marker-end="url(#tip)"/>
+  <text x="370" y="301" text-anchor="end" font-family="'Courier New', monospace" font-size="18" font-weight="400" fill="#006d69">Select a finding</text>
+  <rect x="72" y="333" width="756" height="222" fill="#fff" stroke="#cfc7b7" stroke-width="1.4" rx="0"/>
+  <text x="98" y="372" text-anchor="start" font-family="'Courier New', monospace" font-size="17" font-weight="400" fill="#52635f">PDF.JS TEXT SPANS</text>
+  <text x="801" y="372" text-anchor="end" font-family="'Courier New', monospace" font-size="17" font-weight="400" fill="#52635f">EXAMPLE</text>
+  <rect x="98" y="397" width="241" height="55" fill="#fbe7a6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="219" y="432" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#202724">We restored</text>
+  <rect x="349" y="397" width="207" height="55" fill="#f3da88" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="452" y="432" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#202724">50 hectares</text>
+  <rect x="566" y="397" width="233" height="55" fill="#fbe7a6" stroke="none" stroke-width="1.4" rx="0"/>
+  <text x="682" y="432" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" fill="#202724">of forest.</text>
+  <path d="M98 462v12H799v-12" stroke="#1a3a32" stroke-width="1.5" fill="none"/>
+  <text x="449" y="521" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" fill="#202724">One match across three spans</text>
+</svg>
