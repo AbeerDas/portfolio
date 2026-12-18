@@ -260,7 +260,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     }
     if (root.dataset.mode === "reader") {
       next.hidden = false;
-      link(back, "technical-writings");
+      link(back, chapter(current));
       select(".g-transport").hidden = false;
       const parent = returnView();
       link(summary, parent, "Summary");
@@ -581,25 +581,28 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       );
   }
 
-  function pause(kind: string) {
-    all("[data-pause]").forEach((el) =>
-      el.setAttribute("aria-pressed", String(el.dataset.pause === kind)),
-    );
-    all("[data-answer]").forEach(
-      (el) => (el.hidden = el.dataset.answer !== kind),
-    );
-    root
-      .querySelectorAll<SVGGElement>("[data-branch]")
-      .forEach((el) =>
+  // Spellbook and Theory Ventures each have a drawing with its own choices.
+  for (const figure of all(".g-diagram")) {
+    const inside = <T extends Element = HTMLElement>(selector: string) =>
+      Array.from(figure.querySelectorAll<T>(selector));
+    const pause = (kind: string) => {
+      inside("[data-pause]").forEach((el) =>
+        el.setAttribute("aria-pressed", String(el.dataset.pause === kind)),
+      );
+      inside("[data-answer]").forEach(
+        (el) => (el.hidden = el.dataset.answer !== kind),
+      );
+      inside<SVGGElement>("[data-branch]").forEach((el) =>
         el.classList.toggle("g-path", el.dataset.branch === kind),
       );
+    };
+    inside("[data-pause]").forEach((el) =>
+      el.addEventListener("click", () => pause(el.dataset.pause ?? "0"), {
+        signal,
+      }),
+    );
+    pause("0");
   }
-  all("[data-pause]").forEach((el) =>
-    el.addEventListener("click", () => pause(el.dataset.pause ?? "0"), {
-      signal,
-    }),
-  );
-  pause("0");
 
   route(location.hash.slice(1) || "home", "url", false);
   return () => {

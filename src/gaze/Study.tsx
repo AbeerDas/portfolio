@@ -3,7 +3,7 @@ import { Artwork } from "./Artwork";
 import { Diagram } from "./Diagram";
 import { Arrow } from "./Sketch";
 import { InvestigationLink } from "./Investigation";
-import { outcome, type Project } from "./content";
+import { outcome, type Subject } from "./content";
 
 type Chapter = { label: string; title: string; body: ReactNode };
 type Manuscript = {
@@ -780,21 +780,272 @@ const uwmaps: Manuscript = {
   ],
 };
 
-const manuscripts: Record<Project["id"], Manuscript> = {
+const theory: Manuscript = {
+  title: "How much can an agent do with nobody watching?",
+  context: "AI Engineering Intern · September to December 2026",
+  intro:
+    "Franklin, a long-horizon background agent I built at Theory Ventures, takes one hard case and works on it alone for minutes at a time. It researches the web and the company records, then comes back with a verdict, its evidence and a confidence. Each case is a company that might be saved twice. Rules and a careful merge carry the rest, so a person only reads the evidence and presses merge.",
+  chapters: [
+    {
+      label: "The problem",
+      title: "One company, three places.",
+      body: (
+        <>
+          <p>
+            Theory tracks hundreds of thousands of companies, and each can live
+            in up to three places. There’s a row in the backend’s database, a
+            record in the CRM where investors track deals, and a page in the
+            notes workspace where they write up meetings.
+          </p>
+          <p>
+            Any of the three can have a twin, and the twins don’t line up. Acme
+            might have one row for acme.com and another for acme.io, two CRM
+            records each holding a deal, and notes split across two pages. Two
+            investors could work the same company without knowing it.
+          </p>
+          <p>
+            Twins came from renames, acquisitions and lapsed domains that
+            someone else bought. Profiles pulled in from a company-data provider
+            created placeholder companies for people’s old employers. New
+            records arrived every day, and a twin cleaned up by hand could come
+            back the same day.
+          </p>
+          <p>
+            Many cases take research to settle. Is acme.io a rename of Acme, one
+            of its products or a company it bought? Answering means visiting
+            sites, reading who works where and searching the web. That’s patient
+            work, and it suits an agent running in the background.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "The run",
+      title: "Alone with one hard case.",
+      body: (
+        <>
+          <p>
+            Franklin is a long-horizon background agent. Each run gets one
+            candidate, a handful of records that might be one company. It also
+            gets its own sandbox on Sail, one of Theory’s portfolio companies,
+            which we use internally. Nobody watches the steps, and a run ends
+            with an answer, not a conversation.
+          </p>
+          <p>
+            Inside the sandbox, Franklin reads the records through the backend’s
+            API, visits each website fresh, follows every redirect and searches
+            the web. It can read but never write. A run usually takes minutes,
+            and every lookup lands in a trace that opens from the group it
+            produced.
+          </p>
+          <p>
+            Early on, two of my hardest test cases were linked only by a
+            provider ID that no route could search. Franklin paged through every
+            company looking for it until the run timed out. The fix wasn’t more
+            access. Code that could already read that ID handed Franklin its
+            candidates up front.
+          </p>
+          <p>
+            Runs happen in the background around the clock, with a cap on how
+            many go at once and fewer during working hours. Franklin starts
+            nothing new while the production database is busy. Trust grew one
+            step at a time, from a read-only copy on my laptop to nights only
+            and then all day, each step after reading what the last one did.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Evidence",
+      title: "An answer a person can check.",
+      body: (
+        <>
+          <p>
+            Most of the job is knowing which facts tie two records together. A
+            website that forwards to the other record’s site, the same founders
+            on both, or a person with an email at the other company’s domain is
+            strong evidence. A shared name or a matching profile page is weak on
+            its own.
+          </p>
+          <Examples
+            id="answers"
+            label="Franklin’s three answers, with fictional examples"
+            options={[
+              [
+                "Merge",
+                "acme.io forwards to acme.com",
+                "Both records list the same founders, and the old site forwards to the new one. Franklin proposes keeping the record on acme.com.",
+              ],
+              [
+                "Hold",
+                "Stealth Company (Jane Doe)",
+                "A placeholder named after one founder, with no website to visit. Franklin holds it for a person instead of guessing.",
+              ],
+              [
+                "Leave apart",
+                "acme.ai lands on globex.com",
+                "The old site now opens another company, which usually means Globex bought Acme. A bought company keeps its own record.",
+              ],
+            ]}
+          />
+          <p>
+            Every answer is merge, hold or leave apart, with a confidence, the
+            evidence for and against, and what would make Franklin surer. High
+            confidence has a concrete meaning. At least two strong facts agree,
+            every reason against is answered and the kept site loads as the
+            company. Anything less goes to a person first.
+          </p>
+          <p>
+            Franklin never writes. A collector posts each answer to a review
+            page, a person presses merge, and tested code does the writing. By
+            the time I left, Franklin had judged thousands of hard cases, and
+            reviewers upheld the large majority of the merges it was confident
+            about.
+          </p>
+          <p>
+            When a run went wrong, the cause was in the trace. One miss came
+            from my own instructions, another from a login that expired
+            overnight. Each one became a line in Franklin’s guide or a new test
+            case, and a fix counted only once the whole set still passed.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Rules first",
+      title: "The agent only gets the hard cases.",
+      body: (
+        <>
+          <p>
+            My first version handed Franklin one company at a time and asked it
+            to find every twin. It did surprisingly well. Then I measured what
+            plain database checks could settle alone, and that changed the
+            project.
+          </p>
+          <p>
+            I hand-checked samples of every kind of duplicate before automating
+            any of it. One website written two ways, like acme.com with and
+            without https, was the same company every time. Records sharing a
+            provider profile and a name nearly always were too. Records that
+            shared only a name often weren’t, like Acme the robotics company and
+            Acme the bakery.
+          </p>
+          <p>
+            So each kind went to the cheapest thing that could prove it. Rules
+            took the kinds that were nearly always right and posted them in
+            bulk. Franklin got the ambiguous ones, like a rename with nothing
+            else in common or a company sitting beside the one that bought it.
+          </p>
+          <p>
+            Franklin also found rules I’d missed. When its reasons kept citing
+            the same evidence for the same kind of case, that kind became a
+            query that runs over every company in seconds. Over ten thousand
+            duplicates were merged, and rules found the large majority. The
+            agent’s job was everything they couldn’t settle.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "The merge",
+      title: "One press, four systems.",
+      body: (
+        <>
+          <p>
+            The CRM can’t undo a merge. Both old records stop existing and a new
+            one takes their place. So every check that could refuse a merge runs
+            before the first call that can’t be taken back. Has the group
+            changed since the reviewer decided? Does a company outside the group
+            sit on one of its websites? Does the surviving CRM record match the
+            company being kept?
+          </p>
+          <p>
+            Each call to the CRM is logged before it’s sent. If a reply never
+            arrives, the group reads as may have merged rather than not merged,
+            and a person checks before anything goes out again. A lost reply
+            can’t turn into a double merge.
+          </p>
+          <p>
+            The database part is one transaction. It locks the records, saves a
+            full copy of every row it will remove to an undo log, moves
+            everything onto the kept company and commits, so it lands whole or
+            not at all. Background tasks then fold the notes pages into one and
+            re-tag the search index, retrying when either fails.
+          </p>
+          <Diagram id="theory" />
+          <p>
+            Afterwards, a read-only check reads the database, the CRM and the
+            notes again and shows what it found on the group, such as a page
+            that didn’t fold in.
+          </p>
+        </>
+      ),
+    },
+    {
+      label: "Keeping up",
+      title: "Mop the puddles, then fix the leak.",
+      body: (
+        <>
+          <p>
+            Rules and Franklin together posted far more groups than anyone could
+            merge one at a time. I built a bulk queue that lets a reviewer merge
+            up to a thousand groups at a time. It rechecks every group first,
+            keeps running in the backend after the page closes and says why any
+            group stopped.
+          </p>
+          <p>
+            The first merge locked everything, so only one could run at once.
+            Row-level locks on just the records a merge touches let unrelated
+            merges run side by side, and moving rows in batches did the rest.
+            Bulk merges got about ten times faster.
+          </p>
+          <p>
+            Old duplicates only stay gone if new ones stop arriving. Every new
+            company passes through one function in the backend, so I put checks
+            there. It reuses an existing company instead of making a twin when
+            it can prove they’re one, by the same website in another spelling, a
+            former website, a site that forwards to a saved company, or a person
+            who already works there. Each check shipped only after it held up on
+            hand-checked samples and a replay of real history.
+          </p>
+          <p>
+            An analytics dashboard tracks how fast merges run, where they stop
+            and how often reviewers uphold Franklin’s answers.
+          </p>
+          <p>
+            The lesson I’d carry to the next agent is where to put it. Rules
+            took most of the work. Franklin took what nothing else could settle,
+            and it was safe to leave alone because a person approves every merge
+            and every step that can’t be undone is checked first.
+          </p>
+        </>
+      ),
+    },
+  ],
+};
+
+const manuscripts: Record<Subject["id"], Manuscript> = {
   sibyl,
   rosetta,
   spellbook,
   uwmaps,
+  theory,
 };
 
-export function Study({ project: p }: { project: Project }) {
+export function Study({
+  subject: p,
+  group = "technical-writings",
+}: {
+  subject: Subject;
+  group?: "technical-writings" | "experience";
+}) {
   const story = manuscripts[p.id];
   return (
     <article
       className="g-study"
       data-view={"read-" + p.id}
       data-parent={p.id}
-      data-group="technical-writings"
+      data-group={group}
       hidden
     >
       <nav className="g-toc" aria-label={p.name + " contents"}>

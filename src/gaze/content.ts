@@ -11,18 +11,22 @@ export const school = "University of Waterloo";
 export const bio = focus + ". " + degree + ", " + school + ".";
 
 type Source = readonly [string, string];
-export interface Project {
-  id: "sibyl" | "rosetta" | "spellbook" | "uwmaps";
+// What a full case study shows above its first chapter.
+export interface Subject {
+  id: "sibyl" | "rosetta" | "spellbook" | "uwmaps" | "theory";
   name: string;
-  headline: string;
   caption: string;
   award?: { place: string; participants: number; event: string; url: string };
-  description: string;
-  role: string;
   links: readonly Source[];
 }
+export interface Project extends Subject {
+  id: Exclude<Subject["id"], "theory">;
+  headline: string;
+  description: string;
+  role: string;
+}
 
-export function outcome(p: Project) {
+export function outcome(p: Subject) {
   const a = p.award;
   return a ? `[${a.place} place · ${a.participants} participants]` : p.caption;
 }
@@ -191,6 +195,14 @@ export const earlyRoles = [
 ] as const;
 
 export const jobs = [...featuredRoles, ...earlyRoles] as const;
+
+// The Theory Ventures case opens from its Experience role, not Technical Writings.
+export const theoryCase: Subject = {
+  id: "theory",
+  name: "Theory Ventures",
+  caption: "AI engineering",
+  links: [["Theory Ventures", "https://theory.ventures"]],
+};
 
 export const archive = [
   [

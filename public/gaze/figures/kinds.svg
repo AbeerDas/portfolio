@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Rules first, then the agent</title>
+  <desc id="description">Kinds of duplicate that are nearly always one company go to rules, such as one website written with and without https, the same company-data profile and name, or a forward between two sites with the same name. Kinds that need judgment go to Franklin, such as a new name, a forward to another brand or a shared name and nothing else. Every kind was hand-checked before a rule or the agent took it. All examples are fictional.</desc>
+  <style>
+    text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+    .label { fill:#3a4a7d; font:19px 'Courier New', monospace }
+    .side { fill:#3a4a7d; font:17px 'Courier New', monospace }
+    .heading { font:44px Georgia, 'Times New Roman', serif }
+    .name { font-weight:700; font-size:23px }
+    .note { fill:#52635f; font-size:20px }
+  </style>
+  <rect width="900" height="600" fill="#f2f3f8"/>
+  <text class="label" x="38" y="45">THEORY VENTURES</text>
+  <text class="label" x="862" y="45" text-anchor="end">04 / RULES FIRST</text>
+  <path d="M38 62H862" stroke="#3a4a7d" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">Rules first, then the agent</text>
+
+  <text class="side" x="38" y="166">RULES · NEARLY ALWAYS ONE COMPANY</text>
+  <text class="side" x="462" y="166">FRANKLIN · NEEDS JUDGMENT</text>
+
+  <rect x="38" y="185" width="400" height="86" fill="#d5ddec"/>
+  <text class="name" x="58" y="223">One site, two spellings</text>
+  <text class="note" x="58" y="253">acme.com, with and without https</text>
+  <rect x="38" y="285" width="400" height="86" fill="#d5ddec"/>
+  <text class="name" x="58" y="323">Same profile and name</text>
+  <text class="note" x="58" y="353">One provider profile, both Acme</text>
+  <rect x="38" y="385" width="400" height="86" fill="#d5ddec"/>
+  <text class="name" x="58" y="423">A forward, same name</text>
+  <text class="note" x="58" y="453">acme.io forwards to acme.com</text>
+
+  <rect x="462" y="185" width="400" height="86" fill="#f8e6ad"/>
+  <text class="name" x="482" y="223">A new name</text>
+  <text class="note" x="482" y="253">One provider profile, Acme and Apex</text>
+  <rect x="462" y="285" width="400" height="86" fill="#f8e6ad"/>
+  <text class="name" x="482" y="323">A forward to another brand</text>
+  <text class="note" x="482" y="353">acme.io now lands on globex.com</text>
+  <rect x="462" y="385" width="400" height="86" fill="#f8e6ad"/>
+  <text class="name" x="482" y="423">A name and nothing else</text>
+  <text class="note" x="482" y="453">Acme robotics and Acme bakery</text>
+
+  <path d="M38 506H862" stroke="#b1b8b1" stroke-width="1.25"/>
+  <text class="label" x="40" y="550">MEASURED FIRST</text>
+  <text x="232" y="550">Every kind was hand-checked before anything took it.</text>
+</svg>

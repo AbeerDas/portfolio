@@ -2,7 +2,7 @@
 
 Gaze runs on a single screen. Scroll down or swipe up to transition to the next scene. Scroll up or swipe down to go back. The arrows, left and right keys and horizontal swipes work too.
 
-Hovering a section name shows its links immediately. Open [Technical Writings](https://www.abeerkdas.com/#technical-writings) or Experience for the index. The two 2024 internships share one screen. Both original links still work. Select a title for a short summary or choose Read case for the full write-up. Inside a case, scrolling turns one page at a time and stops at either end. In the image viewer, it changes images until you zoom in.
+Hovering a section name shows its links immediately. Open [Technical Writings](https://www.abeerkdas.com/#technical-writings) or Experience for the index. The two 2024 internships share one screen. Both original links still work. Select a title for a short summary or choose Read case for the full write-up. The Theory Ventures role opens its own case from the role page. Inside a case, scrolling turns one page at a time and stops at either end. In the image viewer, it changes images until you zoom in.
 
 In Sibyl, select [Test a claim](https://www.abeerkdas.com/#sibyl-demo) to follow a fictional sustainability claim through the agents’ shared message pool. Selecting a claim starts playback. With reduced motion enabled, press Play to start. The line below the controls tracks the current message. Pause and resume in place, or use the arrows, scroll or swipe to inspect one message at a time. All examples run locally, including in the offline edition.
 
@@ -21,5 +21,5 @@ Run `npm run gaze:pack` after making changes. Open `build/portfolio/gaze.html` i
 - Edit Sibyl’s sample claims, messages and verdicts in `src/gaze/Investigation.tsx`. Playback controls live in `src/gaze/replay.ts`.
 - Edit photo captions and the four sets in `src/gaze/photos.ts`.
 - The artwork is in `public/gaze`. The eye aperture, employer marks and skyline are in `src/gaze/Sketch.tsx`. Interactive drawings live in `src/gaze/Diagram.tsx`.
-- Match figures to chapters in `src/gaze/Artwork.tsx`. Keep the overview first, then one distinct figure per chapter. The offline build checks the count and rejects duplicate files. The SVGs illustrate the agent workflow and the lecture pipelines. The WebP files in `public/gaze/figures` come from the existing Sibyl, UW Maps and Spellbook artwork and the [Rosetta Devpost gallery](https://devpost.com/software/rosetta-hq6aby).
+- Match figures to chapters in `src/gaze/Artwork.tsx`. Keep the overview first, then one distinct figure per chapter. The offline build checks the count and rejects duplicate files. The SVGs illustrate the agent workflow, the lecture pipelines and the duplicate companies agent and merge. The WebP files in `public/gaze/figures` come from the existing Sibyl, UW Maps and Spellbook artwork and the [Rosetta Devpost gallery](https://devpost.com/software/rosetta-hq6aby).
 - Navigation lives in `src/gaze/activate.ts`. Page transitions, case pagination and the image viewer live in `motion.ts`, `reader.ts` and `viewer.ts` in the same directory.

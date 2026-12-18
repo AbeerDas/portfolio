@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">One run, alone for minutes</title>
+  <desc id="description">A fictional run of Franklin in its own sandbox on Sail. It reads two Acme records on acme.com and acme.io, visits acme.io and finds it forwards to acme.com, searches the web and finds no sale or rename, reads the people on both records and finds the same founders, and checks that acme.com loads as Acme. It answers merge with high confidence. It works alone, can read but never write, and saves every lookup to a trace.</desc>
+  <style>
+    text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+    .label { fill:#3a4a7d; font:19px 'Courier New', monospace }
+    .tag { fill:#3a4a7d; font:16px 'Courier New', monospace }
+    .heading { font:44px Georgia, 'Times New Roman', serif }
+    .step { font-size:20px }
+    .name { font-weight:700; font-size:22px }
+    .note { font-size:18px }
+  </style>
+  <rect width="900" height="600" fill="#f2f3f8"/>
+  <text class="label" x="38" y="45">THEORY VENTURES</text>
+  <text class="label" x="862" y="45" text-anchor="end">02 / THE RUN</text>
+  <path d="M38 62H862" stroke="#3a4a7d" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">One run, alone for minutes</text>
+
+  <rect x="38" y="150" width="570" height="410" fill="#fff" stroke="#3a4a7d" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text class="tag" x="58" y="180">SANDBOX ON SAIL</text>
+  <path d="M80 206V508" stroke="#b1b8b1" stroke-width="2"/>
+  <g fill="#3a4a7d">
+    <circle cx="80" cy="214" r="6"/><circle cx="80" cy="270" r="6"/><circle cx="80" cy="326" r="6"/><circle cx="80" cy="382" r="6"/><circle cx="80" cy="438" r="6"/>
+  </g>
+  <circle cx="80" cy="506" r="10" fill="#1e675b"/>
+
+  <text class="tag" x="104" y="208">READ RECORDS</text>
+  <text class="step" x="104" y="232">Two Acme records, acme.com and acme.io</text>
+  <text class="tag" x="104" y="264">VISIT SITE</text>
+  <text class="step" x="104" y="288">acme.io forwards to acme.com</text>
+  <text class="tag" x="104" y="320">SEARCH THE WEB</text>
+  <text class="step" x="104" y="344">No sign of a sale or a rename</text>
+  <text class="tag" x="104" y="376">READ PEOPLE</text>
+  <text class="step" x="104" y="400">The same founders on both records</text>
+  <text class="tag" x="104" y="432">VISIT SITE</text>
+  <text class="step" x="104" y="456">acme.com loads as Acme</text>
+  <text class="tag" x="104" y="500" style="fill:#1e675b">ANSWER</text>
+  <text class="step" x="104" y="526" style="font-weight:700">Merge, high confidence, keep acme.com</text>
+
+  <rect x="636" y="150" width="226" height="122" fill="#e3e6ef"/>
+  <text class="name" x="656" y="188">Alone</text>
+  <text class="note" x="656" y="218">Minutes per case,</text>
+  <text class="note" x="656" y="244">nobody watching</text>
+  <rect x="636" y="294" width="226" height="122" fill="#e3e6ef"/>
+  <text class="name" x="656" y="332">Read-only</text>
+  <text class="note" x="656" y="362">It can look anything</text>
+  <text class="note" x="656" y="388">up, but never write</text>
+  <rect x="636" y="438" width="226" height="122" fill="#e3e6ef"/>
+  <text class="name" x="656" y="476">Traced</text>
+  <text class="note" x="656" y="506">Every lookup saved</text>
+  <text class="note" x="656" y="532">for a reviewer</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Checks come before the CRM</title>
+  <desc id="description">Before any call the merge checks that the group is unchanged, that no outside company sits on one of its websites and that the kept CRM record matches. It logs each CRM call before sending it, because the CRM can't undo a merge. The database then moves every row in one transaction with an undo log of the rows it removes. Notes pages fold together and the search index is re-tagged in the background, with retries. If the CRM's reply is lost, a person checks the CRM and nothing is sent twice.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <style>
+      text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+      .label { fill:#3a4a7d; font:19px 'Courier New', monospace }
+      .tag { fill:#3a4a7d; font:16px 'Courier New', monospace }
+      .heading { font:44px Georgia, 'Times New Roman', serif }
+      .strong { font-weight:700; font-size:25px }
+      .name { font-weight:700; font-size:21px }
+      .item { font-size:20px }
+      .note { font-size:19px }
+      .flow { fill:none; stroke:#263731; stroke-width:2.2; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="900" height="600" fill="#f2f3f8"/>
+  <text class="label" x="38" y="45">THEORY VENTURES</text>
+  <text class="label" x="862" y="45" text-anchor="end">05 / THE MERGE</text>
+  <path d="M38 62H862" stroke="#3a4a7d" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">Checks come before the CRM</text>
+
+  <rect x="38" y="160" width="290" height="170" fill="#e3e6ef"/>
+  <text class="strong" x="58" y="198">Before any call</text>
+  <path d="M60 230l6 6 11-12M60 266l6 6 11-12M60 302l6 6 11-12" fill="none" stroke="#1e675b" stroke-width="3"/>
+  <text class="item" x="90" y="238">Group unchanged</text>
+  <text class="item" x="90" y="274">No outsider on a site</text>
+  <text class="item" x="90" y="310">Kept record matches</text>
+  <path class="flow" d="M328 245H356"/>
+
+  <rect x="358" y="160" width="190" height="170" fill="#fff" stroke="#3a4a7d" stroke-width="1.4"/>
+  <g text-anchor="middle">
+    <text class="strong" x="453" y="218">Log the call</text>
+    <text class="item" x="453" y="258">Saved before</text>
+    <text class="item" x="453" y="286">it’s sent</text>
+  </g>
+
+  <path d="M574 150V345" stroke="#a3361f" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path class="flow" d="M548 245H598"/>
+
+  <rect x="600" y="160" width="262" height="170" fill="#ddd4f0" stroke="#a3361f" stroke-width="2.2"/>
+  <text class="tag" x="620" y="192" style="fill:#a3361f">CAN’T BE UNDONE</text>
+  <text class="strong" x="620" y="232">CRM merge</text>
+  <text class="item" x="620" y="268">Two records become</text>
+  <text class="item" x="620" y="296">a new third record</text>
+
+  <path class="flow" d="M731 330V362H190V392"/>
+
+  <rect x="38" y="394" width="342" height="130" fill="#cbdaf0"/>
+  <text class="strong" x="58" y="430">Database</text>
+  <text class="item" x="58" y="464">One transaction, all or nothing</text>
+  <text class="item" x="58" y="494">Undo log of every row removed</text>
+  <path class="flow" d="M380 459H428"/>
+
+  <rect x="430" y="394" width="432" height="130" fill="none" stroke="#3a4a7d" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text class="tag" x="450" y="424">IN THE BACKGROUND, WITH RETRIES</text>
+  <rect x="450" y="440" width="192" height="68" fill="#f2e2c2"/>
+  <text class="name" x="466" y="468">Notes</text>
+  <text class="note" x="466" y="494">Fold the pages</text>
+  <rect x="656" y="440" width="186" height="68" fill="#cbe8dc"/>
+  <text class="name" x="672" y="468">Search index</text>
+  <text class="note" x="672" y="494">Re-tag calls</text>
+
+  <path d="M38 542H862" stroke="#b1b8b1" stroke-width="1.25"/>
+  <text class="label" x="40" y="577">LOST REPLY</text>
+  <text x="232" y="577">A person checks the CRM. Nothing is sent twice.</text>
+</svg>

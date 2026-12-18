@@ -1,4 +1,46 @@
-import type { Project } from "./content";
+import type { Subject } from "./content";
+
+// Each button highlights the branch with the same index and shows its answer.
+const choices = {
+  spellbook: {
+    label: "Example workflow pauses",
+    options: [
+      [
+        "Files",
+        "“Attach the NDA and your standard terms.” The review waits for both files.",
+      ],
+      [
+        "Decision",
+        "“Which party do you represent?” The answer determines which clauses the agent reviews.",
+      ],
+      [
+        "Fields",
+        "“What is the counterparty’s legal name?” The agent uses that name in the draft.",
+      ],
+    ],
+  },
+  theory: {
+    label: "Merge steps",
+    options: [
+      [
+        "CRM",
+        "If a check refuses, nothing has changed. If the CRM’s reply is lost, the group waits for a person to check.",
+      ],
+      [
+        "Database",
+        "The transaction rolls back whole. Pressing merge again skips the CRM and retries the database.",
+      ],
+      [
+        "Notes",
+        "The records are already one company. The page fold retries, then waits for a person.",
+      ],
+      [
+        "Search index",
+        "Re-tagging retries in the background. Nothing else waits on it.",
+      ],
+    ],
+  },
+} as const;
 
 // Diagrams use live type and individually drawn paths, with larger caption text below.
 function Node({
@@ -54,7 +96,7 @@ function Line({
 export function Diagram({
   id,
 }: {
-  id: Extract<Project["id"], "uwmaps" | "spellbook">;
+  id: Extract<Subject["id"], "uwmaps" | "spellbook" | "theory">;
 }) {
   const head = "pointer-" + id;
   return (
@@ -105,6 +147,33 @@ export function Diagram({
             </text>
           </>
         )}
+        {id === "theory" && (
+          <>
+            <text x="62" y="57" fill="var(--accent)" fontStyle="italic">
+              Checks first
+            </text>
+            <g data-branch={0}>
+              <Node x={62} y={97} width={96} label="CRM" />
+            </g>
+            <g data-branch={1}>
+              <Line head={head} d="M110 97H148" />
+              <Node x={196} y={97} width={96} label="Database" />
+            </g>
+            {["Notes", "Search index"].map((name, i) => (
+              <g key={name} data-branch={i + 2}>
+                <Line
+                  head={head}
+                  secondary
+                  d={`M244 97C290 97 296 ${55 + i * 84} 348 ${55 + i * 84}`}
+                />
+                <Node x={402} y={55 + i * 84} width={108} label={name} />
+              </g>
+            ))}
+            <text x="402" y="13" fill="var(--accent)" fontStyle="italic">
+              In the background
+            </text>
+          </>
+        )}
         {id === "uwmaps" && (
           <>
             {["Survey", "Interviews", "Feature ranking"].map((s, i) => (
@@ -140,13 +209,15 @@ export function Diagram({
               "Students helped define the problem, describe what they needed and rank the proposed features.",
             spellbook:
               "An example NDA review. Choose a pause to see what the lawyer sees.",
+            theory:
+              "One merge across four systems. Choose a step to see what happens if the merge stops there.",
           }[id]
         }
       </figcaption>
-      {id === "spellbook" && (
+      {id !== "uwmaps" && (
         <div className="g-example">
-          <div role="group" aria-label="Example workflow pauses">
-            {["Files", "Decision", "Fields"].map((kind, i) => (
+          <div role="group" aria-label={choices[id].label}>
+            {choices[id].options.map(([kind], i) => (
               <button
                 type="button"
                 data-pause={i}
@@ -158,18 +229,11 @@ export function Diagram({
             ))}
           </div>
           <p aria-live="polite" aria-atomic="true">
-            <span data-answer="0">
-              “Attach the NDA and your standard terms.” The review waits for
-              both files.
-            </span>
-            <span data-answer="1" hidden>
-              “Which party do you represent?” The answer determines which
-              clauses the agent reviews.
-            </span>
-            <span data-answer="2" hidden>
-              “What is the counterparty’s legal name?” The agent uses that name
-              in the draft.
-            </span>
+            {choices[id].options.map(([kind, answer], i) => (
+              <span data-answer={i} hidden={i !== 0} key={kind}>
+                {answer}
+              </span>
+            ))}
           </p>
         </div>
       )}

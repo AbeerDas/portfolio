@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">What makes it confident</title>
+  <desc id="description">Strong evidence ties two records together, such as a site that forwards to the other, the same founders on both or an email at the other company's domain. A shared name or a matching profile page is weak on its own. Franklin answers merge with high confidence and keeps acme.com, a fictional example. A high-confidence answer goes to Ready to merge, and anything lower goes to a person. Franklin never writes. A person presses merge and code does the writing.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <style>
+      text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+      .label { fill:#3a4a7d; font:19px 'Courier New', monospace }
+      .tag { fill:#52635f; font:16px 'Courier New', monospace }
+      .heading { font:44px Georgia, 'Times New Roman', serif }
+      .fact { font-size:20px }
+      .name { font-weight:700; font-size:22px }
+      .note { font-size:19px }
+      .flow { fill:none; stroke:#263731; stroke-width:2.2; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="900" height="600" fill="#f2f3f8"/>
+  <text class="label" x="38" y="45">THEORY VENTURES</text>
+  <text class="label" x="862" y="45" text-anchor="end">03 / EVIDENCE</text>
+  <path d="M38 62H862" stroke="#3a4a7d" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">What makes it confident</text>
+
+  <text class="tag" x="38" y="166" style="fill:#1e675b">STRONG EVIDENCE</text>
+  <rect x="38" y="180" width="354" height="46" fill="#cbe8dc"/>
+  <rect x="38" y="236" width="354" height="46" fill="#cbe8dc"/>
+  <rect x="38" y="292" width="354" height="46" fill="#cbe8dc"/>
+  <path d="M54 202l6 6 11-12M54 258l6 6 11-12M54 314l6 6 11-12" fill="none" stroke="#1e675b" stroke-width="3"/>
+  <text class="fact" x="84" y="210">A site forwards to the other</text>
+  <text class="fact" x="84" y="266">The same founders on both</text>
+  <text class="fact" x="84" y="322">An email at the other domain</text>
+  <text class="tag" x="38" y="384">WEAK ON ITS OWN</text>
+  <rect x="38" y="398" width="354" height="46" fill="#e3e6ef"/>
+  <rect x="38" y="454" width="354" height="46" fill="#e3e6ef"/>
+  <text class="fact" x="58" y="428">A shared name</text>
+  <text class="fact" x="58" y="484">A matching profile page</text>
+  <path class="flow" d="M392 300H430"/>
+
+  <rect x="432" y="168" width="226" height="262" fill="#fff" stroke="#202724" stroke-width="1.4"/>
+  <text class="tag" x="452" y="198">ANSWER</text>
+  <text x="452" y="244" style="font:40px Georgia, 'Times New Roman', serif">Merge</text>
+  <text class="fact" x="452" y="274" style="fill:#3a4a7d">High confidence</text>
+  <text class="fact" x="452" y="302">Keep acme.com</text>
+  <path d="M452 320H638" stroke="#b1b8b1" stroke-width="1.25"/>
+  <text class="note" x="452" y="352" style="fill:#1e675b">+ Site forwards</text>
+  <text class="note" x="452" y="380" style="fill:#1e675b">+ Same founders</text>
+  <text class="note" x="452" y="408">✓ Doubts answered</text>
+
+  <path class="flow" d="M658 224H690"/>
+  <path class="flow" d="M658 374H690"/>
+  <rect x="692" y="168" width="170" height="112" fill="#f5d98a"/>
+  <text class="name" x="710" y="206">High</text>
+  <text class="note" x="710" y="236">Ready to merge</text>
+  <rect x="692" y="318" width="170" height="112" fill="#f3cdc4"/>
+  <text class="name" x="710" y="356">Lower</text>
+  <text class="note" x="710" y="386">A person looks</text>
+  <text class="note" x="710" y="410">first</text>
+
+  <path d="M432 470H862" stroke="#b1b8b1" stroke-width="1.25"/>
+  <text class="label" x="432" y="512" style="fill:#a3361f">NEVER WRITES</text>
+  <text class="fact" x="432" y="546">A person presses merge.</text>
+  <text class="fact" x="432" y="574">Code does the writing.</text>
+</svg>

@@ -10,6 +10,7 @@ import {
   links,
   outcome,
   projects,
+  theoryCase,
   type Project,
 } from "./content";
 import { photos, sets } from "./photos";
@@ -271,6 +272,12 @@ function Case({ project: p }: { project: Project }) {
   );
 }
 
+// Roles whose full case study opens from the role page.
+const studies: Partial<Record<(typeof featuredRoles)[number]["id"], string>> = {
+  "spellbook-role": "spellbook",
+  theory: theoryCase.id,
+};
+
 function Roles() {
   return (
     <>
@@ -290,8 +297,8 @@ function Roles() {
             <h3>{j.headline}</h3>
             <p className="g-deck">{j.detail}</p>
             <div className="g-links">
-              {j.id === "spellbook-role" && (
-                <a className="g-read" href="#read-spellbook">
+              {studies[j.id] && (
+                <a className="g-read" href={"#read-" + studies[j.id]}>
                   <span>Read the case study</span>
                   <Arrow />
                 </a>
@@ -459,8 +466,9 @@ export default function Portfolio() {
         <Photographs />
         <Contact />
         {projects.map((project) => (
-          <Study project={project} key={project.id} />
+          <Study subject={project} key={project.id} />
         ))}
+        <Study subject={theoryCase} group="experience" />
         <Controls />
       </main>
       <dialog aria-label="Photograph" className="g-dialog">

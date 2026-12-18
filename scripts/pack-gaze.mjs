@@ -41,6 +41,7 @@ const {
   featuredRoles,
   links,
   bio,
+  theoryCase,
 } = require("../build/gaze-render/src/gaze/content.js");
 const types = {
   ".woff2": "font/woff2",
@@ -114,8 +115,42 @@ for (const role of earlyRoles) {
   );
 }
 assert.equal(
-  (markup.match(/data-group="experience"/g) ?? []).length,
+  (markup.match(/data-sequence="[^"]*" data-group="experience"/g) ?? []).length,
   featuredRoles.length + 1,
+);
+// Each full case needs every chapter illustrated, with no figure used twice.
+function checkFigures(id) {
+  const reader = "read-" + id;
+  assert(
+    markup.includes('data-view="' + reader + '"'),
+    "Missing full case " + id,
+  );
+  const study = markup
+    .split('data-view="' + reader + '"')[1]
+    .split("</article>")[0];
+  const chapters = (study.match(/data-chapter="/g) ?? []).length;
+  const plates = [...study.matchAll(/src="(\/gaze\/figures\/[^"]+)"/g)].map(
+    ([, file]) => file,
+  );
+  assert(chapters >= 5, reader + " is missing chapters");
+  assert.equal(
+    plates.length,
+    chapters,
+    reader + " needs a figure for each chapter",
+  );
+  assert.equal(new Set(plates).size, chapters, reader + " repeats a figure");
+  return { study, chapters };
+}
+const theoryRole = markup
+  .split('data-view="' + theoryCase.id + '"')[1]
+  ?.split("</article>")[0];
+assert(
+  theoryRole?.includes('href="#read-' + theoryCase.id + '"'),
+  "The Theory Ventures role should link to its case",
+);
+assert(
+  !checkFigures(theoryCase.id).study.includes('class="g-print"'),
+  "Overprinted case " + theoryCase.id,
 );
 for (const project of projects) {
   assert(
@@ -124,17 +159,11 @@ for (const project of projects) {
     ),
   );
   const reader = "read-" + project.id;
-  assert(
-    markup.includes('data-view="' + reader + '"'),
-    "Missing full case " + project.id,
-  );
+  const { study, chapters } = checkFigures(project.id);
   assert(
     markup.split('href="#' + reader + '"').length >= 3,
     "Both the index and summary should link to " + reader,
   );
-  const study = markup
-    .split('data-view="' + reader + '"')[1]
-    .split("</article>")[0];
   const summary = markup
     .split('data-view="' + project.id + '"')[1]
     .split("</article>")[0];
@@ -142,21 +171,10 @@ for (const project of projects) {
     ![summary, study].some((page) => page.includes('class="g-print"')),
     "Overprinted case " + project.id,
   );
-  const chapters = (study.match(/data-chapter="/g) ?? []).length;
-  const plates = [...study.matchAll(/src="(\/gaze\/figures\/[^"]+)"/g)].map(
-    ([, file]) => file,
-  );
   if (project.id === "spellbook") {
     assert.equal((study.match(/class="g-closeup"/g) ?? []).length, chapters);
     assert(markup.includes("data-frame="));
   }
-  assert(chapters >= 5, reader + " is missing chapters");
-  assert.equal(
-    plates.length,
-    chapters,
-    reader + " needs a figure for each chapter",
-  );
-  assert.equal(new Set(plates).size, chapters, reader + " repeats a figure");
 }
 for (const [i, photo] of photos.entries()) {
   assert(markup.includes('src="' + photo.src + '"'));

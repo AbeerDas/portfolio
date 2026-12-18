@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title description">
+  <title id="title">Stop the twin before it’s made</title>
+  <desc id="description">A new company on acme.io passes the creation checks. It reuses the existing Acme when the checks prove a twin, such as the same website in another spelling, a former website, a site that forwards to a saved company or a person who already works there. Otherwise it is created. Beside it, a sketch of an analytics dashboard tracks how fast merges run, where they stop and how often reviewers uphold the agent.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path fill="#263731" d="M0 0 10 5 0 10 2 5Z"/></marker>
+    <style>
+      text { fill:#202724; font:22px Arial, Helvetica, sans-serif }
+      .label { fill:#3a4a7d; font:19px 'Courier New', monospace }
+      .tag { fill:#52635f; font:16px 'Courier New', monospace }
+      .heading { font:44px Georgia, 'Times New Roman', serif }
+      .strong { font-weight:700; font-size:23px }
+      .item { font-size:20px }
+      .tile { font-weight:700; font-size:18px }
+      .flow { fill:none; stroke:#263731; stroke-width:2.2; marker-end:url(#tip) }
+    </style>
+  </defs>
+  <rect width="900" height="600" fill="#f2f3f8"/>
+  <text class="label" x="38" y="45">THEORY VENTURES</text>
+  <text class="label" x="862" y="45" text-anchor="end">06 / KEEPING UP</text>
+  <path d="M38 62H862" stroke="#3a4a7d" stroke-width="1.2"/>
+  <text class="heading" x="38" y="117">Stop the twin before it’s made</text>
+
+  <rect x="38" y="160" width="260" height="68" fill="#fff" stroke="#3a4a7d" stroke-width="1.4"/>
+  <text class="strong" x="58" y="190">New company</text>
+  <text x="58" y="216" style="fill:#3a4a7d;font:19px 'Courier New', monospace">acme.io</text>
+  <path class="flow" d="M168 228V256"/>
+
+  <rect x="38" y="258" width="420" height="172" fill="#e3e6ef"/>
+  <text class="strong" x="58" y="292">Creation checks</text>
+  <g fill="#3a4a7d">
+    <circle cx="64" cy="321" r="4"/><circle cx="64" cy="349" r="4"/><circle cx="64" cy="377" r="4"/><circle cx="64" cy="405" r="4"/>
+  </g>
+  <text class="item" x="80" y="328">Same site, another spelling</text>
+  <text class="item" x="80" y="356">A website it used to have</text>
+  <text class="item" x="80" y="384">Forwards to a saved company</text>
+  <text class="item" x="80" y="412">A person already works there</text>
+
+  <path class="flow" d="M138 430V468"/>
+  <path class="flow" d="M358 430V468"/>
+  <rect x="38" y="470" width="200" height="72" fill="#cbe8dc"/>
+  <rect x="258" y="470" width="200" height="72" fill="#fff" stroke="#b1b8b1" stroke-width="1.4"/>
+  <g text-anchor="middle">
+    <text style="font-weight:700;font-size:22px" x="138" y="502">Reuse Acme</text>
+    <text class="item" x="138" y="528">Twin proven</text>
+    <text style="font-weight:700;font-size:22px" x="358" y="502">Create it</text>
+    <text class="item" x="358" y="528">Nothing proven</text>
+  </g>
+
+  <rect x="500" y="160" width="362" height="382" fill="#fff" stroke="#202724" stroke-width="1.4"/>
+  <text class="tag" x="520" y="190">ANALYTICS DASHBOARD</text>
+  <rect x="520" y="206" width="322" height="100" fill="#eceef5"/>
+  <text class="tile" x="536" y="232">How fast merges run</text>
+  <path d="M536 286 568 278 600 282 632 268 664 272 696 258 728 262 760 250 792 254 826 244" fill="none" stroke="#3a4a7d" stroke-width="2.4"/>
+  <rect x="520" y="316" width="322" height="100" fill="#eceef5"/>
+  <text class="tile" x="536" y="342">Where merges stop</text>
+  <g fill="#a3361f">
+    <rect x="536" y="380" width="22" height="20"/><rect x="566" y="364" width="22" height="36"/><rect x="596" y="388" width="22" height="12"/><rect x="626" y="372" width="22" height="28"/><rect x="656" y="392" width="22" height="8"/><rect x="686" y="384" width="22" height="16"/>
+  </g>
+  <rect x="520" y="426" width="322" height="100" fill="#eceef5"/>
+  <text class="tile" x="536" y="452">Agent merges upheld</text>
+  <rect x="536" y="476" width="290" height="22" fill="#fff" stroke="#b1b8b1" stroke-width="1.2"/>
+  <rect x="536" y="476" width="262" height="22" fill="#1e675b"/>
+</svg>

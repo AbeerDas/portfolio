@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- These plates also ship in a self-contained HTML edition. */
 import type { CSSProperties } from "react";
-import type { Project } from "./content";
+import type { Subject } from "./content";
 import { Arrow } from "./Sketch";
 
 // The first print is also the cover. Each subsequent print belongs to the
@@ -50,6 +50,23 @@ const art = {
       ["overview.webp", "Onboarding and campus search"],
     ],
   },
+  theory: {
+    prints: [
+      ["duplicates.svg", "A pipeline with a long-horizon agent in the middle"],
+      [
+        "three-places.svg",
+        "One company’s twins in the database, CRM and notes",
+      ],
+      ["run.svg", "One run of the agent, from the records to an answer"],
+      ["franklin.svg", "The evidence that makes the agent confident"],
+      [
+        "kinds.svg",
+        "Which kinds of duplicate go to rules and which to the agent",
+      ],
+      ["merge.svg", "Every check runs before the CRM merge"],
+      ["creation.svg", "Creation checks beside an analytics dashboard"],
+    ],
+  },
 } as const;
 
 export function Print({ first, second }: { first: string; second: string }) {
@@ -80,6 +97,13 @@ const decisions: Record<string, [number, number, number, number]> = {
   "retrieval.svg": [338, 335, 216, 87],
   "latency.svg": [633, 297, 219, 48],
   "notes-flow.svg": [527, 435, 295, 48],
+  "duplicates.svg": [250, 236, 310, 196],
+  "three-places.svg": [232, 297, 630, 96],
+  "run.svg": [98, 484, 392, 52],
+  "franklin.svg": [432, 168, 226, 140],
+  "kinds.svg": [456, 145, 270, 28],
+  "merge.svg": [358, 160, 190, 170],
+  "creation.svg": [38, 470, 200, 72],
 };
 
 // Coordinates in the original screenshot. Narrow figures focus on one control.
@@ -143,7 +167,7 @@ export function Artwork({
   id,
   cover = false,
 }: {
-  id: Project["id"];
+  id: Subject["id"];
   cover?: boolean;
 }) {
   const { prints } = art[id];
