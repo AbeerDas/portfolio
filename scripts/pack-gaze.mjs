@@ -39,6 +39,7 @@ const {
   jobs,
   earlyRoles,
   featuredRoles,
+  links,
   bio,
 } = require("../build/gaze-render/src/gaze/content.js");
 const types = {
@@ -59,6 +60,44 @@ function embed(path) {
   );
 }
 const markup = renderToStaticMarkup(createElement(Portfolio));
+assert(markup.includes('href="#technical-writings"'));
+assert(!markup.includes('href="#projects"'));
+assert(markup.includes('href="#photos">Travels</a>'));
+const [email, mailto] = links[0];
+assert.equal(mailto, "mailto:" + email);
+for (const section of ["quick-contact", "contact"]) {
+  const contact = markup.split('id="' + section + '"')[1]?.split("</div>")[0];
+  assert(contact?.includes('href="' + mailto + '"'));
+  assert(contact?.includes(">" + email + "<"));
+}
+const replay = markup
+  .split('data-view="sibyl-demo"')[1]
+  ?.split("</article>")[0];
+assert(replay && markup.includes('href="#sibyl-demo"'));
+for (const control of [
+  'data-replay-step="-1"',
+  "data-play=",
+  'data-replay-step="1"',
+  "data-position=",
+]) {
+  assert(replay.includes(control), "Missing playback control " + control);
+}
+const claims = replay.match(/data-claim="/g) ?? [];
+const runs = replay.split('data-run="').slice(1);
+assert.equal(runs.length, claims.length);
+assert(runs.length > 1);
+for (const run of runs) {
+  const participants = [...run.matchAll(/data-agents="([^"]+)"/g)].map(
+    ([, names]) => names,
+  );
+  assert.equal(participants.at(-1), "Judy", "Each claim must reach the judge");
+  for (const agent of participants.flatMap((pair) => pair.split(" "))) {
+    assert(
+      replay.includes('data-agent="' + agent + '"'),
+      "Missing agent " + agent,
+    );
+  }
+}
 for (const item of [...projects, ...jobs]) {
   assert(markup.includes('href="#' + item.id + '"'));
 }
@@ -79,6 +118,11 @@ assert.equal(
   featuredRoles.length + 1,
 );
 for (const project of projects) {
+  assert(
+    markup.includes(
+      renderToStaticMarkup(createElement("em", null, project.headline)),
+    ),
+  );
   const reader = "read-" + project.id;
   assert(
     markup.includes('data-view="' + reader + '"'),
@@ -91,10 +135,21 @@ for (const project of projects) {
   const study = markup
     .split('data-view="' + reader + '"')[1]
     .split("</article>")[0];
+  const summary = markup
+    .split('data-view="' + project.id + '"')[1]
+    .split("</article>")[0];
+  assert(
+    ![summary, study].some((page) => page.includes('class="g-print"')),
+    "Overprinted case " + project.id,
+  );
   const chapters = (study.match(/data-chapter="/g) ?? []).length;
   const plates = [...study.matchAll(/src="(\/gaze\/figures\/[^"]+)"/g)].map(
     ([, file]) => file,
   );
+  if (project.id === "spellbook") {
+    assert.equal((study.match(/class="g-closeup"/g) ?? []).length, chapters);
+    assert(markup.includes("data-frame="));
+  }
   assert(chapters >= 5, reader + " is missing chapters");
   assert.equal(
     plates.length,
@@ -155,7 +210,7 @@ writeFileSync(join(out, "gaze.html"), snapshot);
 console.log(
   "Gaze · " +
     projects.length +
-    " projects · " +
+    " technical writings · " +
     jobs.length +
     " roles · " +
     photos.length +

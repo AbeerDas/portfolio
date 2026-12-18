@@ -1,12 +1,14 @@
 import { createMotion } from "./motion";
 import { createViewer } from "./viewer";
 import { createReader } from "./reader";
+import { createReplay } from "./replay";
 import { createWheelStep } from "./wheel";
 
 export const helpers = {
   createMotion,
   createViewer,
   createReader,
+  createReplay,
   createWheelStep,
 };
 export function activateGaze(root: HTMLElement) {
@@ -196,7 +198,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
   }
   function viewFor(id: string) {
     if (id === "uoft" || id === "questrade") return "early-roles";
-    return id === "projects" || id === "experience" ? "work" : id;
+    return id === "technical-writings" || id === "experience" ? "work" : id;
   }
   function chapter(id: string) {
     return views.get(viewFor(id))?.dataset.group ?? id;
@@ -205,8 +207,8 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     if (current === "home") return direction > 0 ? sequence[0]! : "home";
     if (current === "contact")
       return direction > 0 ? "home" : sequence[sequence.length - 1]!;
-    if (current === "archive") return "projects";
-    if (current === "experience" || current === "projects") {
+    if (current === "archive") return "technical-writings";
+    if (current === "experience" || current === "technical-writings") {
       return direction > 0
         ? sequence.find((id) => chapter(id) === current)!
         : "home";
@@ -219,16 +221,8 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
   function label(id: string) {
     return (
       views.get(id)?.dataset.sequence ??
-      (
-        {
-          home: "Home",
-          photos: "My Life",
-          projects: "Projects",
-          experience: "Experience",
-          contact: "Contact",
-        } as Record<string, string>
-      )[id] ??
-      id
+      sections.find((section) => section.dataset.jump === id)?.textContent ??
+      (id === "home" ? "Home" : id)
     );
   }
   function link(el: HTMLAnchorElement, id: string, text = label(id)) {
@@ -239,10 +233,12 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
   const summary = select<HTMLAnchorElement>("[data-summary]");
   const motion = features.createMotion(reduce);
   const reader = features.createReader(root, signal, motion.turn);
+  const replay = features.createReplay(root, signal, reduce);
   const viewer = features.createViewer(root, signal, motion.turn);
   reduce.addEventListener?.("change", motion.clear, { signal });
 
   function returnView() {
+    if (current === "sibyl-demo") return "sibyl";
     const parent = views.get(viewFor(current))?.dataset.parent;
     if (parent) return parent;
     const section = chapter(current);
@@ -255,9 +251,16 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       if (a.dataset.jump === section) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
+    if (current === "sibyl-demo") {
+      link(back, "sibyl");
+      next.hidden = false;
+      link(next, "read-sibyl", "Read full case");
+      select(".g-transport").hidden = true;
+      return;
+    }
     if (root.dataset.mode === "reader") {
       next.hidden = false;
-      link(back, "projects", "All projects");
+      link(back, "technical-writings");
       select(".g-transport").hidden = false;
       const parent = returnView();
       link(summary, parent, "Summary");
@@ -275,8 +278,8 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       next,
       dest,
       onIndex
-        ? current === "projects"
-          ? "Project summaries"
+        ? current === "technical-writings"
+          ? "Start reading"
           : "Explore roles"
         : label(dest),
     );
@@ -297,7 +300,11 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     if (!mast.hidden) nav();
     preparePrints(id);
     if (chapter(id) === "photos") preparePrints(neighbor(-1));
-    if (id === "home" || id === "projects" || sequence.includes(viewFor(id)))
+    if (
+      id === "home" ||
+      id === "technical-writings" ||
+      sequence.includes(viewFor(id))
+    )
       preparePrints(neighbor(1));
     syncGaze();
   }
@@ -327,11 +334,15 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       return;
     }
     if (dialog.open) dialog.close();
-    let id = request === "work" || request === "cases" ? "projects" : request;
+    // Keep existing bookmarks and inbound links working.
+    let id = ["projects", "work", "cases"].includes(request)
+      ? "technical-writings"
+      : request;
     if (!views.has(viewFor(id))) id = "home";
     const last = views.get(viewFor(current))!;
     const view = views.get(viewFor(id))!;
     if (mode !== "url") address(id, mode === "replace");
+    else if (id === "technical-writings" && id !== request) address(id, true);
     motion.change(
       last,
       view,
@@ -345,6 +356,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
             : "stage";
         publish(id);
         reader.open(view.dataset.parent ? view : undefined);
+        replay.open(id === "sibyl-demo");
         if (focus) motion.heading(view, id)?.focus({ preventScroll: true });
       },
       focus,
@@ -355,6 +367,10 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
     if (dialog.open) {
       if (viewer.isFigure()) viewer.step(direction);
       else showImage(photoIndex + direction);
+      return;
+    }
+    if (current === "sibyl-demo") {
+      replay.step(direction);
       return;
     }
     if (root.dataset.mode === "reader") {
@@ -381,7 +397,7 @@ export function mountGaze(root: HTMLElement, features: typeof helpers) {
       const anchor = e.target.closest<HTMLAnchorElement>('a[href^="#"]');
       if (anchor) {
         e.preventDefault();
-        if (anchor === next) {
+        if (anchor === next && current !== "sibyl-demo") {
           step(1);
           return;
         }

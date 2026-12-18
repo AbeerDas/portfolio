@@ -158,12 +158,12 @@ const Spellbook = () => {
                 full product ownership
               </span>
               , I shipped features end-to-end from design through release. I worked across the
-              stack on AI-powered legal workflows, and the projects I touched were small in
-              surface area but pretty deep in impact!
+              stack on AI-powered legal workflows, from the chat interface to the tools
+              lawyers use to review contracts.
             </p>
             <p>
               The team was small and senior, so over the course of the coop I was treated less
-              like an intern and more like a full-time engineer. I shipped projects
+              like an intern and more like a full-time engineer. I shipped features
               independently and got real ownership over product surfaces used by thousands of
               legal professionals.
             </p>
@@ -454,7 +454,7 @@ type NextStep =
             <p>
               A company profile document model covering name, description, address, industry,
               size, revenue, customer type, regulatory context, and legal focus areas. Profiles
-              auto-attach to new projects via a pre-save hook, so users never have to wire
+              auto-attach to new matters via a pre-save hook, so users never have to wire
               context manually. A full CRUD surface, an AI-powered autofill that uses
               structured tool-calling to bootstrap profiles from minimal input, and an agent
               tool that can request a profile switch mid-conversation when the model thinks the
@@ -596,9 +596,9 @@ type NextStep =
               run completion, and three-format export. It became one of our most-demoed
               surfaces. Compare Documents got a four-column PDF export and significance-based
               filtering implemented at the prompt level, so the model just doesn&apos;t generate
-              low-signal output. Advanced search across project names and message content,
-              taskbar status indicators with collapsible per-file progress, and project
-              auto-naming all chipped away at friction in the core chat-and-review loop.
+              low-signal output. Advanced search across matter names and message content,
+              taskbar status indicators with collapsible per-file progress, and automatic
+              naming for new matters all chipped away at friction in the core chat-and-review loop.
             </p>
           </div>
 

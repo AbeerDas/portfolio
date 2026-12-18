@@ -125,14 +125,6 @@ export function createMotion(reduce: MediaQueryList) {
   }
   function turn(el: HTMLElement, dir: number) {
     if (reduce.matches) return;
-    if (el.classList.contains("g-manuscript")) {
-      // Leave the body copy sharp from frame one, even on continuation pages.
-      const title = el.querySelector(
-        "[data-spread]:not([hidden]) > header:not([hidden]) :is(h2,h3)",
-      );
-      if (title) stamp(title);
-      return;
-    }
     cut(el, strips(dir < 0 ? -1 : 1).slice(1), 36);
   }
   function change(
@@ -166,7 +158,9 @@ export function createMotion(reduce: MediaQueryList) {
       photos(to, true);
       return;
     }
-    for (const title of to.querySelectorAll("h1,h2")) stamp(title);
+    if (!to.matches(".g-case, .g-study, .g-investigation")) {
+      for (const title of to.querySelectorAll("h1,h2")) stamp(title);
+    }
     if (id === "home") {
       cut(to.querySelector(".g-plate")!, strips(1).slice(1), 48);
       return;

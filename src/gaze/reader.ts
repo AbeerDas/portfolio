@@ -33,8 +33,11 @@ export function createReader(
       { signal },
     );
   }
-  function page(at: number, action: "turn" | "layout" | "chapter" = "turn") {
-    const animate = action !== "layout";
+  function page(
+    at: number,
+    action: "turn" | "open" | "layout" | "chapter" = "turn",
+  ) {
+    const animate = action === "turn" || action === "chapter";
     const entry = leaves[at];
     if (!reader || !entry) return;
     const dir = Math.sign(at - index);
@@ -59,7 +62,12 @@ export function createReader(
       else el.removeAttribute("aria-current");
     });
     const art = reader.querySelector<HTMLElement>("[data-art]")!;
-    if (action !== "turn" || movedChapter) {
+    // Reflowing the text on resize should preserve a manually selected figure.
+    if (
+      action === "open" ||
+      action === "chapter" ||
+      (action === "turn" && movedChapter)
+    ) {
       showFigure(art, entry.chapter, animate ? dir : 0);
     }
     previous.disabled = index === 0;
@@ -77,7 +85,6 @@ export function createReader(
           : toc[following.chapter]!.lastElementChild!.textContent;
       next.href = "#" + reader.dataset.view;
     }
-    if (animate) turn(reader.querySelector<HTMLElement>(".g-manuscript")!, dir);
   }
   function paginate() {
     if (!reader) return;
@@ -134,7 +141,7 @@ export function createReader(
         0,
         leaves.findIndex((leaf) => saved && leaf.blocks.includes(saved)),
       ),
-      "layout",
+      saved ? "layout" : "open",
     );
   }
   let pending = 0;

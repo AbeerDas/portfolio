@@ -16,6 +16,7 @@ import { photos, sets } from "./photos";
 import { Arrow, Eye, Mark, Skyline } from "./Sketch";
 import { Artwork, Print } from "./Artwork";
 import { Study } from "./Study";
+import { Investigation, InvestigationLink } from "./Investigation";
 
 function External({ name, href }: { name: string; href: string }) {
   return (
@@ -40,9 +41,9 @@ function Contacts() {
 }
 
 const nav = [
-  ["projects", "Projects"],
+  ["technical-writings", "Technical Writings"],
   ["experience", "Experience"],
-  ["photos", "My Life"],
+  ["photos", "Travels"],
   ["contact", "Contact"],
 ] as const;
 function Cover() {
@@ -70,10 +71,10 @@ function Cover() {
                   aria-expanded="false"
                   aria-controls={"quick-" + key}
                 >
-                  {key === "projects" ? "Technical Writings" : label}
+                  {label}
                 </a>
                 <div className="g-quick" id={"quick-" + key} hidden>
-                  {key === "projects" &&
+                  {key === "technical-writings" &&
                     projects.map((p) => (
                       <a href={"#" + p.id} key={p.id}>
                         <span>{p.name}</span>
@@ -134,7 +135,7 @@ function Masthead() {
         <span>Abeer Das</span>
         <span aria-hidden="true">AD</span>
       </a>
-      <a data-summary className="g-return" href="#projects">
+      <a data-summary className="g-return" href="#technical-writings">
         <Arrow />
         <span>Summary</span>
       </a>
@@ -169,8 +170,8 @@ function OtherProjects() {
 function Work() {
   return (
     <section className="g-index" data-view="work" aria-label="Work" hidden>
-      <div id="projects">
-        <h2 tabIndex={-1}>Projects</h2>
+      <div id="technical-writings">
+        <h2 tabIndex={-1}>Technical Writings</h2>
         <ol className="g-features">
           {projects.map((p) => (
             <li key={p.id}>
@@ -189,6 +190,7 @@ function Work() {
                     </>
                   )}
                 </span>
+                <em>{p.headline}</em>
               </a>
               <a
                 href={"#read-" + p.id}
@@ -202,7 +204,7 @@ function Work() {
           ))}
           <li>
             <a className="g-more" href="#archive">
-              <span>Other projects [{archive.length}]</span>
+              <span>More Technical Writings [{archive.length}]</span>
               <Arrow />
             </a>
           </li>
@@ -231,7 +233,7 @@ function Case({ project: p }: { project: Project }) {
     <article
       className="g-case"
       data-view={p.id}
-      data-group="projects"
+      data-group="technical-writings"
       data-sequence={p.name}
       hidden
     >
@@ -256,6 +258,7 @@ function Case({ project: p }: { project: Project }) {
             </span>
             <Arrow />
           </a>
+          {p.id === "sibyl" && <InvestigationLink />}
           {p.links
             .filter(([name]) => name !== "Competition")
             .map(([name, href]) => (
@@ -390,13 +393,10 @@ function Contact() {
     >
       <div className="g-lead">
         <h2 tabIndex={-1}>
-          <span className="g-overprint" data-ink="Abeer Das">
-            Abeer Das
-          </span>
+          <a className="g-email" href={links[0][1]}>
+            {links[0][0]}
+          </a>
         </h2>
-        <a className="g-email" href={links[0][1]}>
-          ak5das@uwaterloo.ca
-        </a>
         <div className="g-links">
           {links.slice(1).map(([name, href]) => (
             <External key={name} name={name} href={href} />
@@ -427,7 +427,7 @@ function Controls() {
         </button>
       </div>
       <a className="g-next" href="#sibyl" data-next>
-        <span>Selected work</span>
+        <span>Technical Writings</span>
         <Arrow />
       </a>
     </footer>
@@ -444,15 +444,16 @@ export default function Portfolio() {
         <article
           className="g-archive-page"
           data-view="archive"
-          data-group="projects"
+          data-group="technical-writings"
           hidden
         >
-          <h2 tabIndex={-1}>Other projects</h2>
+          <h2 tabIndex={-1}>More Technical Writings</h2>
           <OtherProjects />
         </article>
         {projects.map((p) => (
           <Case key={p.id} project={p} />
         ))}
+        <Investigation />
         <Roles />
 
         <Photographs />
@@ -465,7 +466,9 @@ export default function Portfolio() {
       <dialog aria-label="Photograph" className="g-dialog">
         <figure className="g-lightbox">
           <div className="g-zoom-area">
-            <img alt="" draggable={false} />
+            <span>
+              <img alt="" draggable={false} />
+            </span>
           </div>
           <figcaption>
             <button
@@ -483,6 +486,9 @@ export default function Portfolio() {
         </figure>
         <button type="button" data-zoom aria-pressed="false">
           Zoom in
+        </button>
+        <button type="button" data-frame hidden>
+          Full image
         </button>
         <button type="button" data-close>
           Close

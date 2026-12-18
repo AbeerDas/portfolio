@@ -7,7 +7,9 @@ export function createViewer(
 ) {
   const dialog = root.querySelector<HTMLDialogElement>("dialog")!;
   const area = dialog.querySelector<HTMLElement>(".g-zoom-area")!;
-  const image = area.querySelector("img")!;
+  const frame = area.querySelector("span")!;
+  const image = frame.querySelector("img")!;
+  const framing = dialog.querySelector<HTMLButtonElement>("[data-frame]")!;
   const caption = dialog.querySelector("figcaption span")!;
   const zoom = dialog.querySelector<HTMLButtonElement>("[data-zoom]")!;
   const close = dialog.querySelector<HTMLButtonElement>("[data-close]")!;
@@ -19,7 +21,9 @@ export function createViewer(
   let drag: { px: number; py: number; x: number; y: number } | undefined;
   function paint() {
     const box = area.getBoundingClientRect();
-    const ratio = image.naturalWidth / Math.max(1, image.naturalHeight);
+    const ratio = area.classList.contains("g-closeup")
+      ? frame.offsetWidth / Math.max(1, frame.offsetHeight)
+      : image.naturalWidth / Math.max(1, image.naturalHeight);
     const maxX = Math.max(
       0,
       (Math.min(box.width, box.height * ratio) * scale - box.width) / 2,
@@ -30,7 +34,7 @@ export function createViewer(
     );
     x = Math.max(-maxX, Math.min(maxX, x));
     y = Math.max(-maxY, Math.min(maxY, y));
-    image.style.transform =
+    frame.style.transform =
       "translate(" + x + "px," + y + "px) scale(" + scale + ")";
     zoom.textContent =
       scale === 1 ? "Zoom in" : scale === 2 ? "Zoom to 4×" : "Reset zoom";
@@ -44,6 +48,21 @@ export function createViewer(
     scale = factor;
     paint();
   }
+  // Share the figure’s framing with the viewer so opening a detail never
+  // shrinks it back to a tiny control in a full application screenshot.
+  function fit(detail: boolean) {
+    area.classList.toggle("g-closeup", detail);
+    framing.textContent = detail ? "Full image" : "Show detail";
+    scale = 1;
+    x = y = 0;
+    drag = undefined;
+    paint();
+  }
+  framing.addEventListener(
+    "click",
+    () => fit(!area.classList.contains("g-closeup")),
+    { signal },
+  );
   function show(at: number) {
     const direction = dialog.open && at < index ? -1 : 1;
     index = (at + files.length) % files.length;
@@ -57,11 +76,11 @@ export function createViewer(
       dialog.showModal();
       close.focus({ preventScroll: true });
     }
-    scale = 1;
-    x = y = 0;
-    drag = undefined;
-    paint();
-    turn(image, direction);
+    const crop = original.closest<HTMLElement>(".g-closeup");
+    framing.hidden = !crop;
+    area.style.cssText = crop?.style.cssText ?? "";
+    fit(!!crop);
+    turn(frame, direction);
   }
   zoom.addEventListener("click", () => magnify(), { signal });
   area.addEventListener(

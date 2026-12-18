@@ -36,6 +36,7 @@ body:has(#gaze) {
   --sans: GazeSans, "Helvetica Neue", Arial, sans-serif;
   --edge: clamp(24px, 6.8vw, 164px);
   --bar: clamp(54px, 9dvh, 100px);
+  --mast-height: min(var(--bar), clamp(46px, 6.6dvh, 68px));
   --small: clamp(12px, 0.92vw, 16px);
   --nav: clamp(16px, 1.23vw, 23px);
   --read: clamp(16px, 1.2vw, 21px);
@@ -124,7 +125,7 @@ body:has(#gaze) {
 }
 #gaze [data-view] {
   position: absolute;
-  inset: var(--bar) 0;
+  inset: var(--mast-height) 0 var(--bar);
   min-height: 0;
 }
 #gaze :is(.g-cover, .g-photos) {
@@ -139,11 +140,12 @@ body:has(#gaze) {
     .g-mast [aria-current],
     .g-quick a:hover > span,
     .g-links a:hover span,
-    .g-feature:hover,
+    .g-feature:hover > span,
     .g-study-link:hover span,
     .g-position:hover span:first-of-type,
     .g-pair h2 a:hover span,
     .g-dialog [data-zoom]:hover,
+    .g-dialog [data-frame]:hover,
     .g-plate-open:hover .g-plate-caption > span:nth-of-type(2),
     .g-toc button[aria-current],
     .g-toc button:hover,
@@ -175,13 +177,13 @@ body:has(#gaze) {
   gap: 0.22em;
   min-height: 42px;
 }
-.g-links .g-read {
+.g-links :is(.g-read, .g-try) {
   font-weight: 700;
 }
-.g-read .g-arrow {
+:is(.g-read, .g-try) .g-arrow {
   stroke-width: 2.1;
 }
-.g-read span {
+:is(.g-read, .g-try) span {
   background: linear-gradient(
     transparent 63%,
     #f9de86 63%,
@@ -190,7 +192,7 @@ body:has(#gaze) {
   );
   padding-inline: 0.08em;
 }
-.g-read:hover span {
+:is(.g-read, .g-try):is(:hover, :focus-visible) span {
   background: #f9de86;
 }
 .g-links svg {
@@ -490,6 +492,24 @@ body:has(#gaze) {
   justify-content: space-between;
   gap: 13px;
 }
+.g-primary [data-nav="contact"] {
+  position: relative;
+}
+#quick-contact {
+  width: max-content;
+  left: auto;
+  right: 0;
+  padding-top: 0;
+}
+#quick-contact .g-links {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+#quick-contact a {
+  min-height: clamp(32px, 4.6dvh, 42px);
+  justify-content: flex-end;
+}
 .g-quick-prints {
   position: relative;
   width: 100%;
@@ -543,29 +563,17 @@ body:has(#gaze) {
 }
 .g-mast {
   top: 0;
+  height: var(--mast-height);
 }
 .g-mast .g-name {
-  font: 400 clamp(32px, 3vw, 66px) / 1 var(--serif);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font: 400 clamp(22px, 2.05vw, 42px) / 1 var(--serif);
   letter-spacing: -0.025em;
 }
-.g-overprint {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-}
-.g-overprint::before,
-.g-overprint::after {
-  position: absolute;
-  content: attr(data-ink) / "";
-  inset: 0;
-  pointer-events: none;
-  user-select: none;
-  clip-path: polygon(0 51%, 58% 51%, 58% 62%, 100% 62%, 100% 94%, 0 94%);
-  transform: translate(0.045em, 0.125em);
-}
-.g-overprint::after {
-  clip-path: inset(12% 0 48% 61%);
-  transform: translate(-0.075em, -0.09em);
+#gaze[data-current="contact"] .g-name {
+  visibility: hidden;
 }
 .g-name span + span {
   display: none;
@@ -578,6 +586,7 @@ body:has(#gaze) {
   letter-spacing: -0.025em;
 }
 .g-mast nav a {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -1108,9 +1117,11 @@ body:has(#gaze) {
 .g-contact {
   column-gap: 5%;
 }
-.g-contact .g-email {
-  font-size: clamp(21px, 2vw, 42px);
-  letter-spacing: -0.03em;
+.g-contact .g-lead h2 {
+  margin: 0 0 0.14em;
+  font-size: clamp(30px, 4.35vw, 98px);
+  white-space: nowrap;
+  letter-spacing: -0.023em;
 }
 .g-cities {
   position: relative;
@@ -1122,6 +1133,43 @@ body:has(#gaze) {
 .g-sky {
   width: 97%;
   height: auto;
+}
+/* Small negative exposures. The unmarked originals open in the viewer. */
+.g-cities,
+.g-insignia,
+.g-pair-mark {
+  isolation: isolate;
+  background: var(--paper);
+}
+.g-cities::after,
+.g-insignia:hover::after,
+.g-pair-mark:hover::after,
+.g-snap:is([data-print="3"], [data-print="8"])::after {
+  content: "";
+  position: absolute;
+  inset: 10% 26% 65% 48%;
+  pointer-events: none;
+  background: white;
+  mix-blend-mode: difference;
+}
+[data-view="spellbook-role"] .g-insignia::after {
+  inset: 40% 62% 41% 7%;
+}
+[data-view="blueprint"] .g-insignia::after {
+  inset: 18% 14% 60% 64%;
+}
+[data-view="borderpass"] .g-insignia::after,
+#questrade .g-pair-mark::after {
+  inset: 35% 18% 43% 58%;
+}
+.g-cities::after {
+  inset: 4% 12% 30% 72%;
+}
+.g-snap[data-print="3"]::after {
+  inset: 16% 20% 63% 51%;
+}
+.g-snap[data-print="8"]::after {
+  inset: 19% 11% 64% 61%;
 }
 /* Compact desktop */
 @media (max-width: 1180px) {
@@ -1151,7 +1199,7 @@ body:has(#gaze) {
     --bar: 53px;
   }
   .g-mast .g-name {
-    font-size: 31px;
+    font-size: 24px;
   }
   .g-intro {
     top: 46%;
@@ -1219,7 +1267,7 @@ body:has(#gaze) {
     width: 29vw;
   }
   .g-contact .g-lead h2 {
-    font-size: 9vw;
+    font-size: 4.7vw;
   }
   .g-insignia .g-print {
     font-size: 10px;
@@ -1287,12 +1335,12 @@ body:has(#gaze) {
     left: 7.5%;
   }
   .g-mast .g-name {
-    font-size: clamp(25px, 6.9vw, 36px);
+    font-size: clamp(21px, 5.4vw, 26px);
     white-space: nowrap;
   }
   .g-mast nav {
-    font-size: clamp(13px, 3.5vw, 16px);
-    gap: clamp(11px, 3.2vw, 19px);
+    font-size: clamp(12px, 3.22vw, 16px);
+    gap: clamp(8px, 2.6vw, 18px);
   }
 
   .g-controls {
@@ -1344,7 +1392,7 @@ body:has(#gaze) {
     bottom: -12%;
   }
   .g-contact .g-lead h2 {
-    font-size: 18vw;
+    font-size: min(9.5vw, 54px);
   }
   .g-contact .g-cities {
     width: 100%;
@@ -1558,7 +1606,7 @@ body:has(#gaze) {
     font-size: 6px;
   }
 }
-@media (max-width: 379px) {
+@media (max-width: 485px) {
   .g-mast .g-name span:first-child,
   .g-mast .g-return span {
     display: none;
@@ -1572,13 +1620,13 @@ body:has(#gaze) {
   }
   .g-mast .g-return,
   .g-mast .g-name {
-    min-width: 40px;
+    min-width: 32px;
   }
 }
 @media (max-width: 365px) {
   .g-mast nav {
-    gap: 10px;
-    font-size: 12.5px;
+    gap: 2vw;
+    font-size: clamp(11px, 3.35vw, 12px);
   }
   .g-controls {
     font-size: 13px;
@@ -1641,7 +1689,7 @@ body:has(#gaze) {
 }
 .g-index h2,
 .g-archive-page h2 {
-  font: 400 clamp(55px, min(6.95vw, 13dvh), 166px) / 1 var(--serif);
+  font: 400 clamp(44px, min(6.1vw, 11dvh), 150px) / 1 var(--serif);
   margin: 0 0 clamp(18px, 3.1dvh, 40px) -0.025em;
   letter-spacing: -0.027em;
 }
@@ -1650,6 +1698,22 @@ body:has(#gaze) {
   min-height: var(--row);
   display: flex;
   align-items: center;
+}
+.g-index .g-feature {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.18em;
+  min-height: calc(1.25 * var(--row));
+}
+.g-feature > span {
+  font-weight: 500;
+}
+.g-feature em {
+  color: #454541;
+  font: 400 0.93em / 1.28 var(--sans);
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
 }
 .g-features li,
 .g-archive-all a {
@@ -1700,8 +1764,8 @@ body:has(#gaze) {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  #gaze[data-current="experience"] #projects,
-  #gaze[data-current="projects"] #experience {
+  #gaze[data-current="experience"] #technical-writings,
+  #gaze[data-current="technical-writings"] #experience {
     display: none;
   }
   .g-index > div,
@@ -1720,7 +1784,7 @@ body:has(#gaze) {
   }
   .g-index h2,
   .g-archive-page h2 {
-    font-size: clamp(55px, min(14.8vw, 13dvh), 100px);
+    font-size: clamp(40px, min(13.2vw, 12dvh), 94px);
   }
 }
 @media (max-width: 535px) {
@@ -1797,31 +1861,14 @@ body:has(#gaze) {
 .g-cover-art:is([data-art="rosetta"], [data-art="uwmaps"]) {
   transform: rotate(-3deg);
 }
-.g-cover-art .g-print {
-  position: absolute;
-  right: -3%;
-  top: -7%;
-  font-size: clamp(12px, 1.18vw, 25px);
-  transform: rotate(-3deg);
+.g-cover-art[data-art="spellbook"] {
+  transform: none;
 }
-.g-cover-art[data-art="sibyl"] .g-print {
-  top: 0;
-  font-size: clamp(8px, min(1.18vw, 2.1dvh), 25px);
-  transform: translateY(-90%) rotate(-3deg);
-}
-.g-case:is([data-view="rosetta"], [data-view="uwmaps"]) .g-print,
 .g-job:is([data-view="theory"], [data-view="blueprint"]) .g-print {
   right: 0;
   top: 25%;
   bottom: auto;
   transform: translate(50%, -50%) rotate(90deg);
-}
-/* Overprint the margin, keeping the diagram's source labels legible. */
-@media (min-width: 801px) {
-  .g-case[data-view="rosetta"] .g-print {
-    right: -1.4em;
-    font-size: clamp(9px, 1.1vw, 21px);
-  }
 }
 .g-plate-open {
   display: grid;
@@ -1837,6 +1884,51 @@ body:has(#gaze) {
   width: 100%;
   height: 100%;
   min-height: 0;
+}
+.g-closeup {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-height: 0;
+}
+.g-closeup > span {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--w) / var(--h);
+  width: min(100cqw, calc(100cqh * var(--w) / var(--h)));
+}
+.g-closeup img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  width: calc(100% * var(--source) / var(--w));
+  left: calc(-100% * var(--x) / var(--w));
+  top: calc(-100% * var(--y) / var(--h));
+}
+@container (max-width: 450px) or (max-height: 300px) {
+  .g-closeup > span {
+    --x: var(--tight-x);
+    --y: var(--tight-y);
+    --w: var(--tight-w);
+    --h: var(--tight-h);
+  }
+}
+.g-engraving {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+}
+.g-engraving svg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.g-plate-open:is(:hover, :focus-visible) .g-engraving svg {
+  display: block;
 }
 .g-plate-caption {
   display: flex;
@@ -1872,12 +1964,22 @@ body:has(#gaze) {
 .g-art-nav button:hover {
   opacity: 0.6;
 }
-.g-dialog [data-zoom] {
+.g-dialog [data-zoom],
+.g-dialog [data-frame] {
   position: absolute;
   top: 0;
   left: var(--edge);
   height: var(--bar);
   font-size: var(--nav);
+}
+.g-dialog [data-frame] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.g-zoom-area:not(.g-closeup) > span {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .g-zoom-area {
   width: 100%;
@@ -2179,15 +2281,6 @@ body:has(#gaze) {
     justify-self: center;
     height: min(27dvh, 54vw);
   }
-  .g-cover-art .g-print {
-    font-size: 10px;
-  }
-  .g-cover-art[data-art="sibyl"] .g-print {
-    top: 40%;
-    right: 0;
-    font-size: 10px;
-    transform: translate(37%, -50%) rotate(90deg);
-  }
   .g-study {
     grid-template-columns: minmax(0, 1fr);
     --art-min: min(24dvh, 56vw);
@@ -2463,7 +2556,7 @@ body:has(#gaze) {
     --nav: 14px;
   }
   .g-mast .g-name {
-    font-size: 24px;
+    font-size: 21px;
   }
   .g-index,
   .g-archive-page {
@@ -2480,6 +2573,14 @@ body:has(#gaze) {
   .g-index li a,
   .g-archive-all a {
     min-height: var(--row);
+  }
+  .g-index .g-feature {
+    line-height: 1.14;
+    gap: 0.06em;
+    padding-block: 0.19em;
+  }
+  .g-feature em {
+    line-height: 1.2;
   }
   .g-archive-all a {
     padding-block: 0;
@@ -2509,7 +2610,7 @@ body:has(#gaze) {
     order: 0;
   }
   .g-contact .g-lead h2 {
-    font-size: 10vw;
+    font-size: 4.55vw;
   }
   .g-abstract,
   .g-job .g-deck,
@@ -2619,5 +2720,343 @@ body:has(#gaze) {
   }
   .g-job h3 {
     margin-block: 0.35em 0.2em;
+  }
+}
+
+/* The simulated investigation is a working version of Sibyl’s routing plate. */
+.g-investigation {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 6%;
+  align-items: center;
+  padding-inline: var(--edge);
+  font: 420 clamp(15px, min(1.25vw, 2.5dvh), 23px) / 1.36 var(--sans);
+}
+.g-prompts h2 {
+  margin: 0.23em 0 0.35em -0.02em;
+  font-size: clamp(54px, min(6.5vw, 12.5dvh), 146px);
+  max-width: 8em;
+  line-height: 0.97;
+}
+.g-prompts ol {
+  margin-top: 1.25em;
+}
+.g-prompts button {
+  display: flex;
+  align-items: center;
+  gap: 0.78em;
+  min-height: clamp(45px, 6.5dvh, 86px);
+  text-align: left;
+}
+.g-prompts button span {
+  font: 440 0.82em/1 var(--sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  padding: 0.32em 0.43em;
+}
+.g-prompts button[aria-pressed="true"] span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.g-prompts button:hover,
+.g-pool button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.g-pool {
+  container-type: inline-size;
+  color: #202724;
+  background: #fff9ed;
+  padding: 1em 1.7em 1.65em;
+}
+.g-pool-header,
+.g-playback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.g-pool-header > span {
+  color: #884921;
+  font: 450 0.9em/1.2 var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.g-playback button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: clamp(38px, 3em, 62px);
+}
+.g-playback button:enabled:hover {
+  color: #884921;
+}
+.g-playback button:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+.g-playback .g-arrow {
+  width: 1.45em;
+  height: 1.45em;
+  stroke-width: 1.65;
+}
+.g-playback button:first-child svg {
+  transform: rotate(180deg);
+}
+.g-playback [data-play] {
+  width: 5.9em;
+  font-weight: 600;
+  gap: 0.46em;
+}
+.g-playback [data-play]::before {
+  content: "";
+  width: 0.68em;
+  height: 0.82em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.is-playing [data-play]::before {
+  clip-path: polygon(
+    0 0,
+    35% 0,
+    35% 100%,
+    65% 100%,
+    65% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+/* The playhead moves once per message. Pause holds it in place. */
+.g-signal {
+  position: relative;
+  overflow: hidden;
+  height: 16px;
+  margin-block: -3px -8px;
+  color: #884921;
+}
+.g-signal::before,
+.g-signal span {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  left: 0;
+  background: currentColor;
+}
+.g-signal::before {
+  content: "";
+  height: 1px;
+  opacity: 0.35;
+}
+.g-signal span {
+  height: 2px;
+  transform: translateX(-100%);
+}
+.g-signal svg {
+  position: absolute;
+  right: -18px;
+  top: -7px;
+  background: #fff9ed;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  fill: none;
+  visibility: hidden;
+}
+.is-playing .g-signal svg {
+  visibility: visible;
+  animation: g-pulse 480ms steps(3) infinite alternate;
+}
+@keyframes g-pulse {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .g-signal svg {
+    animation: none;
+  }
+  .is-playing .g-signal span {
+    transform: translateX(-50%);
+  }
+}
+.g-agent-map {
+  width: min(100%, 93dvh);
+  margin: 1.55em auto;
+  font: 420 18px var(--sans);
+  letter-spacing: -0.01em;
+}
+/* On narrow plates the conversation supplies the detail. Keep names legible. */
+@container (max-width: 455px) {
+  .g-agent-map text {
+    font-size: 26px;
+  }
+  .g-agent-map rect + text {
+    text-anchor: middle;
+    transform: translate(110px, 3px);
+  }
+  .g-agent-map text + text {
+    display: none;
+  }
+}
+.g-agent-map path {
+  stroke: #938d7e;
+  stroke-width: 1.8;
+  fill: none;
+}
+.g-agent-map .is-active path {
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.g-agent-map .is-active :is(rect, circle) {
+  fill: currentColor;
+}
+.g-agent-map .is-active text {
+  fill: white;
+}
+.g-messages {
+  min-height: 6.8em;
+  text-wrap: pretty;
+}
+.g-messages strong {
+  display: block;
+  margin-bottom: 0.32em;
+  font: 400 1.85em/1.07 var(--serif);
+  letter-spacing: -0.016em;
+}
+.g-try {
+  white-space: nowrap;
+}
+.g-links:has(.g-try) {
+  column-gap: clamp(12px, 1.45vw, 34px);
+}
+@media (max-width: 449px), (min-width: 801px) and (max-width: 1000px) {
+  .g-links:has(.g-try) {
+    font-size: 13px;
+    column-gap: 0.85em;
+  }
+  .g-links:has(.g-try) a[target] svg {
+    display: none;
+  }
+}
+@media (max-width: 355px), (max-height: 550px) and (max-width: 730px) {
+  .g-links:has(.g-try) {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: 1.6em;
+  }
+  .g-links:has(.g-try) a[target] svg {
+    display: block;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .g-case[data-view="sibyl"] {
+    grid-template-columns: 1.32fr minmax(0, 1fr);
+  }
+  .g-case[data-view="sibyl"] .g-links {
+    display: flex;
+    column-gap: 9px;
+    font-size: 12px;
+  }
+  .g-case[data-view="sibyl"] a[target] svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) and (min-height: 551px) {
+  .g-features .g-feature {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 900px) and (min-height: 551px),
+  (max-width: 549px) and (orientation: portrait) {
+  .g-investigation {
+    grid-template-columns: minmax(0, 570px);
+    align-content: center;
+    justify-content: center;
+    gap: 3dvh;
+  }
+  .g-prompts h2 {
+    max-width: none;
+    font-size: min(10vw, 7dvh);
+  }
+  .g-prompts ol {
+    margin-top: 0.65em;
+  }
+  .g-prompts button {
+    min-height: clamp(38px, 5.6dvh, 51px);
+  }
+  .g-pool {
+    padding: 0 1.05em 1em;
+  }
+  .g-agent-map {
+    width: min(100%, 48dvh);
+    margin: 0.86em auto;
+  }
+  .g-messages {
+    min-height: 8.3em;
+  }
+  .g-messages strong {
+    font-size: 1.55em;
+  }
+}
+@media (max-width: 900px) and (max-height: 705px) and (min-height: 551px),
+  (max-height: 550px) and (orientation: portrait) {
+  .g-investigation {
+    font-size: 13px;
+    gap: 1.3dvh;
+  }
+  .g-prompts h2 {
+    margin-block: 0.12em;
+  }
+  .g-prompts ol {
+    margin-top: 0.35em;
+  }
+  .g-prompts button {
+    min-height: 32px;
+  }
+  .g-pool {
+    padding-bottom: 0.6em;
+  }
+  .g-agent-map {
+    width: min(100%, 40dvh);
+    margin-block: 0.55em;
+  }
+  .g-messages {
+    min-height: 7.7em;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .g-investigation {
+    font-size: clamp(12px, 1.6vw, 15px);
+    gap: 4%;
+  }
+  .g-prompts h2 {
+    font-size: min(5vw, 10dvh);
+    max-width: none;
+  }
+  .g-prompts button {
+    min-height: clamp(29px, 8.65dvh, 34px);
+  }
+  .g-prompts ol {
+    margin-top: 0.3em;
+  }
+  .g-pool {
+    padding: 0 1em 0.6em;
+  }
+  .g-pool-header button {
+    min-height: 34px;
+  }
+  .g-agent-map {
+    width: min(100%, 79dvh);
+    margin-block: 0.65em;
+  }
+  .g-messages {
+    min-height: 7.5em;
+  }
+  .g-messages strong {
+    font-size: 1.6em;
   }
 }

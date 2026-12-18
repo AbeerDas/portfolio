@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- These plates also ship in a self-contained HTML edition. */
+import type { CSSProperties } from "react";
 import type { Project } from "./content";
 import { Arrow } from "./Sketch";
 
@@ -14,7 +15,6 @@ const art = {
       ["trace.svg", "From a live event to a sentence in the PDF"],
       ["standards.webp", "IFRS S1 and S2 disclosure requirements"],
     ],
-    ink: ["Claim", "Evidence"],
   },
   rosetta: {
     prints: [
@@ -28,22 +28,17 @@ const art = {
       ["latency.svg", "Citation lookup before and after optimization"],
       ["notes-flow.svg", "How a citation survives the PDF export"],
     ],
-    ink: ["Source", "Speech"],
   },
   spellbook: {
     prints: [
-      ["steps.webp", "The saved workflow and its steps"],
-      ["review.webp", "Asking which side the lawyer represents"],
-      [
-        "fields.webp",
-        "The agent uses the lawyer’s answer to review a sublease",
-      ],
+      ["steps.webp", "Setting up the sublease question"],
+      ["review.webp", "Choosing a side in the review"],
+      ["fields.webp", "Reviewing for the sublandlord"],
       ["builder.webp", "Building a workflow in plain English"],
-      ["edit.webp", "Checking the final instructions before saving"],
+      ["edit.webp", "Drafting the client summary"],
       ["profile.webp", "Reviewing a company profile in chat"],
       ["personalization.webp", "Personal writing preferences"],
     ],
-    ink: ["Draft", "Revise"],
   },
   uwmaps: {
     prints: [
@@ -54,7 +49,6 @@ const art = {
       ["wireframes.webp", "Paper sketches and wireframes"],
       ["overview.webp", "Onboarding and campus search"],
     ],
-    ink: ["Floor", "Plan"],
   },
 } as const;
 
@@ -72,6 +66,79 @@ export function Print({ first, second }: { first: string; second: string }) {
   );
 }
 
+// Coordinates are in the diagrams’ native viewBox. The two layers share
+// the same "contain" scaling, even when the reader is very short or rotated.
+const decisions: Record<string, [number, number, number, number]> = {
+  "orchestration.svg": [674, 389, 188, 94],
+  "dispatch.svg": [366, 520, 303, 40],
+  "pool.svg": [426, 362, 290, 37],
+  "verdict.svg": [207, 369, 435, 44],
+  "trace.svg": [349, 397, 207, 55],
+  "pipelines.svg": [484, 387, 350, 36],
+  "stack.svg": [309, 457, 282, 116],
+  "indexing.svg": [99, 304, 174, 55],
+  "retrieval.svg": [338, 335, 216, 87],
+  "latency.svg": [633, 297, 219, 48],
+  "notes-flow.svg": [527, 435, 295, 48],
+};
+
+// Coordinates in the original screenshot. Narrow figures focus on one control.
+type Crop = [x: number, y: number, width: number, height: number];
+const closeups: Record<
+  string,
+  [sourceWidth: number, detail: Crop, narrow: Crop]
+> = {
+  "steps.webp": [760, [22, 547, 728, 609], [27, 837, 422, 277]],
+  "review.webp": [2048, [345, 845, 1010, 314], [352, 861, 474, 185]],
+  "fields.webp": [2048, [402, 448, 907, 389], [402, 448, 479, 389]],
+  "builder.webp": [2048, [661, 197, 782, 440], [667, 206, 762, 238]],
+  "edit.webp": [760, [19, 591, 728, 653], [19, 881, 728, 363]],
+  "profile.webp": [2048, [566, 155, 664, 459], [566, 239, 664, 299]],
+  "personalization.webp": [1370, [22, 295, 1326, 684], [23, 294, 776, 410]],
+};
+
+function Plate({ file, caption }: { file: string; caption: string }) {
+  const image = (
+    <img
+      src={"/gaze/figures/" + file}
+      alt={caption}
+      loading="lazy"
+      draggable={false}
+    />
+  );
+  const crop = closeups[file];
+  if (crop) {
+    const [source, [x, y, w, h], [tx, ty, tw, th]] = crop;
+    const style = {
+      "--source": source,
+      "--x": x,
+      "--y": y,
+      "--w": w,
+      "--h": h,
+      "--tight-x": tx,
+      "--tight-y": ty,
+      "--tight-w": tw,
+      "--tight-h": th,
+    } as CSSProperties;
+    return (
+      <span className="g-closeup" style={style}>
+        <span>{image}</span>
+      </span>
+    );
+  }
+  const cut = decisions[file];
+  if (!cut) return image;
+  const [x, y, width, height] = cut;
+  return (
+    <span className="g-engraving">
+      {image}
+      <svg viewBox="0 0 900 600" aria-hidden="true">
+        <rect x={x} y={y} width={width} height={height} fill="white" />
+      </svg>
+    </span>
+  );
+}
+
 export function Artwork({
   id,
   cover = false,
@@ -79,7 +146,7 @@ export function Artwork({
   id: Project["id"];
   cover?: boolean;
 }) {
-  const { prints, ink } = art[id];
+  const { prints } = art[id];
   return (
     <figure
       className={cover ? "g-art g-cover-art" : "g-art g-reader-art"}
@@ -95,12 +162,7 @@ export function Artwork({
             data-figure={i}
             aria-label={"Enlarge " + caption}
           >
-            <img
-              src={"/gaze/figures/" + file}
-              alt={caption}
-              loading="lazy"
-              draggable={false}
-            />
+            <Plate file={file} caption={caption} />
             <span className="g-plate-caption">
               <span>Fig. 0{i + 1}</span>
               <span>{caption}</span>
@@ -109,9 +171,7 @@ export function Artwork({
           </button>
         ),
       )}
-      {cover ? (
-        <Print first={ink[0]} second={ink[1]} />
-      ) : (
+      {!cover && (
         <div className="g-art-nav">
           <button type="button" data-art-step="-1" aria-label="Previous figure">
             <Arrow />

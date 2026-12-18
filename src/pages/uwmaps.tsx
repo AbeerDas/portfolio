@@ -84,7 +84,7 @@ const UwMaps = () => {
           <h1 className="clash-grotesk text-6xl italic tracking-tight md:text-7xl">
             UW Maps
           </h1>
-          <p className="mt-6 text-lg text-muted-foreground">Personal Project, 2024</p>
+          <p className="mt-6 text-lg text-muted-foreground">Independent design case, 2024</p>
         </div>
 
         {/* Hero */}
@@ -128,7 +128,7 @@ const UwMaps = () => {
           <div className="space-y-6 text-lg leading-relaxed">
             <h3 className="text-lg font-semibold">Overview</h3>
             <p>
-              Did this as a solo project at home during a coop term, mostly to practice my
+              I worked on this independently during a coop term, mostly to practice my
               software-product muscles and eventually launch an MVP. The goal was simple: build a
               better map for the{" "}
               <span className="text-gradient font-semibold tracking-tight">
@@ -459,9 +459,8 @@ const UwMaps = () => {
           </h2>
           <p className='mt-10 text-lg leading-relaxed'>
             The first step was to develop a design system, a crucial step for maintaining
-            consistency and establishing a cohesive theme throughout the application. This
-            system provides clear guidelines on colors, components, and fonts, ensuring a
-            unified vision across the project.
+            a consistent look across the map. It sets guidelines for color, components,
+            and typography.
           </p>
 
           <h3 className="mt-12 text-2xl font-bold md:text-3xl">Design System and Brand Creation</h3>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Artwork } from "./Artwork";
 import { Diagram } from "./Diagram";
 import { Arrow } from "./Sketch";
+import { InvestigationLink } from "./Investigation";
 import { outcome, type Project } from "./content";
 
 type Chapter = { label: string; title: string; body: ReactNode };
@@ -205,7 +206,7 @@ const sibyl: Manuscript = {
               [
                 "News outlet",
                 "3 · Established reporting",
-                "An established outlet can corroborate the timing and location of a project.",
+                "An established outlet can corroborate when and where the trees were planted.",
               ],
               [
                 "Press release",
@@ -598,15 +599,15 @@ const spellbook: Manuscript = {
         <>
           <p>
             I built company profiles so a legal team could supply its industry,
-            regulatory environment and customer context once. New projects
-            attach the profile when they’re saved. The agent can ask to switch
-            profiles if the lawyer starts discussing a different company.
+            regulatory environment and customer context once. The agent can ask
+            to switch profiles if the lawyer starts discussing a different
+            company.
           </p>
           <p>
             I used structured tool calls to fill in a draft profile from a few
             details. The legal team could review the company details and change
-            them in one place. A pre-save hook attached that context to new
-            projects.
+            them in one place. A pre-save hook attached that context to each new
+            matter.
           </p>
           <p>
             We logged the profile ID on each model call. When someone questioned
@@ -793,7 +794,7 @@ export function Study({ project: p }: { project: Project }) {
       className="g-study"
       data-view={"read-" + p.id}
       data-parent={p.id}
-      data-group="projects"
+      data-group="technical-writings"
       hidden
     >
       <nav className="g-toc" aria-label={p.name + " contents"}>
@@ -829,6 +830,7 @@ export function Study({ project: p }: { project: Project }) {
           </header>
           <p className="g-introduction">{story.intro}</p>
           <div className="g-links">
+            {p.id === "sibyl" && <InvestigationLink />}
             {p.links.map(([name, href]) => (
               <a
                 key={name}

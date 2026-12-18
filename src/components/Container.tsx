@@ -46,7 +46,7 @@ const CONTENT_WIDTH = 1152;
 const PAGE_PADDING = 16;
 
 const navLinks: Array<{ href: string; text: string; external?: boolean }> = [
-  { href: "#projects", text: "projects" },
+  { href: "/#technical-writings", text: "Technical Writings" },
   { href: "#experience", text: "experience" },
   { href: "https://github.com/AbeerDas", text: "github", external: true },
   { href: "https://www.linkedin.com/in/abeerdas/", text: "linkedin", external: true },

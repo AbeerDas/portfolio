@@ -1,5 +1,6 @@
+const email = "ak5das@uwaterloo.ca";
 export const links = [
-  ["Email", "mailto:ak5das@uwaterloo.ca"],
+  [email, "mailto:" + email],
   ["GitHub", "https://github.com/AbeerDas"],
   ["LinkedIn", "https://www.linkedin.com/in/abeerdas/"],
 ] as const;
@@ -13,6 +14,7 @@ type Source = readonly [string, string];
 export interface Project {
   id: "sibyl" | "rosetta" | "spellbook" | "uwmaps";
   name: string;
+  headline: string;
   caption: string;
   award?: { place: string; participants: number; event: string; url: string };
   description: string;
@@ -29,6 +31,7 @@ export const projects: Project[] = [
   {
     id: "sibyl",
     name: "Sibyl",
+    headline: "Can a satellite prove who planted a forest?",
     caption: "AI engineering",
     award: {
       place: "1st",
@@ -48,6 +51,7 @@ export const projects: Project[] = [
   {
     id: "rosetta",
     name: "Rosetta",
+    headline: "How we brought citation retrieval under 150 ms.",
     caption: "AI engineering",
     award: {
       place: "3rd",
@@ -67,6 +71,7 @@ export const projects: Project[] = [
   {
     id: "spellbook",
     name: "Spellbook",
+    headline: "When should a legal agent stop?",
     caption: "Product engineering",
     description:
       "Lawyers can describe an NDA review in plain English, edit the steps and reuse it on the next contract.",
@@ -86,6 +91,7 @@ export const projects: Project[] = [
   {
     id: "uwmaps",
     name: "UW Maps",
+    headline: "Why finding a classroom was harder than finding a building.",
     caption: "Product design",
     description:
       "I designed a campus map that takes you past the building entrance and all the way to your classroom.",
@@ -202,7 +208,7 @@ export const archive = [
     "CTRL+HACK+DEL hackathon",
     "https://devpost.com/software/go-phish-e7qzo3",
   ],
-  ["Estia", "100+ coding projects", "https://estiafrontend.vercel.app/"],
+  ["Estia", "100+ coding exercises", "https://estiafrontend.vercel.app/"],
   ["Statsanity", "NBA predictions", "https://github.com/achow111/Statsanity"],
   [
     "StockAI",
